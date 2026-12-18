@@ -10,3 +10,7 @@ preview_urls = false
 [[send_email]]
 name = "ALERTS"
 destination_address = "info@xylosolutions.com"
+
+# Keep logs so a failed alert can be diagnosed (free tier).
+[observability]
+enabled = true
