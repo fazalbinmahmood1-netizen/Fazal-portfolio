@@ -1,0 +1,8 @@
+name = "fazalbinmahmood"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "fazal-leads"
+database_id = "3a1cb2dc-a2ca-4af6-a1d4-3c991894311a"
