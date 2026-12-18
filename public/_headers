@@ -1,0 +1,11 @@
+# Test addresses (fazalbinmahmood.pages.dev and per-deploy previews) must never be indexed.
+# The real site is https://fazalbinmahmood.com.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Same browser caching for assets as the old host (1 day).
+/assets/*
+  Cache-Control: public, max-age=86400
