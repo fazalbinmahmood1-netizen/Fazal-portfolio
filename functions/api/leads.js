@@ -1,6 +1,8 @@
 // Audit form endpoint: POST /api/leads
 // Saves each request in the D1 database "fazal-leads" (binding: DB).
 // Contract with public/assets/audit-form.min.js: success returns { ok: true, requestId }.
+// After saving, it asks the Worker "fazal-lead-mailer" (binding: MAILER) to email an alert.
+// A failed alert never fails the request: the lead is already saved.
 
 const SERVICES = new Set(['website', 'uiux', 'meta', 'combined']);
 const BUDGETS = new Set(['under500', '500-1500', '1500-3000', '3000plus', 'unsure']);
@@ -36,7 +38,7 @@ const SCHEMA = `CREATE TABLE IF NOT EXISTS leads (
   status TEXT NOT NULL DEFAULT 'new'
 )`;
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   // Same-origin browsers only.
   const origin = request.headers.get('origin');
   if (origin && new URL(origin).host !== new URL(request.url).host) return fail('Not allowed.', 403);
@@ -94,11 +96,26 @@ export async function onRequestPost({ request, env }) {
   }
 
   const id = 'AR-' + crypto.randomUUID().slice(0, 8).toUpperCase();
+  const createdAt = new Date().toISOString();
+  const country = request.cf?.country || null;
   await db
     .prepare('INSERT INTO leads (id, submission_id, created_at, name, email, phone, website, service, budget, country, ip_hash, user_agent) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
-    .bind(id, submissionId || null, new Date().toISOString(), name, email, phone || null, website || null, service, budget,
-      request.cf?.country || null, ipHash, s(request.headers.get('user-agent'), 300) || null)
+    .bind(id, submissionId || null, createdAt, name, email, phone || null, website || null, service, budget,
+      country, ipHash, s(request.headers.get('user-agent'), 300) || null)
     .run();
+
+  if (env.MAILER) {
+    const lead = { id, createdAt, name, email, phone, website, service, budget, country };
+    waitUntil(
+      env.MAILER.fetch('https://mailer/notify', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(lead),
+      })
+        .then(async (r) => { if (!r.ok) console.error('lead alert failed', r.status, await r.text()); })
+        .catch((e) => console.error('lead alert failed', e && e.message)),
+    );
+  }
 
   return json({ ok: true, requestId: id });
 }

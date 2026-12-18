@@ -6,3 +6,8 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "fazal-leads"
 database_id = "3a1cb2dc-a2ca-4af6-a1d4-3c991894311a"
+
+# Email alerts for new leads (Worker in workers/lead-mailer)
+[[services]]
+binding = "MAILER"
+service = "fazal-lead-mailer"
