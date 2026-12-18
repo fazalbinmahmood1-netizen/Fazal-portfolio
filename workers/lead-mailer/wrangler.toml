@@ -1,0 +1,12 @@
+# Sends an email alert for each new audit request.
+# Called only by the Pages project "fazalbinmahmood" through a service binding;
+# it has no public URL (workers_dev and preview URLs are off).
+name = "fazal-lead-mailer"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[[send_email]]
+name = "ALERTS"
+destination_address = "info@xylosolutions.com"
