@@ -192,6 +192,8 @@ def convert(path, source=None):
         if section == "services":   # keep the title, description and h1 that are already indexed, replace the copy and the questions
             def swap(m):
                 d = json.loads(m.group(1)); d["@graph"] = [n for n in d["@graph"] if n.get("@type") != "FAQPage"] + [C.faq_ld(ld, f"/services/{slug}/")]
+                for n in d["@graph"]:
+                    if n.get("@type") == "Service" and slug in C.PRICES: n["offers"] = C.offers(slug)
                 return f'<script type="application/ld+json" id="site-schema">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>'
             head = re.sub(r'<script type="application/ld\+json" id="site-schema">(.*?)</script>', swap, head, flags=re.S)
         else:

@@ -21,6 +21,15 @@ def load(name):
     return out
 PROJECTS = load("projects.md"); SERVICES = load("services.md"); GUIDES = load("guides.md")
 STORIES = {**load("stories1.md"), **load("stories2.md")}
+PRICES = {  # visible on the same page, source: xylosolutions.com/audit and /white-label (Dec 2026)
+ "shopify-redesign": [("Store Fix", 450, 0), ("Conversion Rebuild", 650, 0), ("Growth Funnel", 1200, 1)],
+ "agency-partnerships": [("Trial task", 99, 0), ("Hours bank, 50 hours a month", 1000, 0), ("Dedicated developer, 160 hours a month", 1500, 0)]}
+def offers(slug):
+    o = []
+    for name, p, frm in PRICES[slug]:
+        spec = {"@type": "PriceSpecification", "priceCurrency": "USD", **({"minPrice": p} if frm else {"price": p})}
+        o.append({"@type": "Offer", "name": name, "priceSpecification": spec} if frm else {"@type": "Offer", "name": name, "price": p, "priceCurrency": "USD"})
+    return o
 FAQS = json.load(open(os.path.join(D, "faqs.json"), encoding="utf-8"))
 
 def inline(t):
@@ -53,6 +62,7 @@ def render(body, faq_title="Common questions"):
         elif first is None: first = inline(ln)
         else: out.append(f"<p>{inline(ln)}</p>")
     flush()
+    out = [x.replace("<h2>", '<h2 id="prices">', 1) if "prices" in x.lower() and x.startswith("<h2>") else x for x in out]
     return first, "".join(out), faq
 def faq_html(faq, title):
     return f'<section class="qa"><h2>{e(title)}</h2>' + "".join(f'<details class="service-faq"><summary>{e(q)}</summary><p>{a}</p></details>' for q, a in faq) + "</section>"

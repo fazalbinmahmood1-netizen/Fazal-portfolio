@@ -156,8 +156,14 @@ Four stores we redesigned saw a higher conversion rate: [SparkX eBikes](/project
 ? Should I buy a new theme or change the current one? | If your theme is supported and the structure is sound, improving it is often enough. A new theme makes sense when the old one blocks what you need.
 ? Can I redesign only the product page? | Yes. If most of your visitors land there, it is often the best place to start.
 
-@@ website-cost | How much does a website cost? | How Much Does a Website Cost? | What decides the cost of a website or Shopify store, which yearly costs to expect and how to compare quotes, explained in simple words. | services: web-development,shopify-development,web-design
-A website costs as much as the work behind it: the number of different page types, the features, the content and the platform fees. Two quotes are only comparable when they list the same things. Ask for a written scope before you compare prices.
+@@ website-cost | How much does a website cost? | How Much Does a Website Cost? | See what decides the cost of a website, my Shopify redesign prices from $450, the yearly costs to expect and how to compare quotes. | services: web-development,shopify-development,web-design
+My Shopify redesign packages cost $450, $650 or from $1,200 USD. Other websites are priced by scope: the number of page types, the features, the content and the platform fees. Ask for a written scope before you compare quotes.
+## My Shopify redesign prices
+| Package | Price | What you get |
+| Store Fix | $450 USD | Mobile speed and layout fixes, a better product page, clear trust, shipping and returns information |
+| Conversion Rebuild | $650 USD | Store Fix plus a new homepage, collection, product page and cart, and an app clean up |
+| Growth Funnel | From $1,200 USD | Conversion Rebuild plus an ad landing page, upsells, abandoned cart emails and ad graphics |
+My team at Xylo Solutions delivers these packages. Very large catalogs and custom features are quoted separately. You can see who each one suits on the [Shopify redesign page](/services/shopify-redesign/#prices).
 ## The seven things that decide the price
 | What | Costs less | Costs more |
 | Page types | A few shared layouts | Many unique layouts |
@@ -195,13 +201,20 @@ One person quotes the design only. Another includes the build, the content, test
 A low price is fine when the scope is small and clear. It becomes expensive when the site cannot be edited, the code cannot be handed over or the mobile version was skipped. Then you pay twice.
 ## How I price a project
 I start with a free 15 minute audit call. If you want my help, I send a scope and a price that shows each part separately. Platform fees and ad spend are never hidden inside my fee, and paid work starts only after you agree.
+? How much does a Shopify redesign cost? | My packages are $450 for a Store Fix, $650 for a Conversion Rebuild and from $1,200 USD for a Growth Funnel. The price is agreed in writing before work starts.
 ? Is a Shopify store cheaper than a custom website? | Often yes for selling products, because hosting and checkout are part of the platform. Custom websites make sense when you need features a platform does not offer.
 ? Do I have to pay everything at once? | Payment terms differ. I put the price and schedule in writing before work starts. Larger projects can be split into phases.
 ? How much does a website cost per month? | Add your domain, hosting or platform plan, apps and support. Ask for this number in writing, because it continues after the build is paid.
-? Can I get an exact price on the first call? | Not usually. I need the page list, features and content first. Then you get a written scope and price.
+? Can I get an exact price on the first call? | For a Shopify redesign package, the prices are on this page. For other projects I need the page list, features and content first. Then you get a written scope and price.
 
-@@ website-timeline | How long does it take to build a website? | How Long Does a Website Take to Build? | What decides how long a website or Shopify store takes to build, the stages from plan to launch and how to avoid the usual delays. | services: web-development,shopify-migration,shopify-redesign
-It depends on the scope, the content and how fast decisions are made. The build itself is often not the slowest part. Waiting for text, photos, access and feedback is. Get a schedule with dates for both sides before work starts.
+@@ website-timeline | How long does it take to build a website? | How Long Does a Website Take to Build? | How long a website takes: 1 to 4 weeks for my Shopify redesign packages, the stages from plan to launch and how to avoid delays. | services: web-development,shopify-migration,shopify-redesign
+A focused Shopify redesign takes about 1 week and a larger one 2 to 4 weeks. Other websites depend on the scope, the content and how fast decisions are made. Waiting for text, photos and feedback is often slower than the build.
+## My Shopify redesign timelines
+| Package | What changes | Typical time |
+| Store Fix | Mobile layout, product page, trust and shipping information | About 1 week |
+| Conversion Rebuild | Homepage, collection, product page and cart | 2 to 3 weeks |
+| Growth Funnel | All of that plus an ad landing page and offers after purchase | About 4 weeks |
+Large catalogs and custom features add time. The written scope gives you the dates before work starts. Prices are in my [website cost guide](/guides/website-cost/).
 ## The stages of a website project
 | Stage | What happens | What you do |
 | Plan | Goals, page list, features, price | Answer questions, agree the scope |
@@ -236,6 +249,7 @@ If the date cannot move, make the scope smaller. Cutting the testing is the wors
 A new website is not finished on launch day. Search engines need time to visit it. If you moved from an old address, Google says a small or medium site can take [a few weeks](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) for most pages to be processed. Use that time to check forms, orders and search data.
 ## How I set a schedule
 After the free audit call I review your scope, content and access. Then you get a schedule with review points, including the days when I need something from you.
+? How long does a Shopify redesign take? | About 1 week for a Store Fix, 2 to 3 weeks for a Conversion Rebuild and about 4 weeks for a Growth Funnel. Slow feedback and missing content add time.
 ? Can a website be built in a week? | A small landing page with ready content can move quickly. A full store with many products, integrations or a migration needs more time to build and test properly.
 ? What should I prepare before I hire a developer? | Your goal, a page list, text, photos, logo files, access to your domain and two or three websites you like.
 ? Why do website projects run late? | Most often because content or decisions arrive late, or because the scope grows. A clear plan on both sides prevents most of it.

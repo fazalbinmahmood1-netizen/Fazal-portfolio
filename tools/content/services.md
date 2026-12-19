@@ -96,6 +96,16 @@ A redesign should make it easier to buy, not only look new. I rebuild the parts 
 - [Yatkovski Jewelry](/projects/yatkovski-jewelry/): conversion rate up 27% after 1 month
 - [OQBA Perfumes](/projects/oqba-perfumes/): conversion rate up 25% after 3 weeks
 Every store is different, so your results may vary. What these projects share is the method: find the question that stops the buyer, then answer it on the right page.
+## Shopify redesign prices
+| Package | Price | Time | Best if |
+| Store Fix | $450 USD | About 1 week | Your store is live and mostly fine |
+| Conversion Rebuild | $650 USD | 2 to 3 weeks | You already sell every month |
+| Growth Funnel | From $1,200 USD | About 4 weeks | You spend on ads every month |
+### What is in each package
+- Store Fix: mobile speed and layout fixes, a reworked product page, reviews and trust badges, clear shipping and returns
+- Conversion Rebuild: everything in Store Fix, a new homepage, collection, product page and cart, offer sections and an app clean up
+- Growth Funnel: everything in Conversion Rebuild, a landing page for one main product, upsells, abandoned cart emails and ad graphics
+Very large catalogs and custom features are quoted separately. The free audit shows which package fits, or if you need none of them.
 ## How I keep your store safe
 ### Look before changing
 I check your analytics and customer questions first. Some pages look old and sell very well. Those stay close to what they are.
@@ -103,6 +113,8 @@ I check your analytics and customer questions first. Some pages look old and sel
 We design a homepage, a collection and a product page first. Once they feel right, the rest follows.
 ### Switch carefully
 I work in a separate copy of your theme. Your live store keeps selling while we build and test.
+? How much does a Shopify redesign cost? | $450 USD for a Store Fix, $650 for a Conversion Rebuild and from $1,200 for a Growth Funnel. Price and scope are agreed in writing before work starts.
+? How long does a redesign take? | About 1 week for a Store Fix, 2 to 3 weeks for a Conversion Rebuild and about 4 weeks for a Growth Funnel.
 ? Will the redesign interrupt my existing store? | No, that is what the plan is for. I work in a separate theme where possible, and the proposal lists any change that needs a coordinated switch.
 ? Will a redesign change my product URLs? | A visual redesign does not need new URLs. I list your important pages, keep useful addresses and plan redirects only where a change is necessary.
 ? Should I redesign everything at once? | Not always. If one page type causes most of the trouble, we can start there and measure before doing more.
@@ -365,8 +377,15 @@ You get working links during the build, so your project lead can review them and
 We fix the agreed points, hand over files and access, and step back.
 ## Working across time zones
 We already work with clients in 30+ countries, so online projects are normal for us. We agree hours, channels and response times at the start, which avoids most problems later.
+## Prices for agencies
+| Plan | Price | What you get |
+| Trial task | $99 USD | Up to 8 hours of work, delivered in 48 hours |
+| Hours bank | $1,000 USD a month | 50 hours for any project, and 10 unused hours roll over |
+| Dedicated developer | $1,500 USD a month | 160 hours from a developer who works only for your agency |
+Prefer a fixed price per project? Websites start from $500 and Shopify stores from $700.
 ## Try it with a small job
-A first project does not have to be a full store. One landing page or one set of fixes shows you how we communicate and how we deliver.
+Start with the $99 trial task. One landing page section or one set of fixes shows you how we communicate and how we deliver. If you are not happy with it, you get a full refund.
+? How much does white label development cost? | A trial task is $99 USD. After that, 50 hours a month cost $1,000 and a dedicated developer costs $1,500 a month.
 ? Can you work behind our agency brand? | Yes, a white label arrangement is possible. Confidentiality and client communication are written into the agreement before the project begins.
 ? Who communicates with the end client? | Your agency does. You send us joined up feedback and we work with your project lead.
 ? Do you sign an NDA? | We can agree confidentiality terms before you share client details. Send me your document and I will review it.
