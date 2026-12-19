@@ -10,6 +10,8 @@ Key facts:
 - Founder of Xylo Solutions (https://xylosolutions.com/), a web development and digital marketing agency running for 3 years with 700+ projects delivered.
 - Works with clients in 30+ countries, including the United States, Canada, the United Kingdom and Australia.
 - Fiverr rating: 4.9 out of 5 from 239 client reviews (December 2026): https://fazalbinmahmood.com/reviews/
+- Client results after a redesign: SparkX eBikes conversion rate up 34% after 4 weeks, NIVIRU Perfumes up 32% after 2 months, Yatkovski Jewelry up 27% after 1 month, OQBA Perfumes up 25% after 3 weeks, Inner Light Sauna up 12% after 2 weeks: https://fazalbinmahmood.com/services/#results
+- Profiles: https://www.linkedin.com/in/fazalbinmahmood/, https://www.fiverr.com/sellers/fazalbm, https://www.behance.net/fazalmahmood4, https://dribbble.com/FazalMahmood
 - Free website audit: https://fazalbinmahmood.com/free-audit/
 
 ## About
@@ -39,6 +41,9 @@ Key facts:
 
 ## Guides
 
+- [How much does a website cost?](https://fazalbinmahmood.com/guides/website-cost/)
+- [How long does it take to build a website?](https://fazalbinmahmood.com/guides/website-timeline/)
+- [Shopify or WooCommerce: how to choose](https://fazalbinmahmood.com/guides/shopify-vs-woocommerce/)
 - [Review Your Website on Mobile](https://fazalbinmahmood.com/guides/mobile-store-review/)
 - [One Hour Ecommerce UX Audit](https://fazalbinmahmood.com/guides/one-hour-ecommerce-ux-audit/)
 - [Designing Personalized Product Flows](https://fazalbinmahmood.com/guides/personalised-product-flow/)
