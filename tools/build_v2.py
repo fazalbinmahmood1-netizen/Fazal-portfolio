@@ -6,7 +6,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v2d"
+V = "20261219-v2e"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -181,10 +181,10 @@ def build_home():
     body = f'''<section class="hero-home" aria-labelledby="h1">
 <div class="hero-photo"><img src="/assets/fazal-bin-mahmood.jpg" width="720" height="720" alt="" fetchpriority="high"></div>
 <div class="wrap"><p class="hero-label">Web developer and marketer</p>
-<h1 id="h1" class="display">Websites that sell.<br><span class="a">Marketing that scales.</span></h1>
-<p class="hero-sub">I’m Fazal bin Mahmood. I help brands scale with websites that sell and marketing that brings the right customers.</p>
-<div class="hero-row"><span class="hero-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Free 15 minute audit<i></i>Online</span>
-<a class="btn hero-cta" href="/free-audit/">Get my free audit</a></div></div></section>
+<h1 id="h1" class="display">Websites that <span class="a">sell.</span></h1>
+<p class="hero-sub">I’m Fazal bin Mahmood. I build websites and run marketing that brings you the right customers.</p>
+<div class="hero-row"><a class="btn hero-cta" href="/free-audit/">Get my free audit</a>
+<span class="hero-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Free 15 minute audit<i></i>Online</span></div></div></section>
 {stats_strip()}
 <section class="sec" aria-labelledby="what">
 <div class="wrap"><div class="sec-head"><div><p class="eyebrow">What I can do for you</p><h2 id="what" class="display">Everything your brand<br>needs to grow online</h2></div>
@@ -248,13 +248,10 @@ def build_services():
     rev_cards = "".join(f'<li><figure class="quote plain"><blockquote>{e(r["text"])}</blockquote><figcaption class="who"><span class="av" aria-hidden="true">{e(r["user"][0])}</span><span><b>{e(r["user"])}</b><em>{e(r["country"])}</em></span></figcaption></figure></li>' for r in revs)
     def qrow(items, start):
         return '<div class="qrow"><ul class="qgrid">' + "".join(scard(start + i, *s) for i, s in enumerate(items)) + '</ul></div><p class="swipe">Swipe for more →</p>'
-    body = f'''<section class="hero-side" aria-labelledby="h1">
-<div class="media"><img src="{img("purevara")}" width="1000" height="649" alt="" fetchpriority="high"></div>
-<div class="wrap"><p class="eyebrow hero-eyebrow">Website and marketing services</p>
-<h1 id="h1" class="display"><span>Websites, stores and marketing</span><span class="a">built to help your brand scale</span></h1>
-<p class="hero-copy">I design and build websites and Shopify stores, then bring the right customers with SEO and Meta ads.</p>
-<p class="hero-copy">Through my agency, Xylo Solutions, we have delivered {FACTS["projects"]} projects for brands in {FACTS["countries"]} countries. Start with a free audit.</p>
-<div class="actions"><a class="btn hero-cta" href="/free-audit/">Get my free audit</a></div></div></section>
+    body = f'''<section class="op svc" aria-labelledby="h1"><div class="op-photo"><img src="{img("purevara")}" width="1000" height="649" alt="" fetchpriority="high"></div>
+<div class="op-words"><p class="op-eyebrow">Website and marketing services</p><h1 id="h1"><span>Websites, stores</span> <span>and marketing</span> <span>that sell.</span></h1>
+<p class="op-intro">I design and build websites and Shopify stores, then bring the right customers with SEO and Meta ads. Through Xylo Solutions, we have delivered {FACTS["projects"]} projects for brands in {FACTS["countries"]} countries.</p>
+<div class="op-actions"><a class="op-btn" href="/free-audit/">Get my free audit</a><a class="op-link" href="/reviews/">See client reviews</a></div></div></section>
 {stats_strip()}
 <section id="results" class="sec" aria-labelledby="work">
 <div class="wrap"><div class="sec-head"><div><p class="eyebrow">Selected work from Xylo Solutions</p><h2 id="work" class="display">Real stores.<br><span class="a">Real launches.</span></h2></div>
@@ -296,11 +293,10 @@ def build_audit():
              ("Your next step", "Action plan", "One clear priority you can act on, with or without me.")]
     rows = "".join(f'<article class="erow"><div class="etag"><small>Step</small><b>{i:02d}</b></div><div class="edet"><h3>{e(t)}</h3><p class="when">{e(w)}</p><p class="where"><b>What I check</b>{e(d)}</p></div></article>' for i, (t, w, d) in enumerate(steps, 1))
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in AUDIT_FAQ)
-    body = f'''<section class="hero-video" aria-labelledby="h1">
-<div class="bgm"><img src="{img("weflex")}" width="1000" height="649" alt="" fetchpriority="high"></div>
-<p class="k fade">Free website audit</p><h1 id="h1" class="fade">Find your next win</h1><p class="fade-up">A free 15 minute call to find what stops your visitors from buying.</p></section>
+    body = f'''<section class="op events" aria-labelledby="h1"><div class="op-photo"><img src="{img("weflex")}" width="1000" height="649" alt="" fetchpriority="high"></div>
+<div class="op-words"><p class="op-eyebrow">Free website audit</p><h1 id="h1"><span>Find your</span> <span>next win.</span></h1><p class="op-intro">A free 15 minute call to find what stops your visitors from buying.</p><div class="op-actions"><a class="op-btn" href="/contact/#audit">Book my free audit</a></div></div></section>
 <section class="listing" aria-labelledby="look">
-<div class="rows"><h2 id="look">What I look at on <b>your free audit</b></h2>
+<div class="rows"><h2 id="look" class="sr">What I look at on your free audit</h2>
 <p class="month">6 steps · 15 minutes</p>{rows}
 <div class="center-cta"><a class="btn" href="/contact/#audit">Book my free audit</a></div>
 <div class="faq"><h2>Questions about the free audit</h2>{faq}</div>
@@ -345,9 +341,10 @@ def build_guides():
 def build_story():
     title = "My Story | Fazal bin Mahmood, also known as Fazal Mahmood"
     desc = "The story of Fazal bin Mahmood (Fazal Mahmood): web developer and marketer since 2019 and founder of Xylo Solutions, with 700+ projects for brands in 30+ countries."
-    body = f'''<section class="st-hero" aria-label="Fazal bin Mahmood"><img src="/assets/fazal-bin-mahmood.jpg" width="720" height="720" alt="Fazal bin Mahmood" fetchpriority="high"></section>
-<section class="chap dark"><div class="cin">
-<div><h1 class="ch-h">I’m <b>Fazal bin Mahmood.</b> I build websites that <b>sell.</b></h1><div class="ch-img hide-m" style="aspect-ratio:1/1"><img src="{img("purevara", "720")}" width="720" height="467" alt="" loading="lazy"></div></div>
+    body = f'''<section class="op about" aria-labelledby="h1"><div class="op-photo"><img src="/assets/fazal-bin-mahmood.jpg" width="720" height="720" alt="Fazal bin Mahmood" fetchpriority="high"></div>
+<div class="op-words"><p class="op-eyebrow">My story</p><h1 id="h1"><span>Hey,</span> <span>I’m Fazal.</span></h1><p class="op-intro">I build websites that sell and marketing that brings the right customers. Here is how I got here.</p><div class="op-actions"><a class="op-btn" href="#my-story">Read my story</a></div></div></section>
+<section class="chap dark first" id="my-story"><div class="cin">
+<div><h2 class="ch-h">I’m <b>Fazal bin Mahmood.</b> I build websites that <b>sell.</b></h2><div class="ch-img hide-m"><img src="{img("purevara", "720")}" width="720" height="467" alt="" loading="lazy"></div></div>
 <div class="ch-b"><p>You may know me as <b>Fazal Mahmood.</b></p><p>I am a web developer and marketer.</p><p>I help brands scale.</p><p>With websites that sell.</p><p>And marketing that brings the right customers.</p><p>I started learning this work in <b>{FACTS["since"]}.</b></p><p>Design first. Then development.</p><p>Then SEO and Meta ads.</p><p>Because a website on its own was never enough.</p><p>Today I run <a href="https://xylosolutions.com/">Xylo Solutions</a>, my web development and marketing agency.</p><p>We have delivered <b>{FACTS["projects"]} projects.</b></p><p>For brands in <b>{FACTS["countries"]} countries.</b></p><p>And clients rate the work <b>{FACTS["rating"]} out of 5</b> on Fiverr.</p></div>
 </div></section>
 <section class="chap dark"><div class="cin">
@@ -390,22 +387,32 @@ def build_reviews():
     seen, sp = set(), []
     for r in spot:
         if r["country"] not in seen: sp.append(r); seen.add(r["country"])
-        if len(sp) == 4: break
+        if len(sp) == 7: break
+    voices, sp = sp[4:7], sp[:4]
+    def voice(r, i):
+        return (f'<article class="rtile" data-stars="{stars(r)}"><button class="rmedia" type="button" aria-label="Read the full review from {e(r["user"])}">'
+                f'<img src="{img(PROJ_ORDER[(i * 5 + 2) % len(PROJ_ORDER)], "480")}" width="480" height="311" alt="" fetchpriority="high">'
+                f'<span class="playb" aria-hidden="true">{ARROW}</span><span class="vn">{e(r["user"])}</span></button>'
+                f'<div class="rmeta"><h3>{e(r["user"])}</h3><span>{e(r["country"])}</span></div><blockquote>{e(r["text"])}</blockquote></article>')
+    def stile(r, i):
+        return (f'<article class="rtile" data-stars="{stars(r)}"><button class="rmedia" type="button" aria-label="Read the full review from {e(r["user"])}">'
+                f'<img src="{img(PROJ_ORDER[i % len(PROJ_ORDER)], "480")}" width="480" height="311" alt="" loading="lazy"><span class="playb" aria-hidden="true">{ARROW}</span></button>'
+                f'<h3 class="sh">{e(first_line(r["text"]))}<small><b>{e(r["user"])}</b><span>{e(r["country"])}</span></small></h3>'
+                f'<div class="rmeta"><h3>{e(r["user"])}</h3><span>{e(r["country"])}</span></div><blockquote>{e(r["text"])}</blockquote></article>')
     cnt = Counter(REGION.get(r["country"], "more") for r in REV)
-    flt = [("all", "All reviews", len(REV)), ("us", "United States", cnt["us"]), ("ca", "Canada", cnt["ca"]), ("uk", "United Kingdom", cnt["uk"]),
+    flt = [("all", "All", len(REV)), ("us", "United States", cnt["us"]), ("ca", "Canada", cnt["ca"]), ("uk", "United Kingdom", cnt["uk"]),
            ("eu", "Europe", cnt["eu"]), ("me", "Middle East", cnt["me"]), ("au", "Australia", cnt["au"]), ("more", "More countries", cnt["more"])]
-    btns = "".join(f'<button type="button" data-f="{k}" aria-pressed="{str(k == "all").lower()}">{n} ({c})</button>' for k, n, c in flt if c)
-    body = f'''<section class="rv-hero" aria-labelledby="h1"><div class="rv-in">
-<div class="rv-top"><p class="kicker">Reviews</p><h1 id="h1">What clients<br>say about me</h1>
-<p>Here is what store owners, founders and agencies say about working with me on Fiverr.</p>
-<p class="rv-score"><b>{FACTS["rating"]}</b><span><span class="stars" aria-hidden="true">★★★★★</span><br>{FACTS["rating"]} out of 5 from {FACTS["reviews"]} reviews</span></p></div>
-<div class="spot"><p class="kicker">Client spotlight</p><div class="spot-grid">{"".join(tile(r, i) for i, r in enumerate(sp))}</div></div>
-</div></section>
-<section class="rv-list" aria-labelledby="all"><div class="rv-in"><h2 id="all" class="sr">All client reviews</h2>
+    btns = "".join(f'<button type="button" data-f="{k}" aria-pressed="{str(k == "all").lower()}">{n}</button>' for k, n, c in flt if c)
+    body = f'''<section class="op proof" aria-labelledby="h1">
+<div class="op-words"><p class="op-eyebrow">Client reviews</p><h1 id="h1" class="op-h"><span>What clients</span> <span>say about me.</span></h1>
+<p class="op-intro">Store owners, founders and agencies rate my work {FACTS["rating"]} out of 5 from {FACTS["reviews"]} reviews on Fiverr.</p>
+<div class="op-actions"><a class="op-btn" href="#all">Browse client reviews</a></div></div>
+<div class="op-voices">{"".join(voice(r, i) for i, r in enumerate(voices))}</div></section>
+<section class="rv-band" style="--band-img:url({img("weflex")})" aria-label="Client spotlight"><div class="spot" data-label="Client spotlight"><div class="spot-grid">{"".join(stile(r, i) for i, r in enumerate(sp))}</div></div></section>
+<section class="rv-list" aria-labelledby="all"><div class="rv-in"><h2 id="all" class="rv-h">{len(REV)} client reviews</h2>
 <div class="filters" role="group" aria-label="Filter reviews by country">{btns}</div>
 <div class="rgrid">{"".join(tile(r, i + 4) for i, r in enumerate(REV))}</div>
-<div class="more"><button type="button">Load more reviews</button></div>
-<div class="center-cta"><a class="btn" href="/free-audit/">Get my free audit</a></div></div></section>
+<div class="more"><button type="button">Load more reviews</button></div></div></section>
 <dialog class="rv" aria-label="Client review"><div class="in"><button class="close" type="button" aria-label="Close">×</button><p class="stars"></p><blockquote></blockquote><div class="who"><span class="av"></span><span><b></b><em></em></span></div></div></dialog>'''
     ld = schema("/reviews/", title, desc, trail=[("Home", "/"), ("Reviews", "/reviews/")])
     page("/reviews/", title, desc, body, "/reviews/", ld=ld)
@@ -428,13 +435,16 @@ def build_blog():
             if p["img"].endswith("/purevara.webp") and not p["slug"].startswith("purevara"):
                 p = dict(p, img=img(GIMG_POOL[ordered.index(p) % len(GIMG_POOL)]))
             badge = "Project story" if p["slug"].endswith("-project-story") else "Article"
-            return f'<article class="bcard2"><a class="th" href="{p["url"]}" tabindex="-1" aria-hidden="true"><img src="{p["img"] or img("purevara")}" width="1000" height="649" alt="" loading="lazy"></a><span class="badge">{badge}</span><div class="tx"><h2><a href="{p["url"]}">{e(p["h1"])}</a></h2><p>{e(p["desc"])}</p><a class="rm" href="{p["url"]}">Read more »</a></div></article>'
-        pager = "".join((f'<span aria-current="page">{i}</span>' if i == n else f'<a href="{"/blog/" if i == 1 else f"/blog/page/{i}/"}">{i}</a>') for i in range(1, pages + 1))
-        if n < pages: pager += f'<a href="/blog/page/{n + 1}/">Next »</a>'
+            return (f'<article class="jcard"><a class="th" href="{p["url"]}" tabindex="-1" aria-hidden="true"><img src="{p["img"] or img("purevara")}" width="1000" height="563" alt="" loading="lazy"></a>'
+                    f'<div class="jmeta"><span>{badge}</span></div><h2><a href="{p["url"]}">{e(p["h1"])}</a></h2><p>{e(p["desc"])}</p><a class="jmore" href="{p["url"]}">Read article ↗</a></article>')
+        pager = ""
+        if n > 1: pager += f'<a class="pn" href="{"/blog/" if n == 2 else f"/blog/page/{n - 1}/"}">« Previous</a>'
+        pager += "".join((f'<span aria-current="page"><span class="sr">Page </span>{i}</span>' if i == n else f'<a href="{"/blog/" if i == 1 else f"/blog/page/{i}/"}"><span class="sr">Page </span>{i}</a>') for i in range(1, pages + 1))
+        if n < pages: pager += f'<a class="pn" href="/blog/page/{n + 1}/">Next »</a>'
         cur_attr = ' aria-current="page"' if n == 1 else ""
-        body = f'''<section class="title-band"><h1>{"Blog" if n == 1 else f"Blog: page {n}"}</h1><p>Articles and project stories on websites, Shopify and marketing.</p></section>
-<section class="blog-sec"><div class="wrap"><nav class="cats" aria-label="Blog sections"><a href="/blog/"{cur_attr}>All posts</a><a href="/guides/">Guides</a><a href="/projects/">Projects</a><a href="/reviews/">Reviews</a></nav>
-<div class="bgrid">{"".join(card(p) for p in chunk)}</div><nav class="pager" aria-label="Blog pages">{pager}</nav></div></section>'''
+        body = f'''<section class="jhead"><div class="jwords"><p class="jeye">The blog{"" if n == 1 else f" · Page {n}"}</p><h1><span>Growth</span> <span>insights.</span></h1></div>
+<nav class="jtopics" aria-label="Blog sections"><a href="/blog/"{cur_attr}>All</a><a href="/guides/">Guides</a><a href="/projects/">Projects</a><a href="/services/">Services</a><a href="/reviews/">Reviews</a><a href="/free-audit/">Free audit</a></nav></section>
+<section class="jlist"><div class="jgrid">{"".join(card(p) for p in chunk)}</div><nav class="jpager" aria-label="Blog pages">{pager}</nav></section>'''
         trail = [("Home", "/"), ("Blog", "/blog/")] + ([] if n == 1 else [(f"Page {n}", path)])
         page(path, title, desc, body, "/blog/", ld=schema(path, title, desc, "CollectionPage", trail=trail))
 
@@ -446,7 +456,8 @@ def build_contact():
     if 'id="audit-form"' not in src:
         raise SystemExit("contact page no longer holds the original audit form")
     form = src[src.find('<form id="audit-form"'): src.find("</form>") + 7]
-    cards = [f'<article class="ccard"><blockquote>{e(r["text"])}</blockquote>{who(r, r["country"])}</article>' for r in pick(14, 45, 12)]
+    pool = [r for r in REV if r["stars"] >= 5 and 6 <= words(r["text"]) <= 34]
+    rows = [[f'<article class="ccard"><blockquote>{e(r["text"])}</blockquote>{who(r, r["country"])}</article>' for r in pool[k::4]] for k in range(4)]
     ld = schema("/contact/", title, desc, "ContactPage", trail=[("Home", "/"), ("Work with me", "/contact/")])
     html_ = head("/contact/", title, desc, ld) + f'''
 <body class="ct"><a class="skip" href="#main">Skip to content</a><header class="header sr"></header>
@@ -459,7 +470,7 @@ def build_contact():
 <div id="audit" class="form-card"><h2>Get your free website audit</h2><p>Takes less than a minute. I reply within one business day.</p>
 {form}</div></div></section>
 <section class="ct-proof" aria-labelledby="proof"><div class="ct-head cw"><p class="ct-k">Client reviews</p><h2 id="proof">{FACTS["rating"]} stars from {FACTS["reviews"]} reviews</h2></div>
-<div class="marquee-wrap">{marquee(cards, "90s")}</div></section>
+<div class="marquee-wrap mq-rows">{"".join(marquee(row, d, "rev" if k % 2 else "") for k, (row, d) in enumerate(zip(rows, ("90s", "100s", "84s", "96s"))))}</div></section>
 <section class="ct-steps" aria-labelledby="how"><div class="cw"><div class="ct-head"><p class="ct-k">How it works</p><h2 id="how">Three simple steps</h2></div>
 <ol class="steps"><li><h3>Share your website</h3><p>Fill in the short form with your website, goal and budget range.</p></li><li><h3>I review it</h3><p>I look at your website and reply within one business day to book a time.</p></li><li><h3>Get your next step</h3><p>In a 15 minute call you get one clear priority, whether or not we work together.</p></li></ol></div></section>
 <section class="ct-close"><div class="cw"><h2>Your next win is <span>one call away.</span></h2><p>No pressure and no obligation. Just a clear look at what would help your website sell more.</p><a class="cbtn xl" href="#audit">Get my free audit</a></div></section>
