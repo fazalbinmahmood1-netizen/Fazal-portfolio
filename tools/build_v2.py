@@ -8,7 +8,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v18a"
+V = "20261219-v19a"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -246,7 +246,7 @@ def build_home():
     posts = [GUIDE["shopify-redesign-checklist"], GUIDE["store-speed-checklist"], GUIDE["mobile-store-review"]]
     post_html = "".join(f'<a class="post" href="{g["url"]}"><div class="img ph"><img src="{gimg(g, "720")}" width="720" height="467" alt="" loading="lazy"></div><div class="pb"><span class="micro">Guide</span><h3>{e(g["h1"])}</h3><div class="meta"><span>Free guide</span><b>Read now</b></div></div></a>' for g in posts)
     body = f'''<section class="hero-home" aria-labelledby="h1">
-<div class="hero-photo"><img src="/assets/fazal-cutout.webp?v=3" width="720" height="720" alt="" fetchpriority="high"></div>
+<div class="hero-photo"><picture><source media="(max-width: 767px)" srcset="/assets/fazal-bin-mahmood-hero-phone-780.webp 780w, /assets/fazal-bin-mahmood-hero-phone-1290.webp 1290w" sizes="100vw" width="1290" height="1058"><img src="/assets/fazal-bin-mahmood-hero-1920.webp" srcset="/assets/fazal-bin-mahmood-hero-1280.webp 1280w, /assets/fazal-bin-mahmood-hero-1920.webp 1920w, /assets/fazal-bin-mahmood-hero-2680.webp 2680w" sizes="(max-width: 1023px) 118vw, 1220px" width="2680" height="1000" alt="Fazal bin Mahmood working on his laptop" fetchpriority="high"></picture></div>
 <div class="wrap"><p class="hero-label">Web developer and marketer</p>
 <h1 id="h1" class="display"><span class="l1">Websites that</span> <span class="a">sell.</span></h1>
 <p class="hero-sub">I’m Fazal bin Mahmood. I build websites and run marketing that brings you the right customers.</p>
@@ -263,7 +263,7 @@ def build_home():
 <article class="bcard span2"><div class="bg"><img src="{img("luvrili")}" width="1000" height="649" alt="" loading="lazy"></div><div class="mark"><img src="/assets/xylo-logo.webp" width="600" height="120" alt="Xylo Solutions" loading="lazy"></div><div class="body"><span class="micro">My agency · {FACTS["agency_years"]} years · {FACTS["projects"]} projects</span><h3>Xylo Solutions</h3><p>For bigger projects, my agency brings design, development and marketing under one roof, with me involved from start to finish.</p><div class="actions"><a class="btn btn-sm" href="https://xylosolutions.com/">Visit Xylo Solutions</a><a class="tlink" href="/projects/">Agency projects</a></div></div></article>
 </div></div></section>
 <section class="sec sec-grey" aria-labelledby="story">
-<div class="wrap story"><div class="photo ph">{photo("at-work", 1200, 1500, "Fazal bin Mahmood working on his laptop in a cafe", "(max-width: 1023px) 92vw, 560px")}</div>
+<div class="wrap story"><div class="photo ph">{photo("portrait", 1048, 1310, "Fazal bin Mahmood, web developer and marketer", "(max-width: 1023px) 92vw, 560px")}</div>
 <div><p class="eyebrow">My story</p><h2 id="story" class="display">Why I do<br>this work</h2>
 <div class="copy" style="margin-top:26px">
 <p>I started learning web design and development in {FACTS["since"]}. I wanted to build things that help real businesses grow. <b>That is still the goal.</b></p>
