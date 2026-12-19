@@ -34,6 +34,7 @@ def convert(path):
     # keep SEO tags, swap styles and fonts
     head = re.sub(r'<link rel="preload"[^>]*font[^>]*>', "", head)
     head = re.sub(r'<link rel="stylesheet"[^>]*>', "", head)
+    head = re.sub(r'<style id="cms-theme">.*?</style>', "", head, flags=re.S)  # old theme overrode the fonts and ink colour
     head = re.sub(r'<script type="application/ld\+json" id="site-schema">(.*?)</script>',
                   lambda m: f'<script type="application/ld+json" id="site-schema">{fix_schema(m.group(1))}</script>', head, flags=re.S)
     head = head.replace('<meta name="theme-color" content="#000000">',
