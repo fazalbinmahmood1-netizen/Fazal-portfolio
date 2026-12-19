@@ -6,7 +6,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v12a"
+V = "20261219-v13a"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -133,7 +133,33 @@ def page(path, title, desc, body, cur="", ld=None, og=None, ogalt=None, scripts=
     out = head(path, title, desc, ld, **kw) + "\n<body>\n" + header(cur) + f'\n<main id="main">\n{body}\n</main>\n' + footer() + scripts + "\n</body></html>\n"
     write(path, out)
 
+# ---------------------------------------------------------------- final text polish, shared with convert_inner.py
+US = dict(optimisation="optimization", personalised="personalized", personalisation="personalization", personalise="personalize", jewellery="jewelry",
+          enquiry="inquiry", enquiries="inquiries", enquire="inquire", enquiring="inquiring", catalogue="catalog", behaviour="behavior",
+          organisation="organization", organised="organized", organising="organizing", organise="organize", prioritise="prioritize",
+          prioritised="prioritized", prioritises="prioritizes", prioritising="prioritizing", recognise="recognize", itemised="itemized",
+          unauthorised="unauthorized", colour="color", colours="colors", flavour="flavor", flavours="flavors")
+US_RE = re.compile(r"(?<![\w/\-.#@])(" + "|".join(sorted(US, key=len, reverse=True)) + r")(?![\w/]|-[a-z]+-|-[a-z]+[/\"])", re.I)
+def _us(m):
+    w = US[m.group(1).lower()]
+    return w.capitalize() if m.group(1)[0].isupper() else w
+CLIENT_WORDS = [r["text"] for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json"), encoding="utf-8"))["reviews"] if US_RE.search(r["text"])]
+def polish(h):
+    """American spelling, no full stop at the end of headings, no dashes in number ranges. Client words are never changed."""
+    keep = {}
+    for i, t in enumerate(CLIENT_WORDS):
+        for v in {t, e(t), json.dumps(t, ensure_ascii=False)[1:-1]}:
+            if v in h: k = f"\x00{i}:{len(keep)}\x00"; keep[k] = v; h = h.replace(v, k)
+    h = US_RE.sub(_us, h)
+    h = re.sub(r"(?<![A-Z])(?<!BusinessArc)\.((?:</(?:span|b|em|strong|a)>)*\s*</h[1-3]>)", r"\1", h)
+    h = re.sub(r">([^<>]*)<", lambda m: ">" + re.sub(r"(\$?\d[\d,]*)–(\$?\d)", r"\1 to \2", m.group(1)) + "<", h)
+    h = h.replace(" — Xylo Solutions", " | Xylo Solutions")
+    h = h.replace("Get My Free Website Audit", "Get my free audit").replace("Continue to My Free Audit", "Continue to my free audit")
+    for k, v in keep.items(): h = h.replace(k, v)
+    return h
+
 def write(path, text):
+    text = polish(text)
     f = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(f), exist_ok=True)
     open(f, "w", encoding="utf-8").write(text)
@@ -234,7 +260,7 @@ def build_home():
 <p>Short, practical checklists for store owners and founders. Fix the biggest problems on your website first.</p></div>
 <div class="posts">{post_html}</div>
 <div class="cta-card"><img class="bm" src="/assets/fazal-signature.webp" width="1042" height="237" alt="" loading="lazy">
-<div><div class="brand"><img src="/assets/fazal-signature.webp" width="1042" height="237" alt="" loading="lazy"></div><span class="micro">Free website audit</span><h3>Find out what is stopping your visitors from buying.</h3></div>
+<div><div class="brand"><img src="/assets/fazal-signature.webp" width="1042" height="237" alt="" loading="lazy"></div><span class="micro">Free website audit</span><h3>Find out what is stopping your visitors from buying</h3></div>
 <div><p>Book a free 15 minute call. I will review your website and give you one clear next step, whether or not we work together.</p><a class="btn" href="/free-audit/">Get my free audit</a></div></div>
 </div></section>'''
     page("/", title, desc, body, ld=schema("/", title, desc, extra=[]))
@@ -258,16 +284,16 @@ def build_services():
 <div class="op-actions"><a class="op-btn" href="/free-audit/">Get my free audit</a><a class="op-link" href="/reviews/">See client reviews</a></div></div></section>
 {stats_strip()}
 <section id="results" class="sec" aria-labelledby="work">
-<div class="wrap"><div class="sec-head"><div><p class="eyebrow">Selected work from Xylo Solutions</p><h2 id="work" class="display">Real stores.<br><span class="a">Real launches.</span></h2></div>
+<div class="wrap"><div class="sec-head"><div><p class="eyebrow">Selected work from Xylo Solutions</p><h2 id="work" class="display">Real stores<br><span class="a">Real launches</span></h2></div>
 <p>A few of the brands we have designed and built for. Tap a project to see the details.</p></div>
 <div class="vgrid">{tile_html}</div></div></section>
 <section id="services" class="sec sec-grey" aria-labelledby="svc">
-<div class="wrap"><div class="sec-head"><div><p class="eyebrow">Everything I can help with</p><h2 id="svc" class="display">{len(SERVICES)} services.<br><span class="a">One goal.</span></h2></div>
+<div class="wrap"><div class="sec-head"><div><p class="eyebrow">Everything I can help with</p><h2 id="svc" class="display">{len(SERVICES)} services<br><span class="a">One goal</span></h2></div>
 <p>Pick one service, or combine them around one brief. You do not need to know the platform first.</p></div>
 {qrow(rows[0], 1)}
-<div class="pull"><p class="display">Not sure where to start? <span class="a">Most brands begin with a free audit.</span></p><a class="btn" href="/free-audit/">Get my free audit</a></div>
+<div class="pull"><p class="display">Not sure where to start? <span class="a">Most brands begin with a free audit</span></p><a class="btn" href="/free-audit/">Get my free audit</a></div>
 {qrow(rows[1], 7)}
-<div class="pull"><p class="display">A website that looks good is not enough. <span class="a">It has to bring customers and turn them into sales.</span></p><a class="btn" href="/contact/">Work with me</a></div>
+<div class="pull"><p class="display">A website that looks good is not enough. <span class="a">It has to bring customers and turn them into sales</span></p><a class="btn" href="/contact/">Work with me</a></div>
 <div class="qrow"><ul class="qgrid">{"".join(scard(13 + i, *s) for i, s in enumerate(rows[2]))}{rev_cards}</ul></div><p class="swipe">Swipe for more →</p>
 <p class="disclaimer">Reviews from my Fiverr profile.</p></div></section>
 <section id="work-with-me" class="end-cta on-dark" aria-labelledby="end">
@@ -321,7 +347,7 @@ def build_guides():
         eb = '<p class="eyebrow">Featured guide</p>' if i == 0 else ""
         cls = "" if i == 0 else " flip"
         return f'<article class="prow{cls}"><a class="art" href="{g["url"]}" aria-label="{e(g["h1"])}">{book(short)}</a><div class="rcopy">{eb}<h3 class="display">{e(g["h1"])}</h3><p class="sub">{e(sub)}</p><div class="rt"><p>{e(t1)}</p><p>{e(t2)}</p></div><div class="actions"><a class="btn" href="{g["url"]}">Read the guide</a></div></div></article>'
-    cards = "".join(f'<article class="bcard2"><a class="th" href="{g["url"]}" tabindex="-1" aria-hidden="true"><img src="{gimg(g, "720")}" width="720" height="467" alt="" loading="lazy"></a><span class="badge">Guide</span><div class="tx"><h2><a href="{g["url"]}">{e(g["h1"])}</a></h2><p>{e(g["desc"])}</p><a class="rm" href="{g["url"]}">Read more »</a></div></article>' for g in DATA["guides"])
+    cards = "".join(f'<article class="bcard2"><a class="th" href="{g["url"]}" tabindex="-1" aria-hidden="true"><img src="{gimg(g, "720")}" width="720" height="467" alt="" loading="lazy"></a><span class="badge">Guide</span><div class="tx"><h2><a href="{g["url"]}">{e(g["h1"])}</a></h2><p>{e(re.sub(r" (?:Request|Get) a free (?:website )?audit(?: of your store)?[.]$", "", re.sub(r",? (?:and|then) request a free (?:website )?audit[.]$", ".", g["desc"])))}</p><a class="rm" href="{g["url"]}">Read more »</a></div></article>' for g in DATA["guides"])
     body = f'''<section class="hero-split on-dark" aria-labelledby="h1">
 <figure class="media"><img src="{img("niviru-perfumes")}" width="1000" height="649" alt="" fetchpriority="high"></figure>
 <div class="wrap"><div class="hc"><p class="eyebrow hero-eyebrow">Free guides for store owners</p>
@@ -348,7 +374,7 @@ def build_story():
     body = f'''<section class="op about" aria-labelledby="h1"><div class="op-photo"><img src="/assets/fazal-cutout.webp?v=3" width="720" height="720" alt="Fazal bin Mahmood" fetchpriority="high"></div>
 <div class="op-words"><p class="op-eyebrow">My story</p><h1 id="h1"><span>Hey,</span> <span>I’m Fazal.</span></h1><p class="op-intro">I build websites that sell and marketing that brings the right customers. Here is how I got here.</p><div class="op-actions"><a class="op-btn" href="#my-story">Read my story</a></div></div></section>
 <section class="chap dark first" id="my-story"><div class="cin">
-<div><h2 class="ch-h">I’m <b>Fazal bin Mahmood.</b> I build websites that <b>sell.</b></h2><div class="ch-img hide-m"><img src="{img("purevara", "720")}" width="720" height="467" alt="" loading="lazy"></div></div>
+<div><h2 class="ch-h"><span>I’m <b>Fazal bin Mahmood.</b></span> <span>I build websites that <b>sell</b></span></h2><div class="ch-img hide-m"><img src="{img("purevara", "720")}" width="720" height="467" alt="" loading="lazy"></div></div>
 <div class="ch-b"><p>You may know me as <b>Fazal Mahmood.</b></p><p>I am a web developer and marketer.</p><p>I help brands scale.</p><p>With websites that sell.</p><p>And marketing that brings the right customers.</p><p>I started learning this work in <b>{FACTS["since"]}.</b></p><p>Design first. Then development.</p><p>Then SEO and Meta ads.</p><p>Because a website on its own was never enough.</p><p>Today I run <a href="https://xylosolutions.com/">Xylo Solutions</a>, my web development and marketing agency.</p><p>We have delivered <b>{FACTS["projects"]} projects.</b></p><p>For brands in <b>{FACTS["countries"]} countries.</b></p><p>And clients rate the work <b>{FACTS["rating"]} out of 5</b> on Fiverr.</p></div>
 </div></section>
 <section class="chap dark"><div class="cin">
@@ -409,7 +435,7 @@ def build_reviews():
 <p class="op-intro">Store owners, founders and agencies rate my work {FACTS["rating"]} out of 5 from {FACTS["reviews"]} reviews on Fiverr.</p>
 <div class="op-actions"><a class="op-btn" href="#all">Browse client reviews</a></div></div>
 <div class="op-quotes">{"".join(card(r, "p") for r in voices)}</div></section>
-<section class="rv-band" aria-label="Client spotlight"><div class="spot" data-label="Client spotlight"><div class="spot-cards">{"".join(card(r) for r in sp)}</div></div></section>
+<section class="rv-band" aria-label="Client spotlight"><div class="spot" data-label="Client spotlight"><h2 class="sr">Client spotlight</h2><div class="spot-cards">{"".join(card(r) for r in sp)}</div></div></section>
 <section class="rv-list" aria-labelledby="all"><div class="rv-in"><h2 id="all" class="rv-h">{FACTS["rating"]} stars from {FACTS["reviews"]} reviews</h2>
 <p class="rv-sub">Every written review rated 4 stars or higher, in my clients’ own words. <a href="https://www.fiverr.com/fazalbm" rel="noopener" target="_blank">See all {FACTS["reviews"]} on Fiverr</a></p>
 <div class="filters" role="group" aria-label="Filter reviews by country">{btns}</div>
@@ -469,7 +495,7 @@ def build_contact():
 <a class="ct-logo" href="/" aria-label="Fazal bin Mahmood home"><img src="/assets/fazal-signature.webp" width="1042" height="237" alt="Fazal bin Mahmood"></a>
 <h1>Let’s grow your brand. <span>It starts with a free audit.</span></h1>
 <p class="ct-sub">Share your website and your goal. I will review it and show you the next step worth taking.</p>
-<div class="vsl"><div class="box"><img src="/assets/fazal-bin-mahmood.jpg" width="720" height="720" alt="Fazal bin Mahmood" fetchpriority="high"><div><b>Hi, I’m Fazal.</b><p>Web developer and marketer since {FACTS["since"]}. Founder of Xylo Solutions. {FACTS["projects"]} projects for brands in {FACTS["countries"]} countries.</p></div></div></div>
+<div class="vsl"><div class="box"><img src="/assets/fazal-bin-mahmood.jpg" width="720" height="720" alt="Fazal bin Mahmood" fetchpriority="high"><div><b>Hi, I’m Fazal</b><p>Web developer and marketer since {FACTS["since"]}. Founder of Xylo Solutions. {FACTS["projects"]} projects for brands in {FACTS["countries"]} countries.</p></div></div></div>
 <div id="audit" class="form-card"><h2>Get your free website audit</h2><p>Takes less than a minute. I reply within one business day.</p>
 {form}</div></div></section>
 <section class="ct-proof" aria-labelledby="proof"><div class="ct-head cw"><p class="ct-k">Client reviews</p><h2 id="proof">{FACTS["rating"]} stars from {FACTS["reviews"]} reviews</h2></div>

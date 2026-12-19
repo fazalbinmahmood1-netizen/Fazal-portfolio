@@ -5,7 +5,7 @@ import json, re, subprocess, sys, os
 sys.path.insert(0, "tools")
 import build_v2 as B
 
-BASE = "mirror-live-v29"
+BASE = "757ea4f"  # the original live pages. A fixed commit, so reruns still work after the redesign goes live
 V2_BUILT = {"public/index.html", "public/services/index.html", "public/free-audit/index.html", "public/guides/index.html",
             "public/about/index.html", "public/reviews/index.html", "public/blog/index.html", "public/contact/index.html"}
 files = subprocess.run(["git", "ls-tree", "-r", "--name-only", BASE, "public"], capture_output=True, text=True, check=True).stdout.split()
@@ -29,9 +29,57 @@ COPY_FIXES = [
      "Work remotely with a specialist who serves clients worldwide, with support from Xylo Solutions."),
 ]
 
+NAMES = {"agency partnerships": "agency partnership", "custom website development": "custom website", "ecommerce marketing": "ecommerce marketing",
+         "meta ads &amp; digital marketing": "Meta ads", "seo services": "SEO", "ui/ux design": "UI/UX design", "website design": "website design",
+         "web development": "web development", "custom shopify features": "custom Shopify"}
+def card_text(t):
+    t = re.sub(r"^[^:<]{2,40}: ", "", t)  # the card title already says the name
+    return t[:1].upper() + t[1:]
+def svc_name(t): return NAMES.get(t, t.replace("shopify", "Shopify").replace("seo", "SEO"))
+RX_FIXES = [
+    (r"My practical walkthrough for finding friction on a smaller screen\.", "My practical walkthrough for reviewing your website on a phone, so you can find and fix the friction that stops visitors from buying."),
+    # service pages
+    (r"How we take your ([^<]*?) project forward", lambda m: f"How your {svc_name(m.group(1))} project works"),
+    (r"What your ([^<]*?) scope can include", lambda m: f"What your {svc_name(m.group(1))} project can include"),
+    (r">compare website and marketing services</a> if your brief", ">Compare website and marketing services</a> if your brief"),
+    (r'Read the (<a href="/guides/shopify-wellness-store-design-examples/">)Shopify design for wellness brands</a>', r"Read my guide to \1Shopify design for wellness brands</a>"),
+    (r'Read the (<a href="/guides/shopify-meta-pixel-duplicate-purchase-events/">)diagnosing duplicate', r"Read my guide to \1diagnosing duplicate"),
+    (r'Read the (<a href="/guides/shopify-cycling-accessories-store-examples/">)', r"See my \1"),
+    (r"Fazal bin Mahmood brings 7 years of experience\.", "I have worked on websites and marketing since 2019."),
+    (r" ?These are experience figures, not a promise of a particular sales result\.", ""),
+    (r"Fazal bin Mahmood brings 7 years of experience to website development and interface design\.", "I have worked on website development and interface design since 2019."),
+    (r"Fazal bin Mahmood brings 7 years of experience to website and interface work\.", "I have worked on websites and interfaces since 2019."),
+    (r"With 7 years of experience, I approach", "I have done this work since 2019, and I approach"),
+    (r" ?Those are background credentials, not a forecast of[^.<]*\.", ""),
+    # notes to self that read like behind the scenes
+    (r"<figcaption[^>]*>[^<]*not a claim of measured results\.?</figcaption>", "<figcaption>Project by Xylo Solutions</figcaption>"),
+    (r" ?Practical checks for a similar brief, not measured results\.", ""),
+    (r" ?These are planning checks for a similar brief, not a claim that[^.<]*\.", ""),
+    (r" ?The agency showcase is the source for this project and its visuals\.", ""),
+    (r"These are my design observations, not a claim of measured sales or conversion results\.", "These are my design observations."),
+    (r"It is part of our agency portfolio; the work is presented here with that attribution\.", "It is part of our agency portfolio."),
+    (r" ?These are considerations for a new brief; the agency showcase documents the published project\.", ""),
+    (r"The full Xylo Solutions showcase provides the original project context and visuals\. I do not attach revenue or conversion figures where verified measurements are not available\.", "See the full project and its visuals on the Xylo Solutions website."),
+    (r" ?I do not attach revenue or conversion figures where verified measurements are not available\.", ""),
+    (r" ?The project description and linked platform documentation were checked in November 2026; no revenue, conversion or safety outcome is inferred\.", ""),
+    (r"This is a hypothetical content arrangement, not a claim about a particular merchant[’']s products\.", "This is an example."),
+    (r" ?These are practical planning recommendations, not observations about an unverified merchant store\.", ""),
+    (r" ?It is not a claim that this project had duplicate tracking events or that a tracking repair produced a particular advertising result\.", ""),
+    (r" ?It is not evidence of a particular conversion increase or of the effectiveness of any supplement\.", ""),
+    (r"These are the documented project facts; the following analysis is guidance for brands facing similar decisions, not a report of measured sales outcomes\.", "The notes below are guidance for brands facing similar decisions."),
+    (r"Project examples are presented with their agency attribution\.", "Project examples are work delivered through Xylo Solutions."),
+    (r"You can explore the portfolio from the homepage\.", "Go back to the homepage, or see my services and projects."),
+    (r"<p>\s*</p>", ""),
+    # one name for the blog, and no second author box
+    (r">Insights</a>", ">Blog</a>"), (r'"name":"Insights"', '"name":"Blog"'),
+    (r'<section><aside class="author-note">\s*<h2[^>]*>[^<]*</h2><p>.*?</p>(.*?)</aside></section>', r"\1"),
+    (r'<aside class="author-note">\s*<h2[^>]*>[^<]*</h2><p>.*?</p>(.*?)</aside>', r"\1"),
+]
+
 def convert(path):
     h = orig(path)
     for a, b in COPY_FIXES: h = h.replace(a, b)
+    for a, b in RX_FIXES: h = re.sub(a, b, h)
     h = re.sub(r'[^.>]*Read the <a href="/guides/(?:' + "|".join(REMOVED) + r')/">[^<]*</a>[^.<]*\.', "", h)
     head = h[:h.find("</head>")]
     # keep SEO tags, swap styles and fonts
@@ -42,6 +90,7 @@ def convert(path):
                   lambda m: f'<script type="application/ld+json" id="site-schema">{fix_schema(m.group(1))}</script>', head, flags=re.S)
     head = head.replace('<meta name="theme-color" content="#000000">',
         f'<meta name="theme-color" content="#12100e"><link rel="preload" href="/assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/v2.css?v={B.V}">')
+    head = re.sub(r'<script[^>]*src="/assets/app\.min\.js[^>]*></script>', "", head)  # old site script: needs the old menu and stops with an error
     if "v2.css" not in head: raise SystemExit(f"no theme-color anchor in {path}")
     main = h[h.find("<main"): h.find("</main>") + 7]
     crumbs = re.search(r'<nav class="breadcrumbs"[^>]*><ol>(.*?)</ol></nav>', main, re.S)
@@ -76,7 +125,7 @@ def convert(path):
             im = re.sub(r'\sdata-cms="[^"]*"', "", im)
             out.append(f'<article class="bcard2"><a class="th" href="{href}" tabindex="-1" aria-hidden="true">{im}</a>'
                        f'<span class="badge">{(tag.group(1).title() if tag else "Project")}</span><div class="tx"><h2><a href="{href}">{name}</a></h2>'
-                       f'<p>{p.group(1) if p else ""}</p><a class="rm" href="{href}">View project »</a></div></article>')
+                       f'<p>{card_text(p.group(1)) if p else ""}</p><a class="rm" href="{href}">View project »</a></div></article>')
         body_main = f'<section class="art-band">{trail}{h1}{lead_html}</section><section class="blog-sec"><div class="wrap"><div class="bgrid">{"".join(out)}</div></div></section>'
     else:
         body_main = f'<section class="art-band">{trail}{h1}{lead_html}</section><div class="prose">{inner}</div>'
@@ -87,7 +136,8 @@ def convert(path):
         body_main += ('<section class="end-cta on-dark"><div class="wrap"><h2 class="display"><span>Want a second opinion?</span><span class="a">Get a free website audit.</span></h2>'
                       '<div class="actions"><a class="btn" href="/free-audit/">Get my free audit</a></div></div></section>')
     out = head + "</head>\n<body>\n" + B.header(cur) + f'\n<main id="main">\n{body_main}\n</main>\n' + B.footer() + "\n</body></html>\n"
-    open(path, "w", encoding="utf-8").write(out)
+    for a, b in RX_FIXES: out = re.sub(a, b, out)  # again, now that the old data-cms attributes are gone
+    open(path, "w", encoding="utf-8").write(B.polish(out))
 
 for f in files:
     convert(f)

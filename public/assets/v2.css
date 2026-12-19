@@ -1399,3 +1399,45 @@ dialog.rv .stars{color:var(--honey)}
 @keyframes mapring{from{transform:scale(.25);opacity:1}to{transform:scale(1.5);opacity:0}}
 @media (max-width:767px){.countries button{min-height:36px;padding:5px 13px}}
 @media (prefers-reduced-motion:reduce){.map .glow{animation:none}.map .ring,.map .dot{animation:none}}
+/* Final check before launch (2026-12-19) */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body>main{flex:1 0 auto;width:100%;min-width:0}
+body>.header,body>.footer,body>.ct-foot{flex:none}
+.jcard h2,.bcard2 h2,.pull p.display,.ct-sub,.sec-head p,.op-intro,.ch-h{text-wrap:balance}
+.prose p,.prose li,.rcard blockquote,.sec p,.jcard p{text-wrap:pretty}
+/* services: rows read 01 02 03 with equal heights */
+@media (min-width:768px){.qgrid{columns:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}.qgrid>li{display:flex;margin:0;min-width:0}.qgrid>li>*{width:100%}}
+/* story chapters share one left edge */
+.ch-h span{display:block}
+.chap.first .ch-img{width:100%;aspect-ratio:580/540}
+.crumbs{align-items:center}
+@media (min-width:1301px){.chap.dark .cin,.chap.light .cin,.promo .cin{max-width:1220px;grid-template-columns:580px 580px;gap:20px 60px}}
+/* contact */
+.audit-field select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235e5751' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
+.audit-form legend{padding:0}
+.vsl .box img{object-position:50% 18%}
+/* blog pages */
+.jpager a,.jpager span:not(.sr){display:grid;place-items:center;min-width:44px;height:44px;border-radius:99px}
+.jpager .pn{padding:0 10px}
+.jpager [aria-current]{background:var(--ink);color:#fff;font-weight:700}
+/* article and service pages */
+.prose>.btn,.prose>p>.btn{margin-bottom:8px}
+.prose section+section,.prose details+section{margin-top:48px}
+.prose details+h2,.prose .editorial-addition>details+h2,.prose section>details+h2{margin-top:48px}
+.prose section>h2:first-child,.prose aside>h2:first-child,.prose .box>h2:first-child{margin-top:0}
+.prose figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--soft)}
+.prose>h2:not(:first-child){margin-top:44px}
+/* easy to tap, and no zoom on iPhone */
+@media (max-width:1023px){
+  .f-form input{font-size:16px}
+  .f-legal nav{gap:8px 22px;flex-wrap:wrap}.f-legal a{display:inline-flex;align-items:center;min-height:40px}
+  .crumbs a{display:inline-flex;align-items:center;min-height:32px}
+  .jmore,.bcard2 .rm,.tlink{display:inline-flex;align-items:center;min-height:40px}
+  .jmore{margin-top:14px}
+}
+@media (max-width:767px){.bcard.light::before{background:linear-gradient(180deg,rgba(239,237,234,0) 150px,#efedea 214px)}.vsl .box img{aspect-ratio:5/4;object-position:50% 30%}}
+@media (max-width:380px){.nav .nav-cta{padding-inline:14px}}
+@media (max-width:1023px){.ct-logo,.ct-foot a{display:inline-flex;align-items:center;min-height:40px}}
+@media (min-width:1024px){.social{margin-left:-8px}}
+@media (max-width:767px){.jpager{gap:0;justify-content:space-between}.jpager a,.jpager span:not(.sr){min-width:40px;height:40px;white-space:nowrap}.jpager .pn{padding:0 4px}}
+.ws p{text-wrap:balance}
