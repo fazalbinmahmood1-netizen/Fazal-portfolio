@@ -10,6 +10,8 @@ V2_BUILT = {"public/index.html", "public/services/index.html", "public/free-audi
             "public/about/index.html", "public/reviews/index.html", "public/blog/index.html", "public/contact/index.html"}
 files = subprocess.run(["git", "ls-tree", "-r", "--name-only", BASE, "public"], capture_output=True, text=True, check=True).stdout.split()
 files = [f for f in files if f.endswith(".html") and f not in V2_BUILT and not f.startswith("public/blog/page/")]
+REMOVED = ["hire-shopify-developer-pakistan", "sell-internationally-pakistan-shopify", "shopify-payment-gateways-pakistan"]  # deleted guides, redirected in public/_redirects
+files = [f for f in files if f.split("/")[-2] not in REMOVED]
 
 def orig(path):
     return subprocess.run(["git", "show", f"{BASE}:{path}"], capture_output=True, text=True, check=True).stdout
@@ -30,6 +32,7 @@ COPY_FIXES = [
 def convert(path):
     h = orig(path)
     for a, b in COPY_FIXES: h = h.replace(a, b)
+    h = re.sub(r'[^.>]*Read the <a href="/guides/(?:' + "|".join(REMOVED) + r')/">[^<]*</a>[^.<]*\.', "", h)
     head = h[:h.find("</head>")]
     # keep SEO tags, swap styles and fonts
     head = re.sub(r'<link rel="preload"[^>]*font[^>]*>', "", head)

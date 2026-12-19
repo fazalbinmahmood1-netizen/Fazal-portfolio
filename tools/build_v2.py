@@ -6,7 +6,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v4d"
+V = "20261219-v4e"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -46,7 +46,7 @@ SVC = {s["slug"]: s for s in DATA["services"]}
 GUIDE = {g["slug"]: g for g in DATA["guides"]}
 PROJ = {p["slug"]: p for p in DATA["projects"]}
 GIMG_POOL = ["elira-vogue-firenze", "luvrili", "glowing-flames", "marwa-jewels", "niviru-perfumes", "melanated-love", "echocalm", "apollo-untold", "papier-wallpaper", "oqba-perfumes", "yaro-nutrition", "sparkx-ebikes", "purevara", "zera"]
-GIMG = {"shopify-cycling-accessories-store-examples": "weflex", "shopify-wellness-store-design-examples": "echocalm", "shopify-supplement-product-page-checklist": "yaro-nutrition", "shopify-meta-pixel-duplicate-purchase-events": "genius-auto-care", "shopify-personalised-gift-merchandising": "apollo-untold"}  # photo matches the topic
+GIMG = {"mobile-store-review": "luvrili", "one-hour-ecommerce-ux-audit": "glowing-flames", "personalised-product-flow": "marwa-jewels", "shopify-cycling-accessories-store-examples": "weflex", "shopify-meta-pixel-duplicate-purchase-events": "genius-auto-care", "shopify-personalised-gift-merchandising": "apollo-untold", "shopify-redesign-checklist": "oqba-perfumes", "shopify-supplement-product-page-checklist": "yaro-nutrition", "shopify-wellness-store-design-examples": "echocalm", "store-speed-checklist": "purevara", "woocommerce-shopify-seo-migration": "zera"}  # one fixed photo per guide
 def gimg(g, size=""):
     if g["slug"] in GIMG: return img(GIMG[g["slug"]], size)
     i = [x["slug"] for x in DATA["guides"]].index(g["slug"])
@@ -308,7 +308,6 @@ def build_audit():
     page("/free-audit/", title, desc, body, "/free-audit/", ld=ld, og=img("papier-wallpaper"))
 
 # ================================================================= GUIDES
-GUIDES_SHOWN = sorted(DATA["guides"], key=lambda g: "pakistan" in g["slug"])  # general guides first
 def build_guides():
     title = "Free Website & Shopify Guides | Fazal bin Mahmood"
     desc = "Free practical guides by Fazal bin Mahmood (Fazal Mahmood) on Shopify, website speed, UX, SEO migration and Meta tracking. Simple checklists you can use today."
@@ -320,7 +319,7 @@ def build_guides():
         eb = '<p class="eyebrow">Featured guide</p>' if i == 0 else ""
         cls = "" if i == 0 else " flip"
         return f'<article class="prow{cls}"><a class="art" href="{g["url"]}" aria-label="{e(g["h1"])}">{book(short)}</a><div class="rcopy">{eb}<h3 class="display">{e(g["h1"])}</h3><p class="sub">{e(sub)}</p><div class="rt"><p>{e(t1)}</p><p>{e(t2)}</p></div><div class="actions"><a class="btn" href="{g["url"]}">Read the guide</a></div></div></article>'
-    cards = "".join(f'<article class="bcard2"><a class="th" href="{g["url"]}" tabindex="-1" aria-hidden="true"><img src="{gimg(g, "720")}" width="720" height="467" alt="" loading="lazy"></a><span class="badge">Guide</span><div class="tx"><h2><a href="{g["url"]}">{e(g["h1"])}</a></h2><p>{e(g["desc"])}</p><a class="rm" href="{g["url"]}">Read more »</a></div></article>' for g in GUIDES_SHOWN)
+    cards = "".join(f'<article class="bcard2"><a class="th" href="{g["url"]}" tabindex="-1" aria-hidden="true"><img src="{gimg(g, "720")}" width="720" height="467" alt="" loading="lazy"></a><span class="badge">Guide</span><div class="tx"><h2><a href="{g["url"]}">{e(g["h1"])}</a></h2><p>{e(g["desc"])}</p><a class="rm" href="{g["url"]}">Read more »</a></div></article>' for g in DATA["guides"])
     body = f'''<section class="hero-split on-dark" aria-labelledby="h1">
 <figure class="media"><img src="{img("niviru-perfumes")}" width="1000" height="649" alt="" fetchpriority="high"></figure>
 <div class="wrap"><div class="hc"><p class="eyebrow hero-eyebrow">Free guides for store owners</p>
@@ -336,7 +335,7 @@ def build_guides():
 <section class="sec sec-mint" aria-labelledby="feat"><div class="wrap"><div class="sec-head"><h2 id="feat" class="display">Start with<br>these two</h2><p>The two guides that fix the most common problems I see.</p></div>{prow(0, feat[0])}</div></section>
 <section class="sec" aria-label="Speed checklist"><div class="wrap">{prow(1, feat[1])}</div></section>
 <section id="all" class="sec sec-grey" aria-labelledby="allh"><div class="wrap"><div class="sec-head"><h2 id="allh" class="display">All<br>guides</h2><p>Shopify, UX, speed, SEO migration and ads tracking.</p></div><div class="bgrid">{cards}</div></div></section>'''
-    items = [{"@type": "ListItem", "position": i + 1, "url": SITE + g["url"], "name": g["h1"]} for i, g in enumerate(GUIDES_SHOWN)]
+    items = [{"@type": "ListItem", "position": i + 1, "url": SITE + g["url"], "name": g["h1"]} for i, g in enumerate(DATA["guides"])]
     ld = schema("/guides/", title, desc, "CollectionPage", [{"@type": "ItemList", "itemListElement": items}], [("Home", "/"), ("Guides", "/guides/")])
     page("/guides/", title, desc, body, "/guides/", ld=ld, og=img("niviru-perfumes"))
 
