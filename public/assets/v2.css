@@ -1493,5 +1493,7 @@ body>.header,body>.footer,body>.ct-foot{flex:none}
 .prose .res-box{margin-top:22px}
 @media (max-width:767px){.prose .short{padding:18px 20px}.prose .short p{font-size:17px}.prose .facts{grid-template-columns:1fr 1fr;padding:20px}.prose .cq p{font-size:18px}.prose .tbl table{min-width:480px;font-size:14px}}
 .prose h2,.prose h3{text-wrap:balance}
-@media (max-width:767px){.footer .social{display:flex;flex-wrap:nowrap;gap:0;justify-content:space-between;max-width:190px;margin-left:-10px}.footer .social a{flex:1 1 0;max-width:44px;width:auto;display:grid;place-items:center;min-width:0}
+@media (max-width:767px){.footer .social{display:flex;flex-wrap:wrap;gap:0;justify-content:flex-start;margin-left:-12px;margin-right:-12px}.footer .social a{flex:0 0 44px;display:grid;place-items:center;min-width:0}
 .prose .tbl table{min-width:0;font-size:13.5px}.prose .tbl th,.prose .tbl td{padding:9px 10px 9px 0}.prose .tbl td:last-child,.prose .tbl th:last-child{padding-right:0}}
+.social{grid-template-columns:repeat(5,32px)}
+.prose h2[id]{scroll-margin-top:110px}

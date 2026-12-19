@@ -8,7 +8,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v15a"
+V = "20261219-v16a"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -16,7 +16,7 @@ FACTS = dict(projects="700+", rating="4.9", reviews="239", countries="30+", sinc
 SOCIAL = OrderedDict([
     ("LinkedIn", "https://www.linkedin.com/in/fazalbinmahmood/"),
     ("Fiverr", "https://www.fiverr.com/sellers/fazalbm"),
-    ("Instagram", None),   # waiting for Fazal's link
+    ("Instagram", "https://www.instagram.com/fazal.scales/"),
     ("Behance", "https://www.behance.net/fazalmahmood4"),
     ("Dribbble", "https://dribbble.com/FazalMahmood"),
 ])
