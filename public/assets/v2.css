@@ -1355,3 +1355,6 @@ dialog.rv::backdrop{background:rgba(25,22,20,.6)}
 .display .a,.jhead h1 span:last-child,.ct h1 span,.ct-close h2 span{background:linear-gradient(transparent 80%,var(--honey) 80%,var(--honey) 91%,transparent 91%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .nav .display .a,.hero-home .display .a,.stats-strip .display .a,.op .display .a,.hero-split .display .a,.band .display .a,.cta-card .display .a,.promo .display .a,.chap.dark .display .a,.rv-band .display .a,.ws .display .a,.end-cta .display .a,.on-dark .display .a{background:none}
 .ct h1 span,.ct-close h2 span{background:none;text-decoration:underline var(--honey) .11em;text-underline-offset:.12em}
+.rv-list .rv-sub{margin:-8px 0 26px;max-width:640px;color:var(--soft);font-size:17px;line-height:1.55}.rv-list .rv-sub a{color:var(--ink);font-weight:600;text-decoration:underline var(--honey) 2px;text-underline-offset:4px;white-space:nowrap}
+@media (max-width:767px){.rv-list .rv-sub{font-size:16px;margin:-4px 0 20px}}
+dialog.rv .stars{color:var(--honey)}

@@ -6,7 +6,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v8c"
+V = "20261219-v9b"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -149,13 +149,14 @@ def book(title, kicker="Free guide", by="Fazal bin Mahmood", cls=""):
     return f'<div class="book {cls}" aria-hidden="true"><div class="back"></div><div class="side"></div><div class="front"><span class="k">{e(kicker)}</span><span class="t">{e(title)}</span><span class="by">{e(by)}</span></div></div>'
 
 REV = DATA["reviews"]
+TOP = REV[:42]  # hand picked: used on Home, Services, Contact and the spotlight
 def words(t): return len(t.split())
 def stars(r): return "★★★★★" if r["stars"] >= 5 else "★★★★☆"
 def who(r, role=None):
     return f'<div class="who"><span class="av" aria-hidden="true">{e(r["user"][0])}</span><span><b>{e(r["user"])}</b><em>{e(role or r["country"] + " · Fiverr review")}</em></span></div>'
 def pick(lo, hi, n, skip=()):
     out, seen = [], set(skip)
-    for r in REV:
+    for r in TOP:
         if r["stars"] >= 5 and lo <= words(r["text"]) <= hi and r["user"] not in seen:
             out.append(r); seen.add(r["user"])
         if len(out) == n: break
@@ -167,6 +168,7 @@ def marquee(cards, dur="128s", cls="", label="Client reviews"):
             f'<ul>{lst}</ul><ul aria-hidden="true">{lst}</ul></div></div>')
 
 def first_line(t, n=11):
+    t = re.sub(r"^[^\w(]+", "", t)  # drop leading stars and emoji
     s = re.split(r"(?<=[.!?])\s", t.strip())[0]
     w = s.split()
     return (" ".join(w[:n]).rstrip(",.;:") + "…") if len(w) > n else s
@@ -375,17 +377,19 @@ def build_story():
 
 # ================================================================= REVIEWS
 REGION = {"United States": "us", "Canada": "ca", "United Kingdom": "uk", "Australia": "au",
-          "Qatar": "me", "Israel": "me", "United Arab Emirates": "me", "Netherlands": "eu", "Germany": "eu", "Poland": "eu"}
+          "Qatar": "me", "Israel": "me", "United Arab Emirates": "me", "Netherlands": "eu", "Germany": "eu", "Poland": "eu", "Kuwait": "me", "Saudi Arabia": "me", "Egypt": "me",
+          **{c: "eu" for c in ("Spain", "Italy", "Lithuania", "Sweden", "Belgium", "Portugal", "Austria", "Switzerland", "Denmark", "France", "Hungary", "Albania")}}
 def build_reviews():
     title = "Fazal bin Mahmood Reviews: 4.9 Stars from 239 Fiverr Clients"
     desc = "Read real client reviews of Fazal bin Mahmood (Fazal Mahmood): rated 4.9 out of 5 from 239 reviews on Fiverr by store owners, founders and agencies."
     def tile(r, i):
         cat = REGION.get(r["country"], "more")
+        lg = f' lang="{r["lang"]}"' if r.get("lang") else ""
         return (f'<article class="rtile" data-cat="{cat}" data-stars="{stars(r)}"><button class="rmedia" type="button" aria-label="Read the full review from {e(r["user"])}">'
                 f'<img src="{img(PROJ_ORDER[i % len(PROJ_ORDER)], "480")}" width="480" height="311" alt="" loading="lazy"><span class="qm" aria-hidden="true">“</span><span class="st" aria-hidden="true">{stars(r)}</span>'
-                f'<span class="playb" aria-hidden="true">{ARROW}</span><span class="rl">{e(first_line(r["text"]))}</span></button>'
-                f'<div class="rmeta"><h3>{e(r["user"])}</h3><span>{e(r["country"])}</span></div><blockquote>{e(r["text"])}</blockquote></article>')
-    spot = sorted([r for r in REV if r["stars"] >= 5], key=lambda r: -words(r["text"]))
+                f'<span class="playb" aria-hidden="true">{ARROW}</span><span class="rl"{lg}>{e(first_line(r["text"]))}</span></button>'
+                f'<div class="rmeta"><h3>{e(r["user"])}</h3><span>{e(r["country"])}</span></div><blockquote{lg}>{e(r["text"])}</blockquote></article>')
+    spot = sorted([r for r in TOP if r["stars"] >= 5], key=lambda r: -words(r["text"]))
     seen, sp = set(), []
     for r in spot:
         if r["country"] not in seen: sp.append(r); seen.add(r["country"])
@@ -411,7 +415,8 @@ def build_reviews():
 <div class="op-actions"><a class="op-btn" href="#all">Browse client reviews</a></div></div>
 <div class="op-voices">{"".join(voice(r, i) for i, r in enumerate(voices))}</div></section>
 <section class="rv-band" style="--band-img:url({img("weflex")})" aria-label="Client spotlight"><div class="spot" data-label="Client spotlight"><div class="spot-grid">{"".join(stile(r, i) for i, r in enumerate(sp))}</div></div></section>
-<section class="rv-list" aria-labelledby="all"><div class="rv-in"><h2 id="all" class="rv-h">{len(REV)} client reviews</h2>
+<section class="rv-list" aria-labelledby="all"><div class="rv-in"><h2 id="all" class="rv-h">{FACTS["rating"]} stars from {FACTS["reviews"]} reviews</h2>
+<p class="rv-sub">Every written review rated 4 stars or higher, in my clients’ own words. <a href="https://www.fiverr.com/fazalbm" rel="noopener" target="_blank">See all {FACTS["reviews"]} on Fiverr</a></p>
 <div class="filters" role="group" aria-label="Filter reviews by country">{btns}</div>
 <div class="rgrid">{"".join(tile(r, i + 4) for i, r in enumerate(REV))}</div>
 <div class="more"><button type="button">Load more reviews</button></div></div></section>
@@ -458,7 +463,7 @@ def build_contact():
     if 'id="audit-form"' not in src:
         raise SystemExit("contact page no longer holds the original audit form")
     form = src[src.find('<form id="audit-form"'): src.find("</form>") + 7]
-    pool = [r for r in REV if r["stars"] >= 5 and 6 <= words(r["text"]) <= 34]
+    pool = [r for r in TOP if r["stars"] >= 5 and 6 <= words(r["text"]) <= 34]
     rows = [[f'<article class="ccard"><blockquote>{e(r["text"])}</blockquote>{who(r, r["country"])}</article>' for r in pool[k::4]] for k in range(4)]
     ld = schema("/contact/", title, desc, "ContactPage", trail=[("Home", "/"), ("Work with me", "/contact/")])
     html_ = head("/contact/", title, desc, ld) + f'''
