@@ -1358,3 +1358,33 @@ dialog.rv::backdrop{background:rgba(25,22,20,.6)}
 .rv-list .rv-sub{margin:-8px 0 26px;max-width:640px;color:var(--soft);font-size:17px;line-height:1.55}.rv-list .rv-sub a{color:var(--ink);font-weight:600;text-decoration:underline var(--honey) 2px;text-underline-offset:4px;white-space:nowrap}
 @media (max-width:767px){.rv-list .rv-sub{font-size:16px;margin:-4px 0 20px}}
 dialog.rv .stars{color:var(--honey)}
+/* Review cards (2026-12-19): the client's words instead of borrowed project photos */
+.more[hidden],.rcard[hidden]{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rcount{margin:-14px 0 18px;font-size:14px;color:var(--muted)}
+.rcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rcard{position:relative;display:flex;flex-direction:column;min-width:0;padding:26px 26px 22px;border:1px solid #e6e1da;border-radius:14px;background:#faf8f5;color:#1c1917;text-align:left}
+.rcard .rs{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:16px;line-height:1;letter-spacing:2px;color:var(--honey)}
+.rcard .rs b{font:600 14px/1 var(--body);letter-spacing:0;color:#1c1917}
+.rcard blockquote{margin:0;font-size:16px;line-height:1.6;color:#2f2a26;overflow-wrap:anywhere}
+.rcard.long blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.rcard .rmore{align-self:flex-start;min-height:44px;margin:4px 0 -6px;padding:0;border:0;background:none;color:#1c1917;font:600 14px/1 var(--body);text-decoration:underline var(--honey) 2px;text-underline-offset:5px;cursor:pointer}
+.rcard .rmore:hover{text-decoration-color:currentColor}
+.rcard .rw{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:20px}
+.rcard .av{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--honey);color:#1c1917;font:700 16px/1 var(--body)}
+.rcard .rw>div{min-width:0}
+.rcard .rw h3,.rcard .rw p{margin:0;font:600 15px/1.35 var(--body);letter-spacing:0;text-transform:none;color:#1c1917;overflow-wrap:anywhere}
+.rcard .rc{display:block;font-size:13px;line-height:1.4;color:#6b645d}
+.op-quotes .rcard,.spot-cards .rcard{background:#272321;border-color:#433d38;color:#fff}
+.op-quotes .rs,.spot-cards .rs{color:var(--honey)}
+:is(.op-quotes,.spot-cards) :is(.rs b,.rw h3,.rw p,.rmore){color:#fff}
+:is(.op-quotes,.spot-cards) blockquote{color:#e2e0db}
+:is(.op-quotes,.spot-cards) .rc{color:#afaca7}
+.op-quotes{flex:0 0 min(430px,36vw);display:grid;gap:16px;margin-left:45px}
+.op-quotes .rcard{padding:22px 24px 18px}.op-quotes .rcard.long blockquote{-webkit-line-clamp:4}.op-quotes .rw{padding-top:14px}
+.rv-band .spot{width:min(1120px,calc(100% - 48px));padding-top:44px}
+.spot-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:1023px){.rcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.op-quotes{flex:none;margin:36px 0 0;grid-template-columns:repeat(2,minmax(0,1fr))}.op.proof{flex-direction:column;align-items:stretch}}
+@media (max-width:767px){.rcards,.spot-cards,.op-quotes{grid-template-columns:minmax(0,1fr);gap:14px}.op-quotes{margin:0 5.13vw 40px}.rv-band .spot{width:calc(100% - 36px)}.rcard{padding:22px 20px 18px}.rcount{margin:-8px 0 14px}}
+.rv-band::before,.rv-band::after{display:none}
+@media (max-width:767px){.op-quotes .rcard:nth-child(2){display:none}.spot-cards{display:flex;gap:12px;margin:0 -18px;padding:0 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none}.spot-cards::-webkit-scrollbar{display:none}.spot-cards .rcard{flex:0 0 86%;scroll-snap-align:start}}

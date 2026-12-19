@@ -6,7 +6,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v9b"
+V = "20261219-v10b"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -382,29 +382,24 @@ REGION = {"United States": "us", "Canada": "ca", "United Kingdom": "uk", "Austra
 def build_reviews():
     title = "Fazal bin Mahmood Reviews: 4.9 Stars from 239 Fiverr Clients"
     desc = "Read real client reviews of Fazal bin Mahmood (Fazal Mahmood): rated 4.9 out of 5 from 239 reviews on Fiverr by store owners, founders and agencies."
-    def tile(r, i):
-        cat = REGION.get(r["country"], "more")
+    def card(r, h="h3"):
+        """One review as a plain card: rating, the client's words, who said it. No photos, they were never of the client."""
         lg = f' lang="{r["lang"]}"' if r.get("lang") else ""
-        return (f'<article class="rtile" data-cat="{cat}" data-stars="{stars(r)}"><button class="rmedia" type="button" aria-label="Read the full review from {e(r["user"])}">'
-                f'<img src="{img(PROJ_ORDER[i % len(PROJ_ORDER)], "480")}" width="480" height="311" alt="" loading="lazy"><span class="qm" aria-hidden="true">“</span><span class="st" aria-hidden="true">{stars(r)}</span>'
-                f'<span class="playb" aria-hidden="true">{ARROW}</span><span class="rl"{lg}>{e(first_line(r["text"]))}</span></button>'
-                f'<div class="rmeta"><h3>{e(r["user"])}</h3><span>{e(r["country"])}</span></div><blockquote{lg}>{e(r["text"])}</blockquote></article>')
+        long = len(r["text"]) > 260
+        more = f'<button class="rmore" type="button" aria-label="Read the full review from {e(r["user"])}">Read full review</button>' if long else ""
+        return (f'<article class="rcard{" long" if long else ""}" data-cat="{REGION.get(r["country"], "more")}" data-stars="{stars(r)}">'
+                f'<p class="rs"><span aria-hidden="true">{stars(r)}</span> <b>{r["stars"]:.1f}</b><span class="vh"> out of 5</span></p>'
+                f'<blockquote{lg}>{e(r["text"])}</blockquote>{more}'
+                f'<div class="rw"><span class="av" aria-hidden="true">{e(r["user"][0].upper())}</span><div><{h}>{e(r["user"])}</{h}><span class="rc">{e(r["country"])}</span></div></div></article>')
     spot = sorted([r for r in TOP if r["stars"] >= 5], key=lambda r: -words(r["text"]))
     seen, sp = set(), []
     for r in spot:
         if r["country"] not in seen: sp.append(r); seen.add(r["country"])
         if len(sp) == 7: break
-    voices, sp = sp[4:7], sp[:4]
-    def voice(r, i):
-        return (f'<article class="rtile" data-stars="{stars(r)}"><button class="rmedia" type="button" aria-label="Read the full review from {e(r["user"])}">'
-                f'<img src="{img(PROJ_ORDER[(i * 5 + 2) % len(PROJ_ORDER)], "480")}" width="480" height="311" alt="" fetchpriority="high">'
-                f'<span class="playb" aria-hidden="true">{ARROW}</span><span class="vn">{e(r["user"])}</span></button>'
-                f'<div class="rmeta"><h3>{e(r["user"])}</h3><span>{e(r["country"])}</span></div><blockquote>{e(r["text"])}</blockquote></article>')
-    def stile(r, i):
-        return (f'<article class="rtile" data-stars="{stars(r)}"><button class="rmedia" type="button" aria-label="Read the full review from {e(r["user"])}">'
-                f'<img src="{img(PROJ_ORDER[i % len(PROJ_ORDER)], "480")}" width="480" height="311" alt="" loading="lazy"><span class="playb" aria-hidden="true">{ARROW}</span></button>'
-                f'<h3 class="sh">{e(first_line(r["text"]))}<small><b>{e(r["user"])}</b><span>{e(r["country"])}</span></small></h3>'
-                f'<div class="rmeta"><h3>{e(r["user"])}</h3><span>{e(r["country"])}</span></div><blockquote>{e(r["text"])}</blockquote></article>')
+    voices, sp = sp[4:6], sp[:4]
+    feat = voices + sp  # already shown at the top, so the list starts with different ones
+    listed = [r for r in TOP if r not in feat] + feat + REV[42:]
+    assert len(listed) == len(REV)
     cnt = Counter(REGION.get(r["country"], "more") for r in REV)
     flt = [("all", "All", len(REV)), ("us", "United States", cnt["us"]), ("ca", "Canada", cnt["ca"]), ("uk", "United Kingdom", cnt["uk"]),
            ("eu", "Europe", cnt["eu"]), ("me", "Middle East", cnt["me"]), ("au", "Australia", cnt["au"]), ("more", "More countries", cnt["more"])]
@@ -413,13 +408,14 @@ def build_reviews():
 <div class="op-words"><p class="op-eyebrow">Client reviews</p><h1 id="h1" class="op-h"><span>What clients</span> <span>say about me.</span></h1>
 <p class="op-intro">Store owners, founders and agencies rate my work {FACTS["rating"]} out of 5 from {FACTS["reviews"]} reviews on Fiverr.</p>
 <div class="op-actions"><a class="op-btn" href="#all">Browse client reviews</a></div></div>
-<div class="op-voices">{"".join(voice(r, i) for i, r in enumerate(voices))}</div></section>
-<section class="rv-band" style="--band-img:url({img("weflex")})" aria-label="Client spotlight"><div class="spot" data-label="Client spotlight"><div class="spot-grid">{"".join(stile(r, i) for i, r in enumerate(sp))}</div></div></section>
+<div class="op-quotes">{"".join(card(r, "p") for r in voices)}</div></section>
+<section class="rv-band" aria-label="Client spotlight"><div class="spot" data-label="Client spotlight"><div class="spot-cards">{"".join(card(r) for r in sp)}</div></div></section>
 <section class="rv-list" aria-labelledby="all"><div class="rv-in"><h2 id="all" class="rv-h">{FACTS["rating"]} stars from {FACTS["reviews"]} reviews</h2>
 <p class="rv-sub">Every written review rated 4 stars or higher, in my clients’ own words. <a href="https://www.fiverr.com/fazalbm" rel="noopener" target="_blank">See all {FACTS["reviews"]} on Fiverr</a></p>
 <div class="filters" role="group" aria-label="Filter reviews by country">{btns}</div>
-<div class="rgrid">{"".join(tile(r, i + 4) for i, r in enumerate(REV))}</div>
-<div class="more"><button type="button">Load more reviews</button></div></div></section>
+<p class="rcount" aria-live="polite"></p>
+<div class="rcards">{"".join(card(r) for r in listed)}</div>
+<div class="more"><button type="button">Show more reviews</button></div></div></section>
 <dialog class="rv" aria-label="Client review"><div class="in"><button class="close" type="button" aria-label="Close">×</button><p class="stars"></p><blockquote></blockquote><div class="who"><span class="av"></span><span><b></b><em></em></span></div></div></dialog>'''
     ld = schema("/reviews/", title, desc, trail=[("Home", "/"), ("Reviews", "/reviews/")])
     page("/reviews/", title, desc, body, "/reviews/", ld=ld)
