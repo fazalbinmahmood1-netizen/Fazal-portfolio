@@ -12,7 +12,7 @@ Two people can land on the same jewelry store with different plans. One already 
 New launches can have their own campaign look while the categories stay where they were. A returning customer does not need to learn the store again each season, and the team can promote a full set without hiding the single pieces inside it.
 
 @@ aura-by-karima | Aura by Karima: beauty landing page | A Shopify beauty landing page for Aura by Karima that connects before and after photos, product benefits and customer feedback in a clear order. | Beauty products | Homepage, product presentation | shopify
-Aura by Karima needed a landing page where the result, the product and the proof make sense together. We redesigned the homepage and product presentation around that reading order.
+Aura by Karima needed a landing page where the result, the product and the proof make sense together. We planned the homepage and the way each product is shown in that same order.
 ## The problem to solve
 Before and after photos get attention fast. They also raise a question: which product did this? If the page does not answer straight away, the photo is interesting but it does not help anyone buy.
 ## What we designed
@@ -53,8 +53,8 @@ EchoCalm sells a tuning fork for relaxation routines. Most visitors have never u
 ## The problem to solve
 When a product is unfamiliar, a good photo is not enough. The visitor is still thinking: what would I do with this? Asking for a purchase before answering that question loses people who might have been interested.
 ## What we designed
-- A clear explanation of how the tool is used
-- The routine the brand describes, shown as steps a person can picture
+- Simple instructions for using the tuning fork
+- The brand's routine, shown as steps a person can picture
 - FAQs for the questions that are left once the basics are clear
 - Guarantee information placed near the buying decision
 ## What we kept out of the FAQ
@@ -223,7 +223,7 @@ We made sure every click adds information. The brand story lives on the homepage
 @@ sparkx-ebikes | SparkX eBikes: e-bike store design | Shopify catalog design for SparkX eBikes. Conversion rate grew 34% in 4 weeks after the redesign and average order value rose by $150. | Electric bikes and parts | Navigation, product pages, mobile | shopify
 SparkX sells complete e-bikes and the parts that go on them. We separated those two journeys. Four weeks after the redesign the conversion rate was 34% higher, and the average order value was up by $150.
 ## The problem to solve
-Someone buying a first e-bike wants to explore. Someone replacing a part wants one answer: will it fit my bike? A part can look right in a photo and still be the wrong one.
+Someone buying a first e-bike wants to explore. Someone replacing a part wants one answer: will it fit my bike? In a photo, the wrong part often looks just like the right one.
 ## What we designed
 - Separate navigation for complete bikes, performance parts and accessories
 - Action images and video for people exploring the range

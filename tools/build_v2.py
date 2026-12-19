@@ -8,7 +8,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v16a"
+V = "20261219-v17a"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -355,7 +355,7 @@ def build_audit():
     title = "Free Website Audit | Fazal bin Mahmood"
     desc = "Get a free 15 minute website audit with Fazal bin Mahmood (Fazal Mahmood). Find what stops visitors from buying and get one clear next step. No obligation."
     steps = [("Your goal", "Start here", "What you want more visitors to do: buy, book or enquire."),
-             ("First impression", "Design and message", "Is it clear what you sell and who it is for within a few seconds?"),
+             ("First impression", "Design and message", "Can a new visitor tell in a few seconds what you sell and if it is right for them?"),
              ("Mobile journey", "UX and checkout", "Can a visitor on a phone find, choose and pay without friction?"),
              ("Speed and SEO", "Technical basics", "Quick checks on load speed, page titles and how Google sees your site."),
              ("Ads and landing pages", "Marketing", "Do your ads send people to a page that matches the offer?"),

@@ -379,7 +379,7 @@ We fix the agreed points, hand over files and access, and step back.
 We already work with clients in 30+ countries, so online projects are normal for us. We agree hours, channels and response times at the start, which avoids most problems later.
 ## Prices for agencies
 | Plan | Price | What you get |
-| Trial task | $99 USD | Up to 8 hours of work, delivered in 48 hours |
+| Trial task | $99 USD | A small job of up to 8 hours, ready within 48 hours |
 | Hours bank | $1,000 USD a month | 50 hours for any project, and 10 unused hours roll over |
 | Dedicated developer | $1,500 USD a month | 160 hours from a developer who works only for your agency |
 Prefer a fixed price per project? Websites start from $500 and Shopify stores from $700.

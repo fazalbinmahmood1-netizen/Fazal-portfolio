@@ -208,13 +208,13 @@ I start with a free 15 minute audit call. If you want my help, I send a scope an
 ? Can I get an exact price on the first call? | For a Shopify redesign package, the prices are on this page. For other projects I need the page list, features and content first. Then you get a written scope and price.
 
 @@ website-timeline | How long does it take to build a website? | How Long Does a Website Take to Build? | How long a website takes: 1 to 4 weeks for my Shopify redesign packages, the stages from plan to launch and how to avoid delays. | services: web-development,shopify-migration,shopify-redesign
-A focused Shopify redesign takes about 1 week and a larger one 2 to 4 weeks. Other websites depend on the scope, the content and how fast decisions are made. Waiting for text, photos and feedback is often slower than the build.
+My Shopify redesigns take about 1 week for a small job and 2 to 4 weeks for a bigger one. Other websites depend on the scope, the content and how fast decisions are made. Waiting for text, photos and feedback is often slower than the build.
 ## My Shopify redesign timelines
 | Package | What changes | Typical time |
 | Store Fix | Mobile layout, product page, trust and shipping information | About 1 week |
 | Conversion Rebuild | Homepage, collection, product page and cart | 2 to 3 weeks |
 | Growth Funnel | All of that plus an ad landing page and offers after purchase | About 4 weeks |
-Large catalogs and custom features add time. The written scope gives you the dates before work starts. Prices are in my [website cost guide](/guides/website-cost/).
+If you sell many products or need something custom, it takes longer. I put the dates in writing before I start. Prices are in my [website cost guide](/guides/website-cost/).
 ## The stages of a website project
 | Stage | What happens | What you do |
 | Plan | Goals, page list, features, price | Answer questions, agree the scope |
