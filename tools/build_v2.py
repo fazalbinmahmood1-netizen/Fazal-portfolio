@@ -6,7 +6,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v10b"
+V = "20261219-v11b"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -179,7 +179,7 @@ def build_home():
     desc = "Fazal bin Mahmood (Fazal Mahmood) helps brands scale with websites that sell and marketing that brings the right customers. Founder of Xylo Solutions."
     mq = pick(15, 60, 10)
     qcards = [f'<article class="qcard"><p class="fig">5.0<small>★</small></p><p class="micro">Fiverr review · {e(r["country"])}</p><blockquote>{e(r["text"])}</blockquote>{who(r, r["country"])}</article>' for r in mq]
-    clist = "".join(f"<li>{e(c)}</li>" for c in COUNTRIES)
+    clist = "".join(f'<li><button type="button">{e(c)}</button></li>' for c in COUNTRIES)
     posts = [GUIDE["shopify-redesign-checklist"], GUIDE["store-speed-checklist"], GUIDE["mobile-store-review"]]
     post_html = "".join(f'<a class="post" href="{g["url"]}"><div class="img ph"><img src="{gimg(g, "720")}" width="720" height="467" alt="" loading="lazy"></div><div class="pb"><span class="micro">Guide</span><h3>{e(g["h1"])}</h3><div class="meta"><span>Free guide</span><b>Read now</b></div></div></a>' for g in posts)
     body = f'''<section class="hero-home" aria-labelledby="h1">

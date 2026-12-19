@@ -1388,3 +1388,14 @@ dialog.rv .stars{color:var(--honey)}
 @media (max-width:767px){.rcards,.spot-cards,.op-quotes{grid-template-columns:minmax(0,1fr);gap:14px}.op-quotes{margin:0 5.13vw 40px}.rv-band .spot{width:calc(100% - 36px)}.rcard{padding:22px 20px 18px}.rcount{margin:-8px 0 14px}}
 .rv-band::before,.rv-band::after{display:none}
 @media (max-width:767px){.op-quotes .rcard:nth-child(2){display:none}.spot-cards{display:flex;gap:12px;margin:0 -18px;padding:0 18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none}.spot-cards::-webkit-scrollbar{display:none}.spot-cards .rcard{flex:0 0 86%;scroll-snap-align:start}}
+/* Country buttons light up their country on the map (2026-12-19) */
+.countries li{padding:0;border:0}
+.countries button{padding:5px 11px;border:1px solid var(--hair-dark);border-radius:99px;background:none;color:var(--soft);font:inherit;line-height:inherit;cursor:pointer}
+.map path.on{transition:fill .2s,opacity .3s}.map .lit path.on{opacity:.3}
+.map .glow{fill:var(--honey);stroke:var(--honey);stroke-width:1.2;pointer-events:none;filter:drop-shadow(0 0 5px var(--honey)) drop-shadow(0 0 14px var(--honey));animation:mapglow 2s ease-in-out both}
+.map .ring{fill:none;stroke:var(--honey);stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:mapring 1s ease-out 2 both}
+.map .dot{fill:var(--honey);stroke:#1c1917;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none;animation:mapglow 2s ease-in-out both}
+@keyframes mapglow{0%,100%{opacity:0}15%,45%,85%{opacity:1}65%{opacity:.6}}
+@keyframes mapring{from{transform:scale(.25);opacity:1}to{transform:scale(1.5);opacity:0}}
+@media (max-width:767px){.countries button{min-height:36px;padding:5px 13px}}
+@media (prefers-reduced-motion:reduce){.map .glow{animation:none}.map .ring,.map .dot{animation:none}}
