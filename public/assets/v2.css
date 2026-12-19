@@ -1166,9 +1166,6 @@ dialog.rv::backdrop{background:rgba(26,22,17,.6)}
 
 /* ===== Premium pass 2026-12-19 ===== */
 :root{--bronze:#a06d22}
-.rvl{opacity:0}.rvl.in{opacity:1;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}}
-@media print{.rvl{opacity:1}}
 /* richer gold on the large headline words only; small text keeps the darker bronze */
 .display .a,.op h1 span:last-child,.jhead h1 span:last-child,.ct h1 span,.ct-close h2 span{color:var(--bronze)}
 /* one quiet metal finish for gold buttons, no glow */
@@ -1240,3 +1237,57 @@ dialog.rv::backdrop{background:rgba(26,22,17,.6)}
 .audit-field input,.audit-field select{width:100%;min-width:0}
 .hero-home .hero-photo{-webkit-mask:linear-gradient(#000 86%,transparent 98%)!important;mask:linear-gradient(#000 86%,transparent 98%)!important}
 .ct-proof .ct-head{margin-bottom:34px}
+
+/* ===== Dark and light mix 2026-12-19: header, openings, feature band, cards and footer are black; reading sections stay light ===== */
+:root{--night:#0e0c09}
+.nav,.hero-home,.stats-strip,.op,.hero-split,.band,.cta-card,.promo,.chap.dark,.rv-band,.ws,.end-cta{--ink:#fff;--black:#fff;--accent:#d4a75a;--accent-light:#d4a75a;--accent-dark:#e9c98c;--bronze:#d4a75a;--muted:#b5ab9c;--dim:#b5ab9c;--soft:#d3cabc;--eyebrow:#b5ab9c;--od1:#e8dfd0;--od2:#d3cabc;--od3:#b5ab9c;--hair:#352d23;--hair-dark:#352d23;--sand:#3d342a;--ivory:#0e0c09;background:var(--night);color:#fff}
+.btn,.btn:hover,.nav-cta,.nav-cta:hover,.op-btn,.op-btn:hover,.prose .btn,.prose .btn:hover{color:#1a1611}
+.footer,.ct-foot{background:var(--night)}
+.end-cta{border-bottom:1px solid #2e2720}
+/* header */
+.topbar{background:#d4a75a;color:#1a1611}.topbar .chip{background:#0e0c09;color:#fff}.topbar:hover .chip{background:#fff;color:#1a1611}
+.nav{border-bottom:0}
+.logo img,.cta-card .brand img,.cta-card .bm{filter:brightness(0) invert(1)}
+.cta-card .bm{opacity:.1}
+.burger{background:#1a1611;border-color:#3a3128;color:#fff}
+.drop{background:#16130f;border-color:#352d23;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.drop a{color:#d3cabc}.drop a:hover{background:#2a231b;color:#e9c98c}
+@media (max-width:1000px){.menu{background:#16130f;border-color:#352d23;box-shadow:0 18px 40px rgba(0,0,0,.5)}.menu>li+li,.drop{border-color:#352d23}.drop{background:#0e0c09}}
+/* home opening: cut out portrait on a warm studio light */
+.hero-label{color:#fff}
+.hero-home .hero-photo{background:radial-gradient(34% 78% at 50% 46%,#8a6431 0,rgba(110,78,36,.62) 38%,rgba(70,49,24,.28) 68%,rgba(14,12,9,0) 100%),var(--night)}
+.hero-home .hero-photo img{-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.hero-home .hero-photo::after{background:linear-gradient(180deg,rgba(14,12,9,0) 60%,rgba(14,12,9,.8) 84%,#0e0c09 97%)}
+.stats-strip{border-bottom:0}
+/* page openings */
+.op-photo{background:#1a1611}
+.op-photo::after{background:linear-gradient(90deg,#0e0c09 0,rgba(14,12,9,.8) 12%,rgba(14,12,9,0) 44%),linear-gradient(#0e0c09,rgba(14,12,9,0) 16%,rgba(14,12,9,0) 74%,rgba(14,12,9,.667))}
+.op.about .op-photo{background:radial-gradient(46% 62% at 52% 46%,#8a6431 0,rgba(110,78,36,.6) 42%,rgba(70,49,24,.25) 72%,rgba(14,12,9,0) 100%),var(--night)}
+.op.about .op-photo img{object-fit:contain;object-position:52% 100%;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+.op.about .op-photo::after{background:none}
+.op-link{border-bottom-color:rgba(255,255,255,.7)}
+.op-voices .rmedia .playb,.op-voices .playb{background:#fff;color:#1a1611}
+.hero-split .media::after{background:linear-gradient(90deg,#0e0c09 0,rgba(14,12,9,.35) 22%,rgba(14,12,9,0) 46%)}
+@media (max-width:767px){
+  .op>.op-photo::after{background:linear-gradient(#0e0c09,rgba(14,12,9,0) 13%,rgba(14,12,9,0) 60%,#0e0c09)!important}
+  .op.about>.op-photo::after{background:linear-gradient(rgba(14,12,9,0) 62%,#0e0c09)!important}
+}
+/* dark bands and cards */
+.map path{fill:#2c251c;stroke:#0e0c09}.map path.on{fill:var(--gold)}.map path.on:hover,.map path.on.act{fill:#f0d39b}
+.map .tip{background:#fff;color:#1a1611}
+.map-ph{background:radial-gradient(ellipse at 50% 60%,#221b12,#0e0c09 70%)}
+.cta-card{background:radial-gradient(circle at 12% 0,#3a2a15,#0e0c09 62%)}
+.promo{background:radial-gradient(circle at 12% 0,#3a2a15,#17120c 60%)}
+.promo .pk{color:var(--gold)}.promo .ch-h{color:#fff}
+.btn-pill{background:#fff;color:#1a1611}.btn-pill:hover{background:var(--gold);color:#1a1611}
+.chap.dark .ch-h{color:#8f8577}.chap.dark .ch-b p{color:#a69c8d}.chap.dark .ch-h b,.chap.dark .ch-b b{color:#fff}
+.chap.dark .ch-b a{color:#e9c98c}
+.rv-band::before{background-color:#0e0c09;background-image:linear-gradient(90deg,rgba(14,12,9,.99) 0,rgba(14,12,9,.94) 34%,rgba(14,12,9,.62) 52%,rgba(14,12,9,.25) 100%),var(--band-img)}
+.rv-band::after{background:linear-gradient(rgba(14,12,9,0),#0e0c09 88%)}
+.header{background:var(--night);margin-bottom:-1px}
+.band-body .intro{margin-bottom:24px}
+/* no hairline gaps between two black sections on fractional heights */
+.hero-home,.op,.hero-split,.stats-strip,.rv-band,.chap.dark:not(:last-of-type),.end-cta,.promo{margin-bottom:-1px}
+/* signature watermark sits whole in the card */
+.cta-card .bm{right:40px;bottom:40px;width:330px;opacity:.16}
+@media (max-width:767px){.cta-card .bm{right:16px;bottom:42px;width:108px}}

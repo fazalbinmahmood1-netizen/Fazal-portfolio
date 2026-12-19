@@ -6,7 +6,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v4e"
+V = "20261219-v5d"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -45,7 +45,7 @@ SERVICES = [  # (slug, short name, group)
 SVC = {s["slug"]: s for s in DATA["services"]}
 GUIDE = {g["slug"]: g for g in DATA["guides"]}
 PROJ = {p["slug"]: p for p in DATA["projects"]}
-GIMG_POOL = ["elira-vogue-firenze", "luvrili", "glowing-flames", "marwa-jewels", "niviru-perfumes", "melanated-love", "echocalm", "apollo-untold", "papier-wallpaper", "oqba-perfumes", "yaro-nutrition", "sparkx-ebikes", "purevara", "zera"]
+GIMG_POOL = ["elira-vogue-firenze", "luvrili", "glowing-flames", "marwa-jewels", "niviru-perfumes", "melanated-love", "echocalm", "dreamfield-linen", "papier-wallpaper", "oqba-perfumes", "yaro-nutrition", "sparkx-ebikes", "purevara", "zera"]
 GIMG = {"mobile-store-review": "luvrili", "one-hour-ecommerce-ux-audit": "glowing-flames", "personalised-product-flow": "marwa-jewels", "shopify-cycling-accessories-store-examples": "weflex", "shopify-meta-pixel-duplicate-purchase-events": "genius-auto-care", "shopify-personalised-gift-merchandising": "apollo-untold", "shopify-redesign-checklist": "oqba-perfumes", "shopify-supplement-product-page-checklist": "yaro-nutrition", "shopify-wellness-store-design-examples": "echocalm", "store-speed-checklist": "purevara", "woocommerce-shopify-seo-migration": "zera"}  # one fixed photo per guide
 def gimg(g, size=""):
     if g["slug"] in GIMG: return img(GIMG[g["slug"]], size)
@@ -80,7 +80,7 @@ def head(path, title, desc, ld, og="/assets/fazal-bin-mahmood.jpg", ogalt="Fazal
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title><meta name="description" content="{dsc}"><link rel="canonical" href="{SITE}{path}">
-<meta name="theme-color" content="#ffffff"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e0c09"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/v2.css?v={V}">{extra_css}
@@ -181,7 +181,7 @@ def build_home():
     posts = [GUIDE["shopify-redesign-checklist"], GUIDE["store-speed-checklist"], GUIDE["mobile-store-review"]]
     post_html = "".join(f'<a class="post" href="{g["url"]}"><div class="img ph"><img src="{gimg(g, "720")}" width="720" height="467" alt="" loading="lazy"></div><div class="pb"><span class="micro">Guide</span><h3>{e(g["h1"])}</h3><div class="meta"><span>Free guide</span><b>Read now</b></div></div></a>' for g in posts)
     body = f'''<section class="hero-home" aria-labelledby="h1">
-<div class="hero-photo"><img src="/assets/fazal-bin-mahmood.jpg" width="720" height="720" alt="" fetchpriority="high"></div>
+<div class="hero-photo"><img src="/assets/fazal-cutout.webp?v=3" width="720" height="720" alt="" fetchpriority="high"></div>
 <div class="wrap"><p class="hero-label">Web developer and marketer</p>
 <h1 id="h1" class="display"><span class="l1">Websites that</span> <span class="a">sell.</span></h1>
 <p class="hero-sub">I’m Fazal bin Mahmood. I build websites and run marketing that brings you the right customers.</p>
@@ -295,7 +295,7 @@ def build_audit():
              ("Your next step", "Action plan", "One clear priority you can act on, with or without me.")]
     rows = "".join(f'<article class="erow"><div class="etag"><small>Step</small><b>{i:02d}</b></div><div class="edet"><h3>{e(t)}</h3><p class="when">{e(w)}</p><p class="where"><b>What I check</b>{e(d)}</p></div></article>' for i, (t, w, d) in enumerate(steps, 1))
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in AUDIT_FAQ)
-    body = f'''<section class="op events" aria-labelledby="h1"><div class="op-photo"><img src="{img("papier-wallpaper")}" width="1000" height="649" alt="" fetchpriority="high"></div>
+    body = f'''<section class="op events" aria-labelledby="h1"><div class="op-photo"><img src="{img("weflex")}" width="1000" height="649" alt="" fetchpriority="high"></div>
 <div class="op-words"><p class="op-eyebrow">Free website audit</p><h1 id="h1"><span>Find your</span> <span>next win.</span></h1><p class="op-intro">A free 15 minute call to find what stops your visitors from buying.</p><div class="op-actions"><a class="op-btn" href="/contact/#audit">Book my free audit</a></div></div></section>
 <section class="listing" aria-labelledby="look">
 <div class="rows"><h2 id="look" class="sr">What I look at on your free audit</h2>
@@ -305,7 +305,7 @@ def build_audit():
 <div class="center-cta"><a class="btn" href="/contact/#audit">Get my free audit</a></div></div></section>'''
     faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in AUDIT_FAQ]}
     ld = schema("/free-audit/", title, desc, extra=[faq_ld], trail=[("Home", "/"), ("Free Audit", "/free-audit/")])
-    page("/free-audit/", title, desc, body, "/free-audit/", ld=ld, og=img("papier-wallpaper"))
+    page("/free-audit/", title, desc, body, "/free-audit/", ld=ld, og=img("weflex"))
 
 # ================================================================= GUIDES
 def build_guides():
@@ -343,7 +343,7 @@ def build_guides():
 def build_story():
     title = "My Story | Fazal bin Mahmood, also known as Fazal Mahmood"
     desc = "The story of Fazal bin Mahmood (Fazal Mahmood): web developer and marketer since 2019 and founder of Xylo Solutions, with 700+ projects for brands in 30+ countries."
-    body = f'''<section class="op about" aria-labelledby="h1"><div class="op-photo"><img src="/assets/fazal-bin-mahmood.jpg" width="720" height="720" alt="Fazal bin Mahmood" fetchpriority="high"></div>
+    body = f'''<section class="op about" aria-labelledby="h1"><div class="op-photo"><img src="/assets/fazal-cutout.webp?v=3" width="720" height="720" alt="Fazal bin Mahmood" fetchpriority="high"></div>
 <div class="op-words"><p class="op-eyebrow">My story</p><h1 id="h1"><span>Hey,</span> <span>I’m Fazal.</span></h1><p class="op-intro">I build websites that sell and marketing that brings the right customers. Here is how I got here.</p><div class="op-actions"><a class="op-btn" href="#my-story">Read my story</a></div></div></section>
 <section class="chap dark first" id="my-story"><div class="cin">
 <div><h2 class="ch-h">I’m <b>Fazal bin Mahmood.</b> I build websites that <b>sell.</b></h2><div class="ch-img hide-m"><img src="{img("purevara", "720")}" width="720" height="467" alt="" loading="lazy"></div></div>
@@ -410,7 +410,7 @@ def build_reviews():
 <p class="op-intro">Store owners, founders and agencies rate my work {FACTS["rating"]} out of 5 from {FACTS["reviews"]} reviews on Fiverr.</p>
 <div class="op-actions"><a class="op-btn" href="#all">Browse client reviews</a></div></div>
 <div class="op-voices">{"".join(voice(r, i) for i, r in enumerate(voices))}</div></section>
-<section class="rv-band" style="--band-img:url({img("marwa-jewels")})" aria-label="Client spotlight"><div class="spot" data-label="Client spotlight"><div class="spot-grid">{"".join(stile(r, i) for i, r in enumerate(sp))}</div></div></section>
+<section class="rv-band" style="--band-img:url({img("weflex")})" aria-label="Client spotlight"><div class="spot" data-label="Client spotlight"><div class="spot-grid">{"".join(stile(r, i) for i, r in enumerate(sp))}</div></div></section>
 <section class="rv-list" aria-labelledby="all"><div class="rv-in"><h2 id="all" class="rv-h">{len(REV)} client reviews</h2>
 <div class="filters" role="group" aria-label="Filter reviews by country">{btns}</div>
 <div class="rgrid">{"".join(tile(r, i + 4) for i, r in enumerate(REV))}</div>
