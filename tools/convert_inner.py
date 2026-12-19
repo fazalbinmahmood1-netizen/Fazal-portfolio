@@ -41,7 +41,7 @@ def convert(path):
     head = re.sub(r'<script type="application/ld\+json" id="site-schema">(.*?)</script>',
                   lambda m: f'<script type="application/ld+json" id="site-schema">{fix_schema(m.group(1))}</script>', head, flags=re.S)
     head = head.replace('<meta name="theme-color" content="#000000">',
-        f'<meta name="theme-color" content="#0e0c09"><link rel="preload" href="/assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/v2.css?v={B.V}">')
+        f'<meta name="theme-color" content="#1c1917"><link rel="preload" href="/assets/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/v2.css?v={B.V}">')
     if "v2.css" not in head: raise SystemExit(f"no theme-color anchor in {path}")
     main = h[h.find("<main"): h.find("</main>") + 7]
     crumbs = re.search(r'<nav class="breadcrumbs"[^>]*><ol>(.*?)</ol></nav>', main, re.S)
