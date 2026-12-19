@@ -129,6 +129,8 @@ def convert(path):
         body_main = f'<section class="art-band">{trail}{h1}{lead_html}</section><section class="blog-sec"><div class="wrap"><div class="bgrid">{"".join(out)}</div></div></section>'
     else:
         body_main = f'<section class="art-band">{trail}{h1}{lead_html}</section><div class="prose">{inner}</div>'
+        if section == "projects":
+            body_main = body_main.replace('<p class="caption">Agency website portfolio · Xylo Solutions</p>', '<p class="caption">Agency website portfolio · Xylo Solutions</p>' + B.result_box(path.split("/")[2]), 1)
         if section in ("guides", "blog"):
             body_main += ('<section class="author-box"><div class="in"><img src="/assets/fazal-bin-mahmood-480.jpg" width="84" height="84" alt="Fazal bin Mahmood" loading="lazy">'
                           '<div><b>Written by Fazal bin Mahmood</b><p>Web developer and marketer since 2019 and founder of Xylo Solutions. <a href="/about/" style="color:inherit">Read my story</a>.</p></div></div></section>')

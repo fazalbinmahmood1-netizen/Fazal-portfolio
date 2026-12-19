@@ -6,7 +6,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v13a"
+V = "20261219-v14a"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -171,6 +171,30 @@ def stats_strip():
          (FACTS["countries"], "Countries<br>served"), (FACTS["since"], "Building and<br>marketing since")]
     return '<div class="stats-strip"><ul class="wrap stats">' + "".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in s) + "</ul></div>"
 
+# Client results supplied by Fazal on 2026-12-19, all measured after a redesign. Change them only with new figures from him.
+RESULTS = [  # project page (or None), client, kind of store, conversion rate lift, measured after, extra line
+    ("sparkx-ebikes", "SparkX eBikes", "Electric bikes", "34%", "4 weeks", "Average order value up by $150"),
+    ("niviru-perfumes", "NIVIRU Perfumes", "Fragrance", "32%", "2 months", ""),
+    ("yatkovski-jewelry", "Yatkovski Jewelry", "Luxury jewelry", "27%", "1 month", ""),
+    ("oqba-perfumes", "OQBA Perfumes", "Fragrance", "25%", "3 weeks", ""),
+    (None, "Inner Light Sauna", "Saunas", "12%", "2 weeks", "Speed score up from 62 to 86"),
+]
+def results_band():
+    def card(slug, name, kind, up, after, extra):
+        t = f'<a href="/projects/{slug}/">{e(name)}</a>' if slug else f'<a href="https://xylosolutions.com/work/inner-light-sauna" target="_blank" rel="noopener">{e(name)}</a>'
+        x = f'<p class="res-x">{e(extra)}</p>' if extra else ""
+        return f'<li><p class="res-n">+{up}</p><div><p class="res-l">Conversion rate</p><h3>{t}</h3><p class="res-t"><span>{e(kind)}</span><span class="dot" aria-hidden="true"> · </span><span>{after} after the redesign</span></p>{x}</div></li>'
+    return f'''<section id="results" class="band res" aria-labelledby="resh"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Client results</p><h2 id="resh" class="display">More visitors<br><span class="a">became customers</span></h2></div>
+<p>How much the conversion rate grew for five brands after we redesigned their websites.</p></div>
+<ul class="res-grid">{"".join(card(*x) for x in RESULTS)}</ul><p class="disclaimer">Every store is different, so your results may vary.</p></div></section>'''
+def result_box(slug):
+    """The same figure on the client's own project page."""
+    for s, name, kind, up, after, extra in RESULTS:
+        if s == slug:
+            x = f'<p class="res-t">{e(extra)}</p>' if extra else ""
+            return f'<div class="res-box"><p class="res-n">+{up}</p><div><p class="res-l">Conversion rate</p><p class="res-t">{after[:1].upper() + after[1:]} after the redesign</p>{x}</div></div>'
+    return ""
+
 def book(title, kicker="Free guide", by="Fazal bin Mahmood", cls=""):
     return f'<div class="book {cls}" aria-hidden="true"><div class="back"></div><div class="side"></div><div class="front"><span class="k">{e(kicker)}</span><span class="t">{e(title)}</span><span class="by">{e(by)}</span></div></div>'
 
@@ -283,10 +307,11 @@ def build_services():
 <p class="op-intro">I design and build websites and Shopify stores, then bring the right customers with SEO and Meta ads. Through Xylo Solutions, we have delivered {FACTS["projects"]} projects for brands in {FACTS["countries"]} countries.</p>
 <div class="op-actions"><a class="op-btn" href="/free-audit/">Get my free audit</a><a class="op-link" href="/reviews/">See client reviews</a></div></div></section>
 {stats_strip()}
-<section id="results" class="sec" aria-labelledby="work">
+<section class="sec" aria-labelledby="work">
 <div class="wrap"><div class="sec-head"><div><p class="eyebrow">Selected work from Xylo Solutions</p><h2 id="work" class="display">Real stores<br><span class="a">Real launches</span></h2></div>
 <p>A few of the brands we have designed and built for. Tap a project to see the details.</p></div>
 <div class="vgrid">{tile_html}</div></div></section>
+{results_band()}
 <section id="services" class="sec sec-grey" aria-labelledby="svc">
 <div class="wrap"><div class="sec-head"><div><p class="eyebrow">Everything I can help with</p><h2 id="svc" class="display">{len(SERVICES)} services<br><span class="a">One goal</span></h2></div>
 <p>Pick one service, or combine them around one brief. You do not need to know the platform first.</p></div>
