@@ -1,12 +1,14 @@
 """Build the v2 (Dan Martell layout) pages of fazalbinmahmood.com.
 Run from the repo root: python3 -I tools/build_v2.py
 Content rules: only confirmed facts (see tools/data.json and FACTS). No dashes in visible copy."""
-import json, html, os, re, math
+import json, html, os, re, math, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import content as C
 from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v14a"
+V = "20261219-v15a"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -15,8 +17,8 @@ SOCIAL = OrderedDict([
     ("LinkedIn", "https://www.linkedin.com/in/fazalbinmahmood/"),
     ("Fiverr", "https://www.fiverr.com/sellers/fazalbm"),
     ("Instagram", None),   # waiting for Fazal's link
-    ("Behance", None),     # waiting for Fazal's link
-    ("Dribbble", None),    # waiting for Fazal's link
+    ("Behance", "https://www.behance.net/fazalmahmood4"),
+    ("Dribbble", "https://dribbble.com/FazalMahmood"),
 ])
 COUNTRIES = ["United States", "Canada", "Mexico", "Bahamas", "Brazil", "Uruguay", "United Kingdom", "Ireland",
              "France", "Spain", "Portugal", "Belgium", "Netherlands", "Germany", "Switzerland", "Denmark", "Sweden", "Poland", "Lithuania", "Austria",
@@ -43,10 +45,17 @@ SERVICES = [  # (slug, short name, group)
  ("ecommerce-marketing", "Ecommerce Marketing", "Grow"), ("seo", "SEO", "Grow"),
  ("shopify-seo", "Shopify SEO", "Grow"), ("agency-partnerships", "Agency Partnerships", "Partner")]
 SVC = {s["slug"]: s for s in DATA["services"]}
+# new copy wins over the old values in data.json
+for g in DATA["guides"]:
+    if g["slug"] in C.GUIDES: f = C.GUIDES[g["slug"]][0]; g.update(h1=f[0], title=C.title_for(f[1]), desc=f[2])
+DATA["guides"] = [dict(slug=s, url=f"/guides/{s}/", h1=C.GUIDES[s][0][0], title=C.title_for(C.GUIDES[s][0][1]), desc=C.GUIDES[s][0][2], img="", date=C.UPDATED) for s in C.NEW_GUIDES] + DATA["guides"]
+for b in DATA["blog"]:
+    k = b["slug"].replace("-project-story", "")
+    if b["slug"].endswith("-project-story"): f = C.STORIES[k][0]; b.update(h1=f[0], title=C.title_for(f[0]), desc=f[1])
 GUIDE = {g["slug"]: g for g in DATA["guides"]}
 PROJ = {p["slug"]: p for p in DATA["projects"]}
 GIMG_POOL = ["elira-vogue-firenze", "luvrili", "glowing-flames", "marwa-jewels", "niviru-perfumes", "melanated-love", "echocalm", "dreamfield-linen", "papier-wallpaper", "oqba-perfumes", "yaro-nutrition", "sparkx-ebikes", "purevara", "zera"]
-GIMG = {"mobile-store-review": "luvrili", "one-hour-ecommerce-ux-audit": "glowing-flames", "personalised-product-flow": "marwa-jewels", "shopify-cycling-accessories-store-examples": "weflex", "shopify-meta-pixel-duplicate-purchase-events": "genius-auto-care", "shopify-personalised-gift-merchandising": "apollo-untold", "shopify-redesign-checklist": "oqba-perfumes", "shopify-supplement-product-page-checklist": "yaro-nutrition", "shopify-wellness-store-design-examples": "echocalm", "store-speed-checklist": "purevara", "woocommerce-shopify-seo-migration": "zera"}  # one fixed photo per guide
+GIMG = {"mobile-store-review": "luvrili", "one-hour-ecommerce-ux-audit": "glowing-flames", "personalised-product-flow": "marwa-jewels", "shopify-cycling-accessories-store-examples": "weflex", "shopify-meta-pixel-duplicate-purchase-events": "genius-auto-care", "shopify-personalised-gift-merchandising": "apollo-untold", "shopify-redesign-checklist": "oqba-perfumes", "shopify-supplement-product-page-checklist": "yaro-nutrition", "shopify-wellness-store-design-examples": "echocalm", "store-speed-checklist": "purevara", "woocommerce-shopify-seo-migration": "zera", "website-cost": "dreamfield-linen", "website-timeline": "papier-wallpaper", "shopify-vs-woocommerce": "sparkx-ebikes"}  # one fixed photo per guide
 def gimg(g, size=""):
     if g["slug"] in GIMG: return img(GIMG[g["slug"]], size)
     i = [x["slug"] for x in DATA["guides"]].index(g["slug"])
@@ -217,6 +226,10 @@ def marquee(cards, dur="128s", cls="", label="Client reviews"):
     return (f'<div class="marquee {cls}" role="region" aria-label="{label}" tabindex="0"><div class="track" style="--dur:{dur}">'
             f'<ul>{lst}</ul><ul aria-hidden="true">{lst}</ul></div></div>')
 
+def faq_block(key, title):
+    items = C.FAQS[key]
+    return f'<section class="sec sec-grey faq-sec" aria-labelledby="faq"><div class="wrap"><div class="faq"><h2 id="faq">{e(title)}</h2>' + "".join(f"<details><summary>{e(q)}</summary><p>{a}</p></details>" for q, a in items) + "</div></div></section>"
+
 def first_line(t, n=11):
     t = re.sub(r"^[^\w(]+", "", t)  # drop leading stars and emoji
     s = re.split(r"(?<=[.!?])\s", t.strip())[0]
@@ -279,6 +292,7 @@ def build_home():
 <div class="pillar"><i>02</i><div><h3>Design and develop</h3><p>A responsive website, Shopify store or custom build with clear review points.</p></div></div>
 <div class="pillar"><i>03</i><div><h3>Test and launch</h3><p>We check mobile, speed and the key buying journeys before you go live.</p></div></div></div>
 <div class="actions"><a class="btn" href="/free-audit/">Get my free audit</a><a class="tlink" href="/projects/">See projects</a></div></div></div></div></section>
+{faq_block("home", "Questions people ask me")}
 <section class="sec" aria-labelledby="learn">
 <div class="wrap"><div class="sec-head"><div><p class="eyebrow">Free guides</p><h2 id="learn" class="display">Learn what makes<br>websites sell</h2></div>
 <p>Short, practical checklists for store owners and founders. Fix the biggest problems on your website first.</p></div>
@@ -287,7 +301,7 @@ def build_home():
 <div><div class="brand"><img src="/assets/fazal-signature.webp" width="1042" height="237" alt="" loading="lazy"></div><span class="micro">Free website audit</span><h3>Find out what is stopping your visitors from buying</h3></div>
 <div><p>Book a free 15 minute call. I will review your website and give you one clear next step, whether or not we work together.</p><a class="btn" href="/free-audit/">Get my free audit</a></div></div>
 </div></section>'''
-    page("/", title, desc, body, ld=schema("/", title, desc, extra=[]))
+    page("/", title, desc, body, ld=schema("/", title, desc, extra=[C.faq_ld(C.FAQS["home"], "/")]))
 
 # ================================================================= SERVICES
 def build_services():
@@ -418,11 +432,12 @@ def build_story():
 <div class="ch-img" style="height:500px"><img src="{img("marwa-jewels")}" width="1000" height="649" alt="" loading="lazy"></div>
 <div><h2 class="ch-h">What <b>clients say</b></h2><div class="ch-b"><p>{FACTS["rating"]} out of 5.</p><p>From <b>{FACTS["reviews"]} reviews</b> on Fiverr.</p><p>From the United States to Australia.</p><p>Store owners, founders and agencies.</p><p>I am proud of every one of them.</p><p><a href="/reviews/">Read what they say →</a></p></div></div>
 </div></section>
+{faq_block("about", "Questions about me")}
 <section class="promo"><div class="cin">
 <div class="ch-img"><img src="{img("papier-wallpaper", "720")}" width="720" height="467" alt="" loading="lazy"></div>
 <div><p class="pk">Free 15 minute website audit</p><h2 class="ch-h"><a href="/free-audit/">Get your free audit</a></h2><p>Tell me about your website and your goal. I will review it and give you one clear next step, whether or not we work together.</p><a class="btn-pill" href="/free-audit/">Get my free audit</a></div>
 </div></section>'''
-    ld = schema("/about/", title, desc, "ProfilePage", trail=[("Home", "/"), ("My Story", "/about/")])
+    ld = schema("/about/", title, desc, "ProfilePage", [C.faq_ld(C.FAQS["about"], "/about/")], trail=[("Home", "/"), ("My Story", "/about/")])
     ld = ld.replace('"about":{"@id":"https://fazalbinmahmood.com/#person"}', '"mainEntity":{"@id":"https://fazalbinmahmood.com/#person"}')
     page("/about/", title, desc, body, "/about/", ld=ld)
 
@@ -490,7 +505,7 @@ def build_blog():
                 p = dict(p, img=img(GIMG_POOL[ordered.index(p) % len(GIMG_POOL)]))
             badge = "Project story" if p["slug"].endswith("-project-story") else "Article"
             return (f'<article class="jcard"><a class="th" href="{p["url"]}" tabindex="-1" aria-hidden="true"><img src="{p["img"] or img("purevara")}" width="1000" height="563" alt="" loading="lazy"></a>'
-                    f'<div class="jmeta"><span>{badge}</span></div><h2><a href="{p["url"]}">{e(p["h1"])}</a></h2><p>{e(p["desc"])}</p><a class="jmore" href="{p["url"]}">Read article ↗</a></article>')
+                    f'<div class="jmeta"><span>{badge}</span><span>{C.nice(C.published(p["slug"])) if C.published(p["slug"]) else "Updated " + C.nice(C.UPDATED)}</span></div><h2><a href="{p["url"]}">{e(p["h1"])}</a></h2><p>{e(p["desc"])}</p><a class="jmore" href="{p["url"]}">Read article ↗</a></article>')
         pager = ""
         if n > 1: pager += f'<a class="pn" href="{"/blog/" if n == 2 else f"/blog/page/{n - 1}/"}">« Previous</a>'
         pager += "".join((f'<span aria-current="page"><span class="sr">Page </span>{i}</span>' if i == n else f'<a href="{"/blog/" if i == 1 else f"/blog/page/{i}/"}"><span class="sr">Page </span>{i}</a>') for i in range(1, pages + 1))

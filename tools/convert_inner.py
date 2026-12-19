@@ -1,9 +1,10 @@
 """Move every inner page (services, guides, projects, blog posts, legal, 404) onto the v2 shell.
 Reads each page from the live branch (git show mirror-live-v29:<path>) so reruns always start from the original.
 Run from the repo root: python3 -I tools/convert_inner.py"""
-import json, re, subprocess, sys, os
+import html, json, re, subprocess, sys, os
 sys.path.insert(0, "tools")
 import build_v2 as B
+import content as C
 
 BASE = "757ea4f"  # the original live pages. A fixed commit, so reruns still work after the redesign goes live
 V2_BUILT = {"public/index.html", "public/services/index.html", "public/free-audit/index.html", "public/guides/index.html",
@@ -76,8 +77,79 @@ RX_FIXES = [
     (r'<aside class="author-note">\s*<h2[^>]*>[^<]*</h2><p>.*?</p>(.*?)</aside>', r"\1"),
 ]
 
-def convert(path):
-    h = orig(path)
+e = B.e
+LABEL = {}
+def label(u):
+    """Visible link text for an internal page."""
+    k, slug = u.strip("/").split("/")
+    if k == "guides": return B.GUIDE[slug]["h1"]
+    if k == "services": return C.SVC_NAME[slug] + " service"
+    if k == "projects": return B.pname(slug) + " project"
+    return next(b["h1"] for b in B.DATA["blog"] if b["slug"] == slug)
+def links(urls, title="Keep reading"):
+    return f'<nav class="more-links" aria-label="{e(title)}"><h2>{e(title)}</h2><ul>' + "".join(f'<li><a href="{u}">{e(label(u))}</a></li>' for u in urls) + "</ul></nav>"
+def picture(slug, alt, lazy=False):
+    return (f'<img class="article-image" src="/assets/work/{slug}.webp" alt="{e(alt)}" width="1000" height="649" srcset="/assets/work/{slug}-480.webp 480w, /assets/work/{slug}-720.webp 720w, /assets/work/{slug}.webp 1000w" sizes="(max-width: 1100px) 90vw, 1000px"' + (' loading="lazy"' if lazy else "") + ">")
+def byline(slug):
+    d = C.published(slug)
+    when = [f'Published <time datetime="{d}">{C.nice(d)}</time>'] if d else []
+    if d != C.UPDATED: when.append(f'Updated <time datetime="{C.UPDATED}">{C.nice(C.UPDATED)}</time>')
+    return '<p class="blog-byline">By Fazal bin Mahmood · ' + " · ".join(when) + "</p>"
+def article_ld(kind, path, h1, desc, image, slug):
+    a = {"@type": kind, "headline": h1, "description": desc, "mainEntityOfPage": B.SITE + path, "author": {"@id": f"{B.SITE}/#person"}, "publisher": {"@id": f"{B.SITE}/#person"}, "image": B.SITE + image, "dateModified": C.UPDATED}
+    if C.published(slug): a["datePublished"] = C.published(slug)
+    return a
+def rewrite(section, slug):
+    """New copy for this page, or None. Returns title, desc, h1, lead html, body html, schema json."""
+    path = f"/{section}/{slug}/"
+    if section == "projects" and slug in C.PROJECTS:
+        (h1, desc, kind, work, plat), body = C.PROJECTS[slug]
+        name = B.pname(slug); title = C.title_for(h1); lead, main, _ = C.render(body)
+        facts = [("Client", name), ("What they sell", kind), ("Our work", work)] + ([("Platform", "Shopify")] if plat else [])
+        q = C.QUOTES.get(slug)
+        i = main.rfind("<h2>")
+        quote = f'<blockquote class="cq"><p>{e(q[0])}</p><footer>{e(q[1])}</footer></blockquote>' if q else ""
+        sv = C.services_for(slug)
+        rel = [f"/blog/{slug}-project-story/"] + ([f"/guides/{C.NICHE_GUIDE[slug]}/"] if slug in C.NICHE_GUIDE else []) + [f"/services/{x}/" for x in sv]
+        inner = (picture(slug, f"{name} website designed by Xylo Solutions") + B.result_box(slug) + '<dl class="facts">' + "".join(f"<div><dt>{a}</dt><dd>{e(b)}</dd></div>" for a, b in facts) + "</dl>"
+                 + main[:i] + quote + main[i:]
+                 + f'<p><a class="btn" href="/contact/">Discuss your project</a></p><p>See the full visuals on <a href="https://xylosolutions.com/work/{slug}" rel="noopener">the Xylo Solutions project page</a>.</p>'
+                 + links(rel, "Learn from this project") + links([f"/projects/{x}/" for x in C.near(slug)], "Related projects"))
+        work_ld = {"@type": "CreativeWork", "@id": f"{B.SITE}{path}#work", "name": f"{name} website", "about": kind, "description": desc, "image": B.SITE + B.img(slug), "creator": {"@id": f"{B.SITE}/#organization"}, "url": B.SITE + path}
+        return title, desc, h1, lead, inner, B.schema(path, title, desc, "WebPage", [work_ld], [("Home", "/"), ("Projects", "/projects/"), (name, path)]), name
+    if section == "blog" and slug.endswith("-project-story"):
+        k = slug[:-14]; (h1, desc), body = C.STORIES[k]
+        title = C.title_for(h1); short, main, _ = C.render(body)
+        rel = [f"/projects/{k}/"] + [f"/blog/{x}-project-story/" for x in C.near(k, 2)] + ([f"/guides/{C.NICHE_GUIDE[k]}/"] if k in C.NICHE_GUIDE else []) + [f"/services/{C.services_for(k)[1]}/"]
+        inner = (byline(slug) + f'<aside class="short"><h2>Short answer</h2><p>{short}</p></aside>' + picture(k, f"{B.pname(k)} website designed by Xylo Solutions")
+                 + f'<p class="caption">From our work on <a href="/projects/{k}/">{e(B.pname(k))}</a></p>' + main + '<p><a class="btn" href="/free-audit/">Get my free audit</a></p>' + links(rel))
+        return title, desc, h1, e(desc), inner, B.schema(path, title, desc, "WebPage", [article_ld("BlogPosting", path, h1, desc, B.img(k), slug)], [("Home", "/"), ("Blog", "/blog/"), (h1, path)]), h1
+    if section == "guides" and slug in C.GUIDES:
+        (h1, t, desc, sv), body = C.GUIDES[slug]
+        title = C.title_for(t); short, main, faq = C.render(body); g = B.GUIDE[slug]
+        rel = C.GUIDE_LINKS[slug] + [f"/services/{x.strip()}/" for x in sv.replace("services:", "").split(",")]
+        inner = (byline(slug) + f'<aside class="short"><h2>Short answer</h2><p>{short}</p></aside>' + picture(B.GIMG[slug], f"{B.pname(B.GIMG[slug])} website by Xylo Solutions, shown as an example")
+                 + '<p class="caption">Project by Xylo Solutions</p>' + main + C.faq_html(faq, "Common questions") + '<p><a class="btn" href="/free-audit/">Get my free audit</a></p>' + links(rel))
+        return title, desc, h1, e(desc), inner, B.schema(path, title, desc, "WebPage", [article_ld("Article", path, h1, desc, B.gimg(g), slug), C.faq_ld(faq, path)], [("Home", "/"), ("Guides", "/guides/"), (h1, path)]), h1
+    if section == "services" and slug in C.SERVICES:
+        (pj, ln), body = C.SERVICES[slug]
+        lead, main, faq = C.render(body); name = C.SVC_NAME[slug]
+        inner = (main + '<p><a class="btn" href="/contact/#audit">Get my free audit</a></p>' + C.faq_html(faq, f"{name} questions")
+                 + links([f"/projects/{x}/" for x in pj.split(",")], "See related work") + links(ln.split(","), "Helpful reading"))
+        return None, None, None, lead, inner, faq, None
+    return None
+
+def new_head(head, title, desc, path, image, ld):
+    for a, b in ((r"<title>.*?</title>", f"<title>{e(title)}</title>"), (r'(<meta name="description" content=")[^"]*', None), (r'(<meta (?:property="og|name="twitter):title" content=")[^"]*', title), (r'(<meta (?:property="og|name="twitter):description" content=")[^"]*', desc)):
+        if a.startswith("<title"): head = re.sub(a, lambda m: b, head, flags=re.S)
+        else: head = re.sub(a, lambda m, v=(b or desc): m.group(1) + e(v), head)
+    head = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + B.SITE + path, head)
+    head = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + B.SITE + path, head)
+    if image: head = re.sub(r'(<meta (?:property="og|name="twitter):image" content=")[^"]*', lambda m: m.group(1) + B.SITE + image, head)
+    return re.sub(r'(<script type="application/ld\+json" id="site-schema">).*?(</script>)', lambda m: m.group(1) + ld + m.group(2), head, flags=re.S)
+
+def convert(path, source=None):
+    h = orig(source or path)
     for a, b in COPY_FIXES: h = h.replace(a, b)
     for a, b in RX_FIXES: h = re.sub(a, b, h)
     h = re.sub(r'[^.>]*Read the <a href="/guides/(?:' + "|".join(REMOVED) + r')/">[^<]*</a>[^.<]*\.', "", h)
@@ -112,6 +184,40 @@ def convert(path):
     h1 = re.sub(r"\s(?:data-cms)=\"[^\"]*\"", "", h1)
     lead_html = re.sub(r"\s(?:data-cms)=\"[^\"]*\"", "", lead_html)
     section = path.split("/")[1] if path.count("/") > 1 else ""
+    slug = path.split("/")[2] if path.count("/") > 2 else ""
+    new = rewrite(section, slug)
+    if new:
+        title, desc, nh1, lead2, inner, ld, crumb = new
+        lead_html = f"<p>{lead2}</p>"
+        if section == "services":   # keep the title, description and h1 that are already indexed, replace the copy and the questions
+            def swap(m):
+                d = json.loads(m.group(1)); d["@graph"] = [n for n in d["@graph"] if n.get("@type") != "FAQPage"] + [C.faq_ld(ld, f"/services/{slug}/")]
+                return f'<script type="application/ld+json" id="site-schema">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>'
+            head = re.sub(r'<script type="application/ld\+json" id="site-schema">(.*?)</script>', swap, head, flags=re.S)
+        else:
+            h1 = f"<h1>{e(nh1)}</h1>"
+            image = B.gimg(B.GUIDE[slug]) if section == "guides" else B.img(slug.replace("-project-story", ""))
+            head = new_head(head, title, desc, f"/{section}/{slug}/", image, ld)
+            trail = f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/{section}/">{section.title()}</a><span aria-hidden="true">/</span><span aria-current="page">{e(crumb)}</span></nav>'
+    elif section in ("blog", "guides") and slug in {**C.ARTICLE_LINKS, **C.GUIDE_LINKS}:
+        if section == "blog" and slug in C.META:
+            t, d0 = C.META[slug]
+            old = html.unescape(re.search(r'<meta name="description" content="([^"]*)', head).group(1))
+            ld0 = re.search(r'<script type="application/ld\+json" id="site-schema">(.*?)</script>', head, re.S).group(1).replace(json.dumps(old, ensure_ascii=False), json.dumps(d0))
+            head = new_head(head, t, d0, f"/blog/{slug}/", None, ld0)
+        if section == "blog":
+            inner = re.sub(r"([a-z])\.([A-Z][a-z])", r"\1. \2", inner)   # two sentences were joined without a space
+            inner = re.sub(r'<p class="blog-byline">.*?</p>', byline(slug), inner, count=1, flags=re.S)
+            def dates(m):
+                d = json.loads(m.group(1))
+                for n in d["@graph"]:
+                    if n.get("@type") == "BlogPosting":
+                        n["dateModified"] = C.UPDATED
+                        if C.published(slug): n["datePublished"] = C.published(slug)
+                return f'<script type="application/ld+json" id="site-schema">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>'
+            head = re.sub(r'<script type="application/ld\+json" id="site-schema">(.*?)</script>', dates, head, flags=re.S)
+        else: inner = re.sub(r"· (\d+) November 2026", r'· Published <time datetime="2026-11-\1">November \1, 2026</time>', inner)
+        inner += links(C.ARTICLE_LINKS.get(slug) or C.GUIDE_LINKS[slug])
     cur = f"/{section}/" if section in ("services", "guides", "projects", "blog") else ""
     if path == "public/projects/index.html":
         cards = re.findall(r'<article class="project-card[^"]*">(.*?)</article>', inner, re.S)
@@ -129,8 +235,6 @@ def convert(path):
         body_main = f'<section class="art-band">{trail}{h1}{lead_html}</section><section class="blog-sec"><div class="wrap"><div class="bgrid">{"".join(out)}</div></div></section>'
     else:
         body_main = f'<section class="art-band">{trail}{h1}{lead_html}</section><div class="prose">{inner}</div>'
-        if section == "projects":
-            body_main = body_main.replace('<p class="caption">Agency website portfolio · Xylo Solutions</p>', '<p class="caption">Agency website portfolio · Xylo Solutions</p>' + B.result_box(path.split("/")[2]), 1)
         if section in ("guides", "blog"):
             body_main += ('<section class="author-box"><div class="in"><img src="/assets/fazal-bin-mahmood-480.jpg" width="84" height="84" alt="Fazal bin Mahmood" loading="lazy">'
                           '<div><b>Written by Fazal bin Mahmood</b><p>Web developer and marketer since 2019 and founder of Xylo Solutions. <a href="/about/" style="color:inherit">Read my story</a>.</p></div></div></section>')
@@ -139,8 +243,10 @@ def convert(path):
                       '<div class="actions"><a class="btn" href="/free-audit/">Get my free audit</a></div></div></section>')
     out = head + "</head>\n<body>\n" + B.header(cur) + f'\n<main id="main">\n{body_main}\n</main>\n' + B.footer() + "\n</body></html>\n"
     for a, b in RX_FIXES: out = re.sub(a, b, out)  # again, now that the old data-cms attributes are gone
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="utf-8").write(B.polish(out))
 
 for f in files:
     convert(f)
-print("converted", len(files), "pages")
+for s in C.NEW_GUIDES: convert(f"public/guides/{s}/index.html", "public/guides/store-speed-checklist/index.html")
+print("converted", len(files) + len(C.NEW_GUIDES), "pages")
