@@ -6,7 +6,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v11b"
+V = "20261219-v12a"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -19,9 +19,9 @@ SOCIAL = OrderedDict([
     ("Dribbble", None),    # waiting for Fazal's link
 ])
 COUNTRIES = ["United States", "Canada", "Mexico", "Bahamas", "Brazil", "Uruguay", "United Kingdom", "Ireland",
-             "France", "Spain", "Belgium", "Netherlands", "Germany", "Denmark", "Sweden", "Poland", "Austria",
+             "France", "Spain", "Portugal", "Belgium", "Netherlands", "Germany", "Switzerland", "Denmark", "Sweden", "Poland", "Lithuania", "Austria",
              "Italy", "Hungary", "Albania", "Turkey", "Morocco", "Egypt", "Kenya", "South Africa", "Saudi Arabia",
-             "Qatar", "United Arab Emirates", "Israel", "India", "Japan", "Australia"]
+             "Qatar", "Kuwait", "United Arab Emirates", "Israel", "India", "Maldives", "Singapore", "Japan", "Australia"]
 
 ICON = {
  "LinkedIn": '<svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>',

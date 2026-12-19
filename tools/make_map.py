@@ -4,7 +4,9 @@ import json, sys
 SERVED = {"United States of America","Canada","Mexico","Bahamas","Brazil","Uruguay","South Africa",
  "Kenya","Morocco","Spain","France","Belgium","Denmark","United Kingdom","Ireland","Germany","Austria",
  "Italy","Poland","Sweden","Turkey","Albania","Hungary","Saudi Arabia","Egypt","India","Qatar","Israel","Netherlands","United Arab Emirates",
- "Australia","Japan"}
+ "Australia","Japan","Portugal","Switzerland","Lithuania","Kuwait"}
+# too small for the 110m data: drawn as small markers at their real coordinates
+POINTS = {"Singapore": (103.82, 1.35), "Maldives": (73.51, 4.18)}
 d = json.load(open(sys.argv[1]))
 sx, sy = d["transform"]["scale"]; tx, ty = d["transform"]["translate"]
 arcs = []
@@ -41,6 +43,9 @@ for g in d["objects"]["countries"]["geometries"]:
     label = "United States" if name.startswith("United States") else name
     attr = f' class="on" data-name="{label}"' if on else ""
     paths.append(f'<path{attr} d="{dstr}"/>')
+for name, p in POINTS.items():
+    x, y = proj(p); R = 1.4
+    paths.append(f'<path class="on" data-name="{name}" d="M{x-R:.1f},{y:.1f}a{R},{R} 0 1,0 {2*R},0a{R},{R} 0 1,0 -{2*R},0Z"/>')
 missing = SERVED - found
 assert not missing, missing
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H:.0f}" role="img" '
