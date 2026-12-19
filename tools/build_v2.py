@@ -8,7 +8,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v17a"
+V = "20261219-v18a"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -263,7 +263,7 @@ def build_home():
 <article class="bcard span2"><div class="bg"><img src="{img("luvrili")}" width="1000" height="649" alt="" loading="lazy"></div><div class="mark"><img src="/assets/xylo-logo.webp" width="600" height="120" alt="Xylo Solutions" loading="lazy"></div><div class="body"><span class="micro">My agency · {FACTS["agency_years"]} years · {FACTS["projects"]} projects</span><h3>Xylo Solutions</h3><p>For bigger projects, my agency brings design, development and marketing under one roof, with me involved from start to finish.</p><div class="actions"><a class="btn btn-sm" href="https://xylosolutions.com/">Visit Xylo Solutions</a><a class="tlink" href="/projects/">Agency projects</a></div></div></article>
 </div></div></section>
 <section class="sec sec-grey" aria-labelledby="story">
-<div class="wrap story"><div class="photo ph"><img src="/assets/fazal-bin-mahmood.jpg" width="720" height="720" alt="Fazal bin Mahmood" loading="lazy"></div>
+<div class="wrap story"><div class="photo ph">{photo("at-work", 1200, 1500, "Fazal bin Mahmood working on his laptop in a cafe", "(max-width: 1023px) 92vw, 560px")}</div>
 <div><p class="eyebrow">My story</p><h2 id="story" class="display">Why I do<br>this work</h2>
 <div class="copy" style="margin-top:26px">
 <p>I started learning web design and development in {FACTS["since"]}. I wanted to build things that help real businesses grow. <b>That is still the goal.</b></p>
@@ -407,13 +407,17 @@ def build_guides():
     page("/guides/", title, desc, body, "/guides/", ld=ld, og=img("niviru-perfumes"))
 
 # ================================================================= MY STORY
+def photo(n, w, h, alt, sizes, extra=' loading="lazy"'):
+    b = f"/assets/fazal-bin-mahmood-{n}"
+    return f'<img src="{b}.webp" srcset="{b}-720.webp 720w, {b}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{e(alt)}"{extra}>'
+
 def build_story():
     title = "My Story | Fazal bin Mahmood, also known as Fazal Mahmood"
     desc = "The story of Fazal bin Mahmood (Fazal Mahmood): web developer and marketer since 2019 and founder of Xylo Solutions, with 700+ projects for brands in 30+ countries."
     body = f'''<section class="op about" aria-labelledby="h1"><div class="op-photo"><img src="/assets/fazal-cutout.webp?v=3" width="720" height="720" alt="Fazal bin Mahmood" fetchpriority="high"></div>
 <div class="op-words"><p class="op-eyebrow">My story</p><h1 id="h1"><span>Hey,</span> <span>I’m Fazal.</span></h1><p class="op-intro">I build websites that sell and marketing that brings the right customers. Here is how I got here.</p><div class="op-actions"><a class="op-btn" href="#my-story">Read my story</a></div></div></section>
 <section class="chap dark first" id="my-story"><div class="cin">
-<div><h2 class="ch-h"><span>I’m <b>Fazal bin Mahmood.</b></span> <span>I build websites that <b>sell</b></span></h2><div class="ch-img hide-m"><img src="{img("purevara", "720")}" width="720" height="467" alt="" loading="lazy"></div></div>
+<div><h2 class="ch-h"><span>I’m <b>Fazal bin Mahmood.</b></span> <span>I build websites that <b>sell</b></span></h2><div class="ch-img hide-m">{photo("founder", 1080, 1080, "Fazal bin Mahmood, web developer and founder of Xylo Solutions", "563px")}</div></div>
 <div class="ch-b"><p>You may know me as <b>Fazal Mahmood.</b></p><p>I am a web developer and marketer.</p><p>I help brands scale.</p><p>With websites that sell.</p><p>And marketing that brings the right customers.</p><p>I started learning this work in <b>{FACTS["since"]}.</b></p><p>Design first. Then development.</p><p>Then SEO and Meta ads.</p><p>Because a website on its own was never enough.</p><p>Today I run <a href="https://xylosolutions.com/">Xylo Solutions</a>, my web development and marketing agency.</p><p>We have delivered <b>{FACTS["projects"]} projects.</b></p><p>For brands in <b>{FACTS["countries"]} countries.</b></p><p>And clients rate the work <b>{FACTS["rating"]} out of 5</b> on Fiverr.</p></div>
 </div></section>
 <section class="chap dark"><div class="cin">
@@ -421,12 +425,12 @@ def build_story():
 <div class="stack"><div class="ch-img" style="aspect-ratio:1.41"><img src="{img("elira-vogue-firenze", "720")}" width="720" height="467" alt="" loading="lazy"></div><div class="ch-img" style="aspect-ratio:1.69"><img src="{img("melanated-love", "720")}" width="720" height="467" alt="" loading="lazy"></div></div>
 </div></section>
 <section class="chap light"><div class="cin reverse-m">
-<div class="stack"><div class="ch-img" style="aspect-ratio:1.69"><img src="{img("luvrili", "720")}" width="720" height="467" alt="" loading="lazy"></div><div class="ch-img" style="aspect-ratio:1.69"><img src="{img("glowing-flames", "720")}" width="720" height="467" alt="" loading="lazy"></div></div>
+<div class="stack"><div class="ch-img" style="aspect-ratio:1.69">{photo("evening", 1121, 665, "Fazal bin Mahmood sitting on the back of a pickup truck in the evening", "(max-width: 767px) 92vw, 563px")}</div><div class="ch-img" style="aspect-ratio:1.69"><img src="{img("glowing-flames", "720")}" width="720" height="467" alt="" loading="lazy"></div></div>
 <div><h2 class="ch-h">Why I founded <a href="https://xylosolutions.com/"><b>Xylo Solutions</b></a></h2><div class="ch-b"><p>I wanted design, development and marketing in one conversation.</p><p>So I built a team around it.</p><p>We have been running for <b>{FACTS["agency_years"]} years.</b></p><p>We have delivered <b>{FACTS["projects"]} projects.</b></p><p>You still work with me directly.</p><p>My team helps deliver the agreed work.</p></div></div>
 </div></section>
 <section class="chap light"><div class="cin">
 <div><h2 class="ch-h">How I <b>work with you</b></h2><div class="ch-b"><p>Every project starts with your goal, not the platform. We agree the scope, budget and timeline first. Then I plan the customer journey, design it, and build it as a <a href="/services/web-development/">website</a>, a <a href="/services/shopify-development/">Shopify store</a> or a <a href="/services/custom-development/">custom build</a>. Before launch we test mobile, speed and the key buying journeys. After launch, <a href="/services/seo/">SEO</a> and <a href="/services/meta-ads/">Meta ads</a> bring the right people in. You get plain answers and clear review points the whole way.</p></div></div>
-<div class="stack"><div class="ch-img" style="height:300px"><img src="{img("niviru-perfumes", "720")}" width="720" height="467" alt="" loading="lazy"></div><div class="ch-img" style="height:300px"><img src="{img("oqba-perfumes", "720")}" width="720" height="467" alt="" loading="lazy"></div></div>
+<div class="stack"><div class="ch-img" style="height:300px">{photo("working-on-laptop", 1200, 672, "Fazal bin Mahmood typing on a laptop at a small table", "(max-width: 767px) 92vw, 563px")}</div><div class="ch-img" style="height:300px"><img src="{img("oqba-perfumes", "720")}" width="720" height="467" alt="" loading="lazy"></div></div>
 </div></section>
 <section class="chap light"><div class="cin reverse-m">
 <div class="ch-img" style="height:500px"><img src="{img("marwa-jewels")}" width="1000" height="649" alt="" loading="lazy"></div>
@@ -535,7 +539,7 @@ def build_contact():
 <a class="ct-logo" href="/" aria-label="Fazal bin Mahmood home"><img src="/assets/fazal-signature.webp" width="1042" height="237" alt="Fazal bin Mahmood"></a>
 <h1>Let’s grow your brand. <span>It starts with a free audit.</span></h1>
 <p class="ct-sub">Share your website and your goal. I will review it and show you the next step worth taking.</p>
-<div class="vsl"><div class="box"><img src="/assets/fazal-bin-mahmood.jpg" width="720" height="720" alt="Fazal bin Mahmood" fetchpriority="high"><div><b>Hi, I’m Fazal</b><p>Web developer and marketer since {FACTS["since"]}. Founder of Xylo Solutions. {FACTS["projects"]} projects for brands in {FACTS["countries"]} countries.</p></div></div></div>
+<div class="vsl"><div class="box">{photo("founder", 1080, 1080, "Fazal bin Mahmood smiling with his arms crossed", "(max-width: 767px) 92vw, 450px", ' fetchpriority="high"')}<div><b>Hi, I’m Fazal</b><p>Web developer and marketer since {FACTS["since"]}. Founder of Xylo Solutions. {FACTS["projects"]} projects for brands in {FACTS["countries"]} countries.</p></div></div></div>
 <div id="audit" class="form-card"><h2>Get your free website audit</h2><p>Takes less than a minute. I reply within one business day.</p>
 {form}</div></div></section>
 <section class="ct-proof" aria-labelledby="proof"><div class="ct-head cw"><p class="ct-k">Client reviews</p><h2 id="proof">{FACTS["rating"]} stars from {FACTS["reviews"]} reviews</h2></div>
