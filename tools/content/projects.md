@@ -318,8 +318,8 @@ People understand their goal. They do not know the brand’s product names. A ca
 ## Reviews and ingredients do different jobs
 A review shares one person’s experience. An ingredient list describes the product. We gave each its own place, so a shopper can use them for the question they really answer.
 
-@@ yatkovski-jewelry | Yatkovski: fine jewelry store design | Fine jewelry store design on Shopify for Yatkovski Jewelry. Conversion rate grew 27% in the month after the redesign. | Fine jewelry | Navigation, product merchandising | shopify
-Yatkovski Jewelry sells rings, earrings, necklaces and statement pieces. We redesigned how people browse the collection and how each piece is presented. One month after the redesign, the conversion rate was 27% higher.
+@@ yatkovski-jewelry | Yatkovski Jewelry website design | Jewelry website design on Shopify for Yatkovski Jewelry, a fine jewelry store. Conversion rate grew 27% in the month after the redesign. | Fine jewelry | Navigation, product merchandising | shopify
+Yatkovski Jewelry sells rings, earrings, necklaces and statement pieces. For this jewelry website design we changed how people browse the collection and how each piece is presented. One month after the redesign, the conversion rate was 27% higher.
 ## The problem to solve
 A grid helps someone notice a ring. It does not explain why this ring is worth choosing. Fine jewelry needs a fast way to look around and a slow, careful way to look closer.
 ## What we designed
@@ -327,6 +327,13 @@ A grid helps someone notice a ring. It does not explain why this ring is worth c
 - Product pages that focus on one piece and its craftsmanship
 - A clearer page hierarchy from collection to item
 - Buying information within reach after the close look
+## What good jewelry website design needs
+- Large, sharp photos that show the piece from more than one side
+- Metal, stone and size written as text, not hidden in a photo
+- A quick way to move between rings, earrings and necklaces
+- Delivery and return information close to the price
+- Quiet pages without countdowns or flashing offers
+You can read the full list in my article on [how to sell fine jewelry online](/blog/yatkovski-jewelry-project-story/).
 ## Craftsmanship needs an object
 A line about craftsmanship means little on its own. Next to the piece it describes, with a clear photo, it becomes a reason to buy. That is why we treated merchandising as more than a gallery.
 

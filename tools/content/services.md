@@ -172,7 +172,7 @@ The feature is rarely the hard part. The hard part is agreeing what should happe
 ? Can another developer take over later? | Yes. I keep the code readable and document how it works and where the settings are.
 ? How do you price custom features? | By the agreed scope. I split it into parts, so you can see what each feature costs and drop the ones that are not worth it.
 
-@@ custom-functionality | marwa-jewels,purevara,apollo-untold | /guides/personalised-product-flow/,/guides/shopify-personalised-gift-merchandising/,/guides/shopify-vs-woocommerce/
+@@ custom-functionality | marwa-jewels,purevara,apollo-untold | /guides/personalised-product-flow/,/guides/figma-to-shopify/,/guides/shopify-personalised-gift-merchandising/
 Selling engraved, printed or configurable products on Shopify? I build the customer side and make sure your team receives every detail they need to produce the order.
 ## Where custom products go wrong
 The preview looks great and the order arrives without the text. A customer picks an option that does not exist in that size. Someone types a name that is too long and finds out after paying. Each of these is a support ticket and sometimes a refund.
@@ -181,6 +181,21 @@ The preview looks great and the order arrives without the text. A customer picks
 - Custom inputs, options or previews inside the agreed scope
 - Validation and editing before the product is added to the cart
 - Mobile, cart and order checks for the full flow
+## Shopify theme development
+Sometimes the product is simple and the theme is the problem. You want a layout your theme does not have, or you open the editor and cannot change what you need. Shopify theme development fixes that in the theme code, so you do not need another monthly app.
+### What I can change in a theme
+- New sections your team can edit, move and reuse
+- A different product page for each type of product
+- Size guides, ingredients or care details that come from the product data
+- Collection pages with clearer filters and cards
+- Old app code that slows the store down
+### Change your theme or build a custom one?
+| Your situation | Better choice |
+| You like the theme, a few parts are missing | Change the theme you have |
+| The theme is old and hard to edit | Move to a newer theme, then adapt it |
+| You have a finished design that no theme matches | Build a [custom theme from Figma](/guides/figma-to-shopify/) |
+| You only need new colors and photos | Use the theme editor, no developer needed |
+I work in a copy of your theme, so your store stays open and nothing changes for customers until you approve it.
 ## I start at the end
 ### What does production need?
 Before I design anything, I ask to see a real order. Which text, size, color, file or note does your team need? That list decides the fields.
@@ -192,10 +207,12 @@ We place a test order and check every detail in the cart, in the admin and in th
 Many stores do well with a good product options app. Custom work pays off when the preview, the rules or the order data cannot be handled by an app. I compare both with you and include the monthly cost in the comparison.
 ? Will the custom choices reach the order? | That is a core check. We agree how each choice is stored, then verify it in the cart and in the order your team sees.
 ? Should we use an app or build a custom configurator? | Compare the inputs, the preview, the order data and the maintenance first. An app may be enough. I scope custom work when a tool cannot support the workflow well.
+? How much does Shopify theme development cost? | It depends on how many sections and page types change. I review your theme first and send a written scope and price before any work starts.
+? Will I still get theme updates after custom changes? | Custom code can make updates harder. I keep changes in separate sections where possible and tell you what to check before you update.
 ? Can customers see a live preview? | Yes, if it is in the scope. We agree how exact the preview has to be, because a rough guide and a print ready preview are very different jobs.
 ? Will it work on phones? | It has to. I design the controls for a thumb first, then adapt them to larger screens.
 
-@@ shopify-migration | outstanding-nutrition,roamstead,zera | /guides/woocommerce-shopify-seo-migration/,/guides/shopify-vs-woocommerce/,/blog/planning-shopify-migration/,/guides/shopify-website-cost/
+@@ shopify-migration | outstanding-nutrition,roamstead,zera | /guides/wix-to-shopify/,/guides/woocommerce-shopify-seo-migration/,/guides/shopify-vs-woocommerce/,/blog/planning-shopify-migration/,/guides/shopify-website-cost/
 Moving to Shopify is more than a new theme. I help you plan which products, pages, URLs and tools move, what gets replaced and how to launch without losing your customers on the way.
 ## What a migration really involves
 Products are the easy part. The work is in the details around them: old URLs that still bring visitors, customer accounts, discount rules, reviews, blog posts and the small plugin everyone forgot about.
@@ -299,6 +316,20 @@ Campaign management, ad spend and website work are listed separately. You can se
 
 @@ seo | the-diver-guy,echocalm,bentbox-comics | /blog/shopify-seo-foundations/,/guides/woocommerce-shopify-seo-migration/,/guides/store-speed-checklist/,/services/shopify-seo/
 I fix the technical problems that keep good pages out of search results, and I help you build pages that answer what your customers ask. That helps in Google and in AI tools like ChatGPT.
+## What an ecommerce SEO consultant does
+An ecommerce SEO consultant helps people find your products when they search. The job is to decide which collection or product page should answer which search, and then fix what stops that page from showing up. For a store, that usually means:
+- Collections that match the words buyers use
+- Product pages with facts that are not copied from the supplier
+- Filters and sold out products that do not create hundreds of empty pages
+- Links from guides to the products they talk about
+- Product data that Google can read, such as price and stock
+### When you need one
+| What you see | What it can mean |
+| Your products are not on Google at all | A technical problem or missing links |
+| You get views but few clicks | Weak titles or the wrong page for the search |
+| You get visits but no sales | The page does not match what people want |
+| Traffic fell after a redesign or a move | Lost pages or missing redirects |
+If your store is on Shopify, my [Shopify SEO page](/services/shopify-seo/) goes deeper. If you have fewer than ten products and no sales yet, spend on photos and product text first.
 ## What usually holds a site back
 - Pages that compete with each other for the same search
 - Important pages with no links pointing to them
@@ -322,6 +353,7 @@ People now ask ChatGPT, Perplexity and Google’s AI for recommendations. These 
 ## Honest expectations
 Technical fixes can be checked the same day. Rankings take longer, and they depend on your competition and your starting point. Anyone who gives you a fixed date for first place is guessing.
 ? How soon will SEO produce results? | Technical changes can be checked after launch, but visibility changes over time. It depends on your starting point, competition and how often Google visits your site.
+? What does an ecommerce SEO consultant do? | They match each search to the right collection or product page, fix technical problems and improve titles, text and links, so buyers can find your products.
 ? Do I need Search Console access to start? | No. A public crawl already shows many problems. Search Console adds real queries and indexing data, so it helps to connect it early.
 ? Can you get my business into ChatGPT answers? | I can improve the things that make it more likely, such as clear content, structured data and consistent mentions. No one can guarantee it.
 ? Do I need a blog? | Only if you will answer questions your customers really ask. Ten useful pages beat a hundred thin ones.
@@ -339,6 +371,8 @@ I help Shopify stores get found for the products they sell. The work starts with
 - Matching searches to the right collection or product
 - Useful copy, titles and descriptions
 - Internal links and progress checks with your search data
+## App, agency or Shopify SEO consultant?
+An app fixes small repeated tasks, such as image descriptions. An agency suits a store that needs a whole team every month. A Shopify SEO consultant suits a store owner who wants one person to find the real problem, set the order of work and explain it in simple words.
 ## The order that makes sense
 ### Collections first
 People search for types of products more than product names. A strong collection for wool jackets can do more than ten product pages. I look at which collections deserve to exist and which should be joined.
@@ -355,8 +389,10 @@ I do not create twenty collections for twenty versions of the same keyword. It c
 ? Is Shopify good for SEO? | Yes, it gives you a solid technical base. Most problems I see come from content and structure, not from the platform.
 ? Should I write descriptions with AI? | You can use it for a first draft. Then add facts only you know, such as fit, feel and common questions. Without them it will sound like every other store.
 
-@@ agency-partnerships | weflex,vida-nutrition,svasth | /blog/ui-ux-design-handoff/,/guides/website-timeline/,/guides/shopify-redesign-checklist/
+@@ agency-partnerships | weflex,vida-nutrition,svasth | /guides/figma-to-shopify/,/blog/ui-ux-design-handoff/,/guides/website-timeline/
 Your agency keeps the client. My team at Xylo Solutions does the agreed build in the background, with your standards, your deadlines and no surprise emails to your customer.
+## What white label web design means
+You sell the website under your own name and set your own price. We design or build it in the background. Your client sees your brand, your emails and your project lead. White label web design works well when you have the clients but not enough hands.
 ## When agencies call me
 - You sold a Shopify project and your developer is fully booked
 - Your designers are ready and nobody can build the Figma file
@@ -364,7 +400,8 @@ Your agency keeps the client. My team at Xylo Solutions does the agreed build in
 - You want a steady partner instead of a new freelancer each time
 ## What we can take on
 - Shopify builds, theme changes and redesigns
-- Figma to website development
+- White label web design, from the first layout to the finished pages
+- Figma to website and [Figma to Shopify](/guides/figma-to-shopify/) development
 - UI/UX design support
 - Responsive checks and documented decisions
 - Handover files in the format you need
@@ -375,6 +412,18 @@ You send the designs, deadlines and acceptance checks. I reply with questions, a
 You get working links during the build, so your project lead can review them and share them under your own brand.
 ### Quiet handover
 We fix the agreed points, hand over files and access, and step back.
+## White label, freelancer or new employee?
+| | White label partner | One freelancer | New employee |
+| Best for | Work that comes and goes | One clear task | Steady work every week |
+| Cost | You pay for the hours or the project | You pay for the task | A salary every month |
+| If someone is away | Another person can step in | The work waits | The work waits |
+| Your part | Brief and review | Brief, review and search again next time | Hiring, training and managing |
+## What to check before you choose a partner
+1. Will they agree in writing not to contact your client?
+2. Who owns the files and the code after payment?
+3. Can you test them with a small paid job first?
+4. How are changes and extra hours handled?
+5. Who fixes a problem after launch, and for how long?
 ## Working across time zones
 We already work with clients in 30+ countries, so online projects are normal for us. We agree hours, channels and response times at the start, which avoids most problems later.
 ## Prices for agencies
@@ -386,6 +435,7 @@ Prefer a fixed price per project? Websites start from $500 and Shopify stores fr
 ## Try it with a small job
 Start with the $99 trial task. One landing page section or one set of fixes shows you how we communicate and how we deliver. If you are not happy with it, you get a full refund.
 ? How much does white label development cost? | A trial task is $99 USD. After that, 50 hours a month cost $1,000 and a dedicated developer costs $1,500 a month.
+? What is white label web design? | One company designs and builds the website, and another company sells it under its own brand. The client only deals with the company that sold it.
 ? Can you work behind our agency brand? | Yes, a white label arrangement is possible. Confidentiality and client communication are written into the agreement before the project begins.
 ? Who communicates with the end client? | Your agency does. You send us joined up feedback and we work with your project lead.
 ? Do you sign an NDA? | We can agree confidentiality terms before you share client details. Send me your document and I will review it.

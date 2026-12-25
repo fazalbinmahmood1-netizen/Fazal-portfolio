@@ -289,7 +289,7 @@ A person spending more wants time. Countdown timers and flashing offers work aga
 ## Show the piece from every side
 One front photo is not enough for a ring. Add a side view, a photo on a hand and a short video if possible. A person who cannot hold the piece needs to walk around it with their eyes.
 ## Craftsmanship next to the object
-Words like handmade belong beside the piece, with a detail photo that shows it. On Yatkovski Jewelry we brought the piece and its craftsmanship into the same view. A separate craft page can tell the longer story.
+Words like handmade belong beside the piece, with a detail photo that shows it. In our [jewelry website design for Yatkovski](/projects/yatkovski-jewelry/) we brought the piece and its craftsmanship into the same view. A separate craft page can tell the longer story.
 ## What happened after the redesign
 One month after the redesign, the conversion rate was 27% higher. I share it as one real example. Price, traffic and season change the result for every store.
 ## Quick check for your store

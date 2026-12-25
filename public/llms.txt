@@ -26,13 +26,13 @@ Key facts:
 
 ## Services
 
-- [White Label Web and Shopify Development](https://fazalbinmahmood.com/services/agency-partnerships/)
+- [White Label Web Design and Development](https://fazalbinmahmood.com/services/agency-partnerships/)
 - [Conversion Rate Optimization Services](https://fazalbinmahmood.com/services/conversion-rate-optimisation/)
 - [Custom Website Development Services](https://fazalbinmahmood.com/services/custom-development/)
-- [Custom Shopify Development](https://fazalbinmahmood.com/services/custom-functionality/)
+- [Custom Shopify Theme Development](https://fazalbinmahmood.com/services/custom-functionality/)
 - [Ecommerce Consultant for Marketing](https://fazalbinmahmood.com/services/ecommerce-marketing/)
 - [Meta and Facebook Ads Expert](https://fazalbinmahmood.com/services/meta-ads/)
-- [Freelance Technical SEO Consultant](https://fazalbinmahmood.com/services/seo/)
+- [Ecommerce and Technical SEO Consultant](https://fazalbinmahmood.com/services/seo/)
 - [Hire a Shopify Developer](https://fazalbinmahmood.com/services/shopify-development/)
 - [Shopify Migration Services](https://fazalbinmahmood.com/services/shopify-migration/)
 - [Shopify Website Redesign](https://fazalbinmahmood.com/services/shopify-redesign/)
@@ -44,6 +44,8 @@ Key facts:
 ## Guides
 
 - [How much does a Shopify website cost?](https://fazalbinmahmood.com/guides/shopify-website-cost/)
+- [How to move from Wix to Shopify](https://fazalbinmahmood.com/guides/wix-to-shopify/)
+- [How to turn a Figma design into a Shopify store](https://fazalbinmahmood.com/guides/figma-to-shopify/)
 - [How much does a website cost?](https://fazalbinmahmood.com/guides/website-cost/)
 - [How long does a website redesign or build take?](https://fazalbinmahmood.com/guides/website-timeline/)
 - [Shopify vs WooCommerce and WordPress: how to choose](https://fazalbinmahmood.com/guides/shopify-vs-woocommerce/)

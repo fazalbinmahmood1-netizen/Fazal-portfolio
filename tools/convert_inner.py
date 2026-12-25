@@ -197,6 +197,10 @@ def convert(path, source=None):
                     if n.get("@type") == "Service" and slug in C.PRICES: n["offers"] = C.offers(slug)
                 return f'<script type="application/ld+json" id="site-schema">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>'
             head = re.sub(r'<script type="application/ld\+json" id="site-schema">(.*?)</script>', swap, head, flags=re.S)
+            if slug in C.SVC_DESC:
+                old = html.unescape(re.search(r'<meta name="description" content="([^"]*)', head).group(1)); nd = C.SVC_DESC[slug]
+                head = head.replace(json.dumps(old, ensure_ascii=False), json.dumps(nd, ensure_ascii=False)).replace(f'content="{e(old)}"', f'content="{e(nd)}"')
+                head = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*', lambda m: m.group(1) + e(nd), head)
             if slug in C.SVC_TITLE:
                 t = e(C.title_for(C.SVC_TITLE[slug]))
                 head = re.sub(r"<title>.*?</title>", lambda m: f"<title>{t}</title>", head, flags=re.S)
@@ -207,11 +211,11 @@ def convert(path, source=None):
             head = new_head(head, title, desc, f"/{section}/{slug}/", image, ld)
             trail = f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/{section}/">{section.title()}</a><span aria-hidden="true">/</span><span aria-current="page">{e(crumb)}</span></nav>'
     elif section in ("blog", "guides") and slug in {**C.ARTICLE_LINKS, **C.GUIDE_LINKS}:
-        if section == "blog" and slug in C.META:
+        if slug in C.META:
             t, d0 = C.META[slug]
             old = html.unescape(re.search(r'<meta name="description" content="([^"]*)', head).group(1))
             ld0 = re.search(r'<script type="application/ld\+json" id="site-schema">(.*?)</script>', head, re.S).group(1).replace(json.dumps(old, ensure_ascii=False), json.dumps(d0))
-            head = new_head(head, t, d0, f"/blog/{slug}/", None, ld0)
+            head = new_head(head, t, d0, f"/{section}/{slug}/", None, ld0)
         if section == "blog":
             inner = re.sub(r"([a-z])\.([A-Z][a-z])", r"\1. \2", inner)   # two sentences were joined without a space
             inner = re.sub(r'<p class="blog-byline">.*?</p>', byline(slug), inner, count=1, flags=re.S)
@@ -224,8 +228,12 @@ def convert(path, source=None):
                 return f'<script type="application/ld+json" id="site-schema">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>'
             head = re.sub(r'<script type="application/ld\+json" id="site-schema">(.*?)</script>', dates, head, flags=re.S)
         else: inner = re.sub(r"· (\d+) November 2026", r'· Published <time datetime="2026-11-\1">November \1, 2026</time>', inner)
+        if section == "guides" and slug in C.CHANGED:
+            u = C.updated(slug)
+            inner = re.sub(r'(<p class="blog-byline">.*?)</p>', lambda m: m.group(1) + f' · Updated <time datetime="{u}">{C.nice(u)}</time></p>', inner, count=1, flags=re.S)
+            head = re.sub(r'"dateModified":"[^"]*"', f'"dateModified":"{u}"', head)
         if slug in C.EXTRA:
-            i = inner.rfind('<a class="btn"'); assert i > 0, slug
+            i = inner.find("<h2>Write findings another person can reproduce") if section == "guides" else inner.rfind('<a class="btn"'); assert i > 0, slug
             inner = inner[:i] + C.render(C.EXTRA[slug])[1] + inner[i:]
         inner += links(C.ARTICLE_LINKS.get(slug) or C.GUIDE_LINKS[slug])
     cur = f"/{section}/" if section in ("services", "guides", "projects", "blog") else ""

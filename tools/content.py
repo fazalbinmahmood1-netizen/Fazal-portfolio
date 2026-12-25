@@ -4,14 +4,14 @@ import re, html, json, os
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
 e = lambda s: html.escape(str(s), quote=True)
 UPDATED = "2026-12-19"
-CHANGED = {"shopify-website-cost": "2026-12-25", "website-cost": "2026-12-25", "website-timeline": "2026-12-25", "shopify-vs-woocommerce": "2026-12-25", "shopify-redesign-checklist": "2026-12-25", "shopify-seo-foundations": "2026-12-25", "planning-shopify-migration": "2026-12-25"}  # pages rewritten after the main rebuild
+CHANGED = {"store-speed-checklist": "2026-12-25", "one-hour-ecommerce-ux-audit": "2026-12-25", "wix-to-shopify": "2026-12-25", "figma-to-shopify": "2026-12-25", "yatkovski-jewelry-project-story": "2026-12-25", "shopify-website-cost": "2026-12-25", "website-cost": "2026-12-25", "website-timeline": "2026-12-25", "shopify-vs-woocommerce": "2026-12-25", "shopify-redesign-checklist": "2026-12-25", "shopify-seo-foundations": "2026-12-25", "planning-shopify-migration": "2026-12-25"}  # pages rewritten after the main rebuild
 def updated(slug): return CHANGED.get(slug, UPDATED)
 FIRST = "2026-11-13"                       # first publish date of the stories and early guides, from the git history
 NO_DATE = {"meta-ads-landing-page-checklist", "ui-ux-design-handoff", "website-redesign-brief"}  # first publish date unknown: show only the update
-NEW_GUIDES = ["website-cost", "website-timeline", "shopify-vs-woocommerce", "shopify-website-cost"]
+NEW_GUIDES = ["website-cost", "website-timeline", "shopify-vs-woocommerce", "shopify-website-cost", "wix-to-shopify", "figma-to-shopify"]
 MONTHS = "January February March April May June July August September October November December".split()
 def nice(d): y, m, dd = d.split("-"); return f"{MONTHS[int(m) - 1]} {int(dd)}, {y}"
-def published(slug): return None if slug in NO_DATE else "2026-12-25" if slug == "shopify-website-cost" else UPDATED if slug in NEW_GUIDES else FIRST
+def published(slug): return None if slug in NO_DATE else "2026-12-25" if slug in ("shopify-website-cost", "wix-to-shopify", "figma-to-shopify") else UPDATED if slug in NEW_GUIDES else FIRST
 
 def load(name):
     out = {}
@@ -105,12 +105,14 @@ ARTICLE_LINKS = {  # the eight service notes
  "conversion-focused-product-pages": ["/guides/shopify-supplement-product-page-checklist/", "/blog/svasth-project-story/", "/services/conversion-rate-optimisation/"],
  "ecommerce-marketing-storefront": ["/blog/meta-ads-landing-page-checklist/", "/blog/elira-vogue-firenze-project-story/", "/services/ecommerce-marketing/"],
  "meta-ads-landing-page-checklist": ["/guides/shopify-meta-pixel-duplicate-purchase-events/", "/blog/yaro-nutrition-project-story/", "/services/meta-ads/"],
- "planning-shopify-migration": ["/guides/woocommerce-shopify-seo-migration/", "/guides/shopify-vs-woocommerce/", "/services/shopify-migration/"],
+ "planning-shopify-migration": ["/guides/wix-to-shopify/", "/guides/woocommerce-shopify-seo-migration/", "/guides/shopify-vs-woocommerce/", "/services/shopify-migration/"],
  "shopify-seo-foundations": ["/guides/woocommerce-shopify-seo-migration/", "/blog/roamstead-project-story/", "/services/shopify-seo/"],
  "shopify-storefront-design": ["/guides/shopify-redesign-checklist/", "/blog/glowing-flames-project-story/", "/services/shopify-development/"],
- "ui-ux-design-handoff": ["/blog/website-redesign-brief/", "/guides/website-timeline/", "/services/ui-ux-design/"],
+ "ui-ux-design-handoff": ["/guides/figma-to-shopify/", "/blog/website-redesign-brief/", "/guides/website-timeline/", "/services/ui-ux-design/"],
  "website-redesign-brief": ["/guides/website-cost/", "/blog/shopify-storefront-design/", "/services/web-design/"]}
 GUIDE_LINKS = {
+ "wix-to-shopify": ["/guides/shopify-website-cost/", "/blog/planning-shopify-migration/", "/guides/woocommerce-shopify-seo-migration/", "/guides/figma-to-shopify/"],
+ "figma-to-shopify": ["/blog/ui-ux-design-handoff/", "/guides/shopify-website-cost/", "/guides/store-speed-checklist/", "/guides/shopify-redesign-checklist/"],
  "shopify-website-cost": ["/guides/website-cost/", "/guides/shopify-vs-woocommerce/", "/guides/website-timeline/", "/guides/shopify-redesign-checklist/"],
  "website-cost": ["/guides/shopify-website-cost/", "/guides/website-timeline/", "/guides/shopify-vs-woocommerce/", "/guides/mobile-store-review/", "/blog/website-redesign-brief/"], "website-timeline": ["/guides/website-cost/", "/guides/one-hour-ecommerce-ux-audit/", "/blog/website-redesign-brief/", "/blog/ui-ux-design-handoff/"],
  "shopify-vs-woocommerce": ["/guides/shopify-website-cost/", "/guides/woocommerce-shopify-seo-migration/", "/blog/planning-shopify-migration/"], "store-speed-checklist": ["/guides/mobile-store-review/", "/guides/one-hour-ecommerce-ux-audit/", "/blog/shopify-seo-foundations/"],
@@ -127,9 +129,47 @@ QUOTES = {  # published on the client's Xylo Solutions case page
  "yatkovski-jewelry": ("Excellent work and smooth experience. They built our Shopify website exactly as we wanted: clean, fast, and professional. Communication was clear, delivery was on time, and every request was handled quickly.", "Yatkovski Jewelry, Israel")}
 SVC_TITLE = {  # titles in the words buyers search for (SE Ranking, United States, December 2026)
  "web-development": "Freelance Web Development Services", "web-design": "Small Business Website Design", "custom-development": "Custom Website Development Services",
- "shopify-seo": "Shopify SEO Expert and Services", "seo": "Freelance Technical SEO Consultant", "conversion-rate-optimisation": "Conversion Rate Optimization Services",
- "meta-ads": "Meta and Facebook Ads Expert", "ecommerce-marketing": "Ecommerce Consultant for Marketing", "agency-partnerships": "White Label Web and Shopify Development"}
-EXTRA = {  # checklists added to two older posts
+ "shopify-seo": "Shopify SEO Expert and Services", "seo": "Ecommerce and Technical SEO Consultant", "conversion-rate-optimisation": "Conversion Rate Optimization Services",
+ "meta-ads": "Meta and Facebook Ads Expert", "ecommerce-marketing": "Ecommerce Consultant for Marketing", "agency-partnerships": "White Label Web Design and Development", "custom-functionality": "Custom Shopify Theme Development"}
+SVC_DESC = {  # descriptions that match the new sections
+ "seo": "Ecommerce and technical SEO consultant for online stores and websites. I fix what hides your pages and match each search to the right page.",
+ "agency-partnerships": "White label web design and Shopify development for agencies. We build behind your brand, from a $99 trial task to a dedicated developer.",
+ "custom-functionality": "Shopify theme development and custom features: editable sections, product options, previews and order details your team can really use."}
+EXTRA = {  # checklists added to older pages
+ "one-hour-ecommerce-ux-audit": """x
+## Website audit checklist
+Use this list next to the timed review. Answer yes or no. Every no goes into your findings sheet.
+### First screen
+- A new visitor can say what you sell after 5 seconds
+- There is one clear main button
+- The first image loads quickly on a phone
+### Finding a product
+- Menu words are the words customers use
+- Search finds a product when you type a simple name
+- Filters remove products that do not fit
+### Product or service page
+- Price, options and stock are easy to see
+- Photos show size, detail and use
+- Delivery cost, delivery time and returns are close to the button
+- Reviews are real and easy to find
+### Cart, forms and checkout
+- The cart shows the right option, amount and price
+- No new cost appears at the last step
+- Form errors explain what to fix
+### Trust and access
+- Contact details and policies are easy to find
+- You can use the menu and buttons with a keyboard
+- Text is easy to read on a phone in daylight
+### Search and tracking
+- Each important page has its own title and description
+- Old links do not end on an error page
+- A test order appears once in your analytics
+### How to score it
+| Result | What to do |
+| Someone cannot buy or contact you | Fix it this week |
+| Someone can buy but has to guess | Fix it next |
+| It only looks a little old | Put it on the later list |
+Want a second pair of eyes on the list? My [conversion rate optimization service](/services/conversion-rate-optimisation/) starts with the same review.""",
  "shopify-seo-foundations": """x
 ## The Shopify SEO checklist
 ### Can Google find it?
@@ -167,8 +207,9 @@ If you want help with this list, see my [Shopify SEO service](/services/shopify-
 2. Submit the new sitemap in Google Search Console
 3. Watch orders, errors and search data in the first weeks
 4. Keep the redirects for at least 1 year
-Moving from WooCommerce? Read my [WooCommerce to Shopify SEO migration guide](/guides/woocommerce-shopify-seo-migration/). If you want help, see my [Shopify migration services](/services/shopify-migration/)."""}
-META = {  # the eight service notes: full title and description
+Moving from Wix? Follow my [Wix to Shopify guide](/guides/wix-to-shopify/). Moving from WooCommerce? Read my [WooCommerce to Shopify SEO migration guide](/guides/woocommerce-shopify-seo-migration/). If you want help, see my [Shopify migration services](/services/shopify-migration/)."""}
+META = {  # older pages: full title and description
+ "one-hour-ecommerce-ux-audit": ("Ecommerce UX and Website Audit Checklist | Fazal bin Mahmood", "A website audit checklist and a one hour ecommerce UX audit: review the first screen, product page, cart and tracking, then decide what to fix first."),
  "shopify-seo-foundations": ("Shopify SEO Checklist for Store Owners | Fazal bin Mahmood", "A simple Shopify SEO checklist: help Google find your pages, give each collection a clear job, write useful text and check your search data."),
  "conversion-focused-product-pages": ("Product Pages: Clarity First | Fazal bin Mahmood", "How to review a product page before adding more features: what buyers need to know, in which order, and what to remove."),
  "ecommerce-marketing-storefront": ("Connect Meta Ads and Your Storefront | Fazal bin Mahmood", "Why the page behind a Facebook or Instagram ad matters as much as the ad, and how to review both as one customer journey."),
