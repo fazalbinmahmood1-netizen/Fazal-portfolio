@@ -8,7 +8,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261219-v19a"
+V = "20261225-v20a"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -55,7 +55,7 @@ for b in DATA["blog"]:
 GUIDE = {g["slug"]: g for g in DATA["guides"]}
 PROJ = {p["slug"]: p for p in DATA["projects"]}
 GIMG_POOL = ["elira-vogue-firenze", "luvrili", "glowing-flames", "marwa-jewels", "niviru-perfumes", "melanated-love", "echocalm", "dreamfield-linen", "papier-wallpaper", "oqba-perfumes", "yaro-nutrition", "sparkx-ebikes", "purevara", "zera"]
-GIMG = {"mobile-store-review": "luvrili", "one-hour-ecommerce-ux-audit": "glowing-flames", "personalised-product-flow": "marwa-jewels", "shopify-cycling-accessories-store-examples": "weflex", "shopify-meta-pixel-duplicate-purchase-events": "genius-auto-care", "shopify-personalised-gift-merchandising": "apollo-untold", "shopify-redesign-checklist": "oqba-perfumes", "shopify-supplement-product-page-checklist": "yaro-nutrition", "shopify-wellness-store-design-examples": "echocalm", "store-speed-checklist": "purevara", "woocommerce-shopify-seo-migration": "zera", "website-cost": "dreamfield-linen", "website-timeline": "papier-wallpaper", "shopify-vs-woocommerce": "sparkx-ebikes"}  # one fixed photo per guide
+GIMG = {"mobile-store-review": "luvrili", "one-hour-ecommerce-ux-audit": "glowing-flames", "personalised-product-flow": "marwa-jewels", "shopify-cycling-accessories-store-examples": "weflex", "shopify-meta-pixel-duplicate-purchase-events": "genius-auto-care", "shopify-personalised-gift-merchandising": "apollo-untold", "shopify-redesign-checklist": "oqba-perfumes", "shopify-supplement-product-page-checklist": "yaro-nutrition", "shopify-wellness-store-design-examples": "echocalm", "store-speed-checklist": "purevara", "woocommerce-shopify-seo-migration": "zera", "website-cost": "niviru-perfumes", "website-timeline": "papier-wallpaper", "shopify-vs-woocommerce": "sparkx-ebikes", "shopify-website-cost": "elira-vogue-firenze"}  # one fixed photo per guide
 def gimg(g, size=""):
     if g["slug"] in GIMG: return img(GIMG[g["slug"]], size)
     i = [x["slug"] for x in DATA["guides"]].index(g["slug"])

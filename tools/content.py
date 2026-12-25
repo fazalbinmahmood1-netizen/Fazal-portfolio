@@ -4,12 +4,14 @@ import re, html, json, os
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
 e = lambda s: html.escape(str(s), quote=True)
 UPDATED = "2026-12-19"
+CHANGED = {"shopify-website-cost": "2026-12-25", "website-cost": "2026-12-25", "website-timeline": "2026-12-25", "shopify-vs-woocommerce": "2026-12-25", "shopify-redesign-checklist": "2026-12-25", "shopify-seo-foundations": "2026-12-25", "planning-shopify-migration": "2026-12-25"}  # pages rewritten after the main rebuild
+def updated(slug): return CHANGED.get(slug, UPDATED)
 FIRST = "2026-11-13"                       # first publish date of the stories and early guides, from the git history
 NO_DATE = {"meta-ads-landing-page-checklist", "ui-ux-design-handoff", "website-redesign-brief"}  # first publish date unknown: show only the update
-NEW_GUIDES = ["website-cost", "website-timeline", "shopify-vs-woocommerce"]
+NEW_GUIDES = ["website-cost", "website-timeline", "shopify-vs-woocommerce", "shopify-website-cost"]
 MONTHS = "January February March April May June July August September October November December".split()
 def nice(d): y, m, dd = d.split("-"); return f"{MONTHS[int(m) - 1]} {int(dd)}, {y}"
-def published(slug): return None if slug in NO_DATE else UPDATED if slug in NEW_GUIDES else FIRST
+def published(slug): return None if slug in NO_DATE else "2026-12-25" if slug == "shopify-website-cost" else UPDATED if slug in NEW_GUIDES else FIRST
 
 def load(name):
     out = {}
@@ -109,8 +111,9 @@ ARTICLE_LINKS = {  # the eight service notes
  "ui-ux-design-handoff": ["/blog/website-redesign-brief/", "/guides/website-timeline/", "/services/ui-ux-design/"],
  "website-redesign-brief": ["/guides/website-cost/", "/blog/shopify-storefront-design/", "/services/web-design/"]}
 GUIDE_LINKS = {
- "website-cost": ["/guides/website-timeline/", "/guides/shopify-vs-woocommerce/", "/blog/website-redesign-brief/"], "website-timeline": ["/guides/website-cost/", "/blog/website-redesign-brief/", "/blog/ui-ux-design-handoff/"],
- "shopify-vs-woocommerce": ["/guides/woocommerce-shopify-seo-migration/", "/guides/website-cost/", "/blog/planning-shopify-migration/"], "store-speed-checklist": ["/guides/mobile-store-review/", "/guides/one-hour-ecommerce-ux-audit/", "/blog/shopify-seo-foundations/"],
+ "shopify-website-cost": ["/guides/website-cost/", "/guides/shopify-vs-woocommerce/", "/guides/website-timeline/", "/guides/shopify-redesign-checklist/"],
+ "website-cost": ["/guides/shopify-website-cost/", "/guides/website-timeline/", "/guides/shopify-vs-woocommerce/", "/guides/mobile-store-review/", "/blog/website-redesign-brief/"], "website-timeline": ["/guides/website-cost/", "/guides/one-hour-ecommerce-ux-audit/", "/blog/website-redesign-brief/", "/blog/ui-ux-design-handoff/"],
+ "shopify-vs-woocommerce": ["/guides/shopify-website-cost/", "/guides/woocommerce-shopify-seo-migration/", "/blog/planning-shopify-migration/"], "store-speed-checklist": ["/guides/mobile-store-review/", "/guides/one-hour-ecommerce-ux-audit/", "/blog/shopify-seo-foundations/"],
  "mobile-store-review": ["/guides/one-hour-ecommerce-ux-audit/", "/guides/store-speed-checklist/", "/blog/marwa-jewels-project-story/"], "personalised-product-flow": ["/guides/shopify-personalised-gift-merchandising/", "/blog/apollo-untold-project-story/", "/blog/conversion-focused-product-pages/"],
  "shopify-redesign-checklist": ["/guides/one-hour-ecommerce-ux-audit/", "/blog/website-redesign-brief/", "/blog/shopify-storefront-design/"], "one-hour-ecommerce-ux-audit": ["/guides/mobile-store-review/", "/guides/shopify-redesign-checklist/", "/services/conversion-rate-optimisation/"],
  "shopify-cycling-accessories-store-examples": ["/blog/weflex-project-story/", "/blog/sparkx-ebikes-project-story/", "/services/shopify-redesign/"], "shopify-meta-pixel-duplicate-purchase-events": ["/blog/meta-ads-landing-page-checklist/", "/blog/ecommerce-marketing-storefront/", "/services/meta-ads/"],
@@ -122,11 +125,55 @@ QUOTES = {  # published on the client's Xylo Solutions case page
  "marwa-jewels": ("An exceptional job redesigning our website. They accommodated complex requests and consistently went above and beyond to ensure everything was done perfectly.", "Marwa, Australia"),
  "yaro-nutrition": ("They communicated clearly the entire time and gave updates frequently. They also completed the project much sooner than the delivery date.", "Yaro Nutrition, United States"),
  "yatkovski-jewelry": ("Excellent work and smooth experience. They built our Shopify website exactly as we wanted: clean, fast, and professional. Communication was clear, delivery was on time, and every request was handled quickly.", "Yatkovski Jewelry, Israel")}
+SVC_TITLE = {  # titles in the words buyers search for (SE Ranking, United States, December 2026)
+ "web-development": "Freelance Web Development Services", "web-design": "Small Business Website Design", "custom-development": "Custom Website Development Services",
+ "shopify-seo": "Shopify SEO Expert and Services", "seo": "Freelance Technical SEO Consultant", "conversion-rate-optimisation": "Conversion Rate Optimization Services",
+ "meta-ads": "Meta and Facebook Ads Expert", "ecommerce-marketing": "Ecommerce Consultant for Marketing", "agency-partnerships": "White Label Web and Shopify Development"}
+EXTRA = {  # checklists added to two older posts
+ "shopify-seo-foundations": """x
+## The Shopify SEO checklist
+### Can Google find it?
+- Your sitemap is submitted in Google Search Console
+- Every important collection is linked from the menu or another page
+- Old addresses redirect to the closest live page
+- Pages you want in search are not set to noindex
+### Does each page have a job?
+- One clear search need for each collection
+- A title and a heading that name the product type in plain words
+- A short, useful introduction on each main collection
+- Product text you wrote yourself, not the supplier text
+### Is it easy to use?
+- Images have a short description of what they show
+- Pages load quickly on a phone. My [speed checklist](/guides/store-speed-checklist/) helps
+- Guides link to the collection they talk about
+### Do you check it?
+- Look at Search Console once a month
+- Improve pages that get views but few clicks first
+If you want help with this list, see my [Shopify SEO service](/services/shopify-seo/).""",
+ "planning-shopify-migration": """x
+## The Shopify migration checklist
+### Before the move
+1. Export products, customers and orders from the old store
+2. Save a full list of your current URLs
+3. Note your best pages by sales and by search traffic
+4. List every app and feature, and what will replace it
+### During the move
+1. Import a small sample first and check it by hand
+2. Map every old URL to its closest new page
+3. Set up payments, shipping, taxes and emails
+4. Place test orders on a phone and a computer
+### After launch
+1. Check that the old links redirect to the right pages
+2. Submit the new sitemap in Google Search Console
+3. Watch orders, errors and search data in the first weeks
+4. Keep the redirects for at least 1 year
+Moving from WooCommerce? Read my [WooCommerce to Shopify SEO migration guide](/guides/woocommerce-shopify-seo-migration/). If you want help, see my [Shopify migration services](/services/shopify-migration/)."""}
 META = {  # the eight service notes: full title and description
+ "shopify-seo-foundations": ("Shopify SEO Checklist for Store Owners | Fazal bin Mahmood", "A simple Shopify SEO checklist: help Google find your pages, give each collection a clear job, write useful text and check your search data."),
  "conversion-focused-product-pages": ("Product Pages: Clarity First | Fazal bin Mahmood", "How to review a product page before adding more features: what buyers need to know, in which order, and what to remove."),
  "ecommerce-marketing-storefront": ("Connect Meta Ads and Your Storefront | Fazal bin Mahmood", "Why the page behind a Facebook or Instagram ad matters as much as the ad, and how to review both as one customer journey."),
  "meta-ads-landing-page-checklist": ("Meta Ads Landing Page Checklist | Fazal bin Mahmood", "A checklist to review your landing page before you launch a Facebook or Instagram campaign: message, offer, form and tracking."),
- "planning-shopify-migration": ("Planning a Shopify Migration | Fazal bin Mahmood", "The content, URL and customer decisions to settle before you move your store to Shopify, from a developer who plans migrations."),
+ "planning-shopify-migration": ("Shopify Migration Checklist and Plan | Fazal bin Mahmood", "A Shopify migration checklist: what to save before the move, what to test during it and what to watch after launch, from a developer who plans them."),
  "shopify-storefront-design": ("Planning a Shopify Storefront | Fazal bin Mahmood", "How to plan a Shopify storefront that connects product content, interface design and a build your team can maintain."),
  "ui-ux-design-handoff": ("From UI/UX Design to a Working Website | Fazal bin Mahmood", "What to include in a UI/UX design handoff so developers can build the website correctly: states, spacing, content and review points."),
  "website-redesign-brief": ("Write a Better Website Redesign Brief | Fazal bin Mahmood", "The questions that turn a broad website redesign request into a focused brief with a clear goal, scope and priorities.")}

@@ -113,7 +113,7 @@ Personalized items often cannot be resold. Say clearly what your policy is befor
 ? How do I reduce mistakes in names? | Show the text again in large letters before the cart and ask the customer to check the spelling.
 ? Where should the personalization price appear? | Next to the option that adds it, and again in the cart. Hidden extras are a common reason to leave.
 
-@@ shopify-redesign-checklist | A practical Shopify redesign checklist | Shopify Redesign Checklist | A Shopify redesign checklist for planning, design, SEO and launch, so you improve the store without losing the sales you already have. | services: shopify-redesign,shopify-seo,conversion-rate-optimisation
+@@ shopify-redesign-checklist | Website redesign checklist for Shopify stores | Website Redesign Checklist for Shopify | A Shopify redesign checklist for planning, design, SEO and launch, so you improve the store without losing the sales you already have. | services: shopify-redesign,shopify-seo,conversion-rate-optimisation
 Write down why you are redesigning, save your current numbers, protect the pages and URLs that already sell, test with real products and compare the same numbers after launch.
 ## Step 1: name the reason
 We need a fresh look is not a reason. Try to finish this sentence: customers cannot ____ because ____. For example, customers cannot compare sizes because the size guide is on another page. One clear problem keeps the whole project focused.
@@ -156,14 +156,24 @@ Four stores we redesigned saw a higher conversion rate: [SparkX eBikes](/project
 ? Should I buy a new theme or change the current one? | If your theme is supported and the structure is sound, improving it is often enough. A new theme makes sense when the old one blocks what you need.
 ? Can I redesign only the product page? | Yes. If most of your visitors land there, it is often the best place to start.
 
-@@ website-cost | How much does a website cost? | How Much Does a Website Cost? | See what decides the cost of a website, my Shopify redesign prices from $450, the yearly costs to expect and how to compare quotes. | services: web-development,shopify-development,web-design
-My Shopify redesign packages cost $450, $650 or from $1,200 USD. Other websites are priced by scope: the number of page types, the features, the content and the platform fees. Ask for a written scope before you compare quotes.
-## My Shopify redesign prices
+@@ website-cost | How much does a website cost? | How Much Does a Website Cost? Price List | A clear website price list: my packages from $450, typical market prices, monthly costs and seven things that change the price of a website. | services: web-development,shopify-development,web-design
+A website usually costs $500 to $2,000 for a basic site, $2,000 to $5,000 for a standard one and $5,000 or more for a premium one. My Shopify redesign packages cost $450, $650 or from $1,200 USD. Page types, features and content decide the rest.
+## Website price list: my packages and prices
 | Package | Price | What you get |
 | Store Fix | $450 USD | Mobile speed and layout fixes, a better product page, clear trust, shipping and returns information |
 | Conversion Rebuild | $650 USD | Store Fix plus a new homepage, collection, product page and cart, and an app clean up |
 | Growth Funnel | From $1,200 USD | Conversion Rebuild plus an ad landing page, upsells, abandoned cart emails and ad graphics |
+Agencies can also hire my team. A trial task costs $99, and you can see the monthly plans on the [agency partnerships page](/services/agency-partnerships/#prices).
 My team at Xylo Solutions delivers these packages. Very large catalogs and custom features are quoted separately. You can see who each one suits on the [Shopify redesign page](/services/shopify-redesign/#prices).
+## What websites usually cost
+| Type of website | Typical price |
+| Basic, a few pages | $500 to $2,000 |
+| Standard, more pages and features | $2,000 to $5,000 |
+| Online store | $3,000 to $10,000 or more |
+| Premium, custom design | $5,000 to $10,000 or more |
+These are market estimates [published by Elementor](https://elementor.com/blog/web-design-packages/) in 2026, not my prices. A freelancer, a small team and a large agency can quote very different numbers for the same site.
+## How much does a website redesign cost?
+A redesign costs less than a new site when your content, products and domain can stay. It costs more when pages must be rewritten or moved to another platform. For Shopify stores my redesign packages are $450, $650 and from $1,200 USD. For any other website, count the page types that need a new layout and use the table above as a rough guide.
 ## The seven things that decide the price
 | What | Costs less | Costs more |
 | Page types | A few shared layouts | Many unique layouts |
@@ -182,7 +192,9 @@ A website also has running costs. Ask about each of them before you sign:
 - Payment fees on each sale
 - Email tools
 - Updates, backups and small changes
-Platform prices change and can differ by country, so check the [Shopify pricing page](https://www.shopify.com/pricing) or your hosting company for today’s price.
+If you choose Shopify, the Basic plan is $25 a month, or $19 a month when you pay for a year. My guide on [what a Shopify website costs](/guides/shopify-website-cost/) lists every plan, themes, domains and apps.
+### An example first year
+A Store Fix for $450 plus twelve months of Shopify Basic at $25 comes to $750. Your domain, paid apps, payment fees and ads are extra. Write your own list like this before you compare two quotes. If your store is on another platform now, see how a [Shopify migration](/services/shopify-migration/) works, because moving is a separate job.
 ## Why quotes for the same site look so different
 One person quotes the design only. Another includes the build, the content, testing and a month of support. The second number looks bigger and may be the better deal. Ask every supplier the same six questions:
 1. Which pages and features are included?
@@ -194,27 +206,48 @@ One person quotes the design only. Another includes the build, the content, test
 ## How to spend less without a bad result
 - Start with the pages that bring money
 - Prepare text and photos before the build
-- Use a good theme and change only what matters
+- Use a good theme and change only what matters, as I explain on my [Shopify development page](/services/shopify-development/)
+- Fix slow pages first with the free [store speed checklist](/guides/store-speed-checklist/)
 - Choose one person to give feedback
 - Leave nice extras for phase two
 ## When a cheap website becomes expensive
 A low price is fine when the scope is small and clear. It becomes expensive when the site cannot be edited, the code cannot be handed over or the mobile version was skipped. Then you pay twice.
 ## How I price a project
 I start with a free 15 minute audit call. If you want my help, I send a scope and a price that shows each part separately. Platform fees and ad spend are never hidden inside my fee, and paid work starts only after you agree.
+? How much does a basic website cost? | Market estimates put a basic website of a few pages at $500 to $2,000. Ready text and photos keep the price low.
 ? How much does a Shopify redesign cost? | My packages are $450 for a Store Fix, $650 for a Conversion Rebuild and from $1,200 USD for a Growth Funnel. The price is agreed in writing before work starts.
 ? Is a Shopify store cheaper than a custom website? | Often yes for selling products, because hosting and checkout are part of the platform. Custom websites make sense when you need features a platform does not offer.
 ? Do I have to pay everything at once? | Payment terms differ. I put the price and schedule in writing before work starts. Larger projects can be split into phases.
-? How much does a website cost per month? | Add your domain, hosting or platform plan, apps and support. Ask for this number in writing, because it continues after the build is paid.
+? How much does a website cost per month? | Shopify Basic is $25 a month when you pay monthly. Then add your domain, apps, email tools and support. Ask for this number in writing, because it continues after the build is paid.
 ? Can I get an exact price on the first call? | For a Shopify redesign package, the prices are on this page. For other projects I need the page list, features and content first. Then you get a written scope and price.
 
-@@ website-timeline | How long does it take to build a website? | How Long Does a Website Take to Build? | How long a website takes: 1 to 4 weeks for my Shopify redesign packages, the stages from plan to launch and how to avoid delays. | services: web-development,shopify-migration,shopify-redesign
-My Shopify redesigns take about 1 week for a small job and 2 to 4 weeks for a bigger one. Other websites depend on the scope, the content and how fast decisions are made. Waiting for text, photos and feedback is often slower than the build.
+@@ website-timeline | How long does a website redesign or build take? | How Long Does It Take to Build or Redesign a Website? | How long it takes to build or redesign a website: typical weeks by website size, my own Shopify timelines and a simple three week plan. | services: web-development,shopify-migration,shopify-redesign
+A full website redesign usually takes 4 to 16 weeks for a small or medium website, and 4 months or more for a large one. My Shopify redesign packages take about 1 to 4 weeks, because they focus on the key pages of a store you already have. Late content and slow feedback cause most delays.
+## How long a website redesign takes by size
+| Website size | Typical redesign time |
+| Small, about 5 to 20 pages | 4 to 12 weeks |
+| Medium, about 15 to 75 pages | 8 to 16 weeks |
+| Large, about 40 to 100 pages or more | 16 to 24 weeks |
+| Enterprise, with complex systems | 4 to 12 months |
+These ranges combine the 2026 estimates of two agencies, [Clique Studios](https://cliquestudios.com/faq/website-redesign-timeline-and-process) and [Design Studio UI UX](https://www.designstudiouiux.com/blog/website-redesign-timeline/). They are not my prices or promises. Use them to check if a schedule you receive sounds realistic.
 ## My Shopify redesign timelines
 | Package | What changes | Typical time |
 | Store Fix | Mobile layout, product page, trust and shipping information | About 1 week |
 | Conversion Rebuild | Homepage, collection, product page and cart | 2 to 3 weeks |
 | Growth Funnel | All of that plus an ad landing page and offers after purchase | About 4 weeks |
 If you sell many products or need something custom, it takes longer. I put the dates in writing before I start. Prices are in my [website cost guide](/guides/website-cost/).
+## Redesign or new website: which is faster?
+| Project | What you already have | What adds time |
+| Redesign | Domain, pages, products and data | Deciding what to keep and protecting old URLs |
+| New website | An idea and maybe a logo | Writing every page and choosing the platform |
+| Move to a new platform | Content on the old platform | Moving products, customers and redirects |
+A redesign is often faster because the content exists. It becomes slower when nobody knows which pages bring sales. My [redesign checklist](/guides/shopify-redesign-checklist/) helps you find them before you start. If you are changing platform, read how a [Shopify migration](/services/shopify-migration/) works first.
+## An example plan for a three week redesign
+This is an example for a small store with ready content. Your plan will look different.
+| Week | Main work | What you decide |
+| Week 1 | Review the current site, agree the page list, design the product page | Which pages matter most |
+| Week 2 | Design and build the homepage, collection and cart | Yes or no to the design |
+| Week 3 | Test on phones, place test orders, launch and check | The launch day |
 ## The stages of a website project
 | Stage | What happens | What you do |
 | Plan | Goals, page list, features, price | Answer questions, agree the scope |
@@ -246,17 +279,21 @@ A landing page has one goal and a few sections. A store has products, payments, 
 5. Tell your team when their feedback is due
 If the date cannot move, make the scope smaller. Cutting the testing is the worst way to save time.
 ## After launch
-A new website is not finished on launch day. Search engines need time to visit it. If you moved from an old address, Google says a small or medium site can take [a few weeks](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) for most pages to be processed. Use that time to check forms, orders and search data.
+A new website is not finished on launch day. Search engines need time to visit it. If you moved from an old address, Google says a small or medium site can take [a few weeks](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) for most pages to be processed. Google also says to keep the redirects for at least 1 year. Use the first weeks to check forms, orders and search data.
 ## How I set a schedule
 After the free audit call I review your scope, content and access. Then you get a schedule with review points, including the days when I need something from you.
+? How long does a website redesign take? | A small website usually takes 4 to 12 weeks, a medium one 8 to 16 weeks and a large one 16 to 24 weeks. Smaller jobs that only change a few key pages can take 1 to 4 weeks.
+? How long does it take to build a website? | It depends on the number of page types, the features and who writes the content. A small landing page with ready content can be quick. A full store or custom site needs weeks, because every page has to be written, built and tested.
 ? How long does a Shopify redesign take? | About 1 week for a Store Fix, 2 to 3 weeks for a Conversion Rebuild and about 4 weeks for a Growth Funnel. Slow feedback and missing content add time.
 ? Can a website be built in a week? | A small landing page with ready content can move quickly. A full store with many products, integrations or a migration needs more time to build and test properly.
 ? What should I prepare before I hire a developer? | Your goal, a page list, text, photos, logo files, access to your domain and two or three websites you like.
 ? Why do website projects run late? | Most often because content or decisions arrive late, or because the scope grows. A clear plan on both sides prevents most of it.
 ? Will my current website stay online during the work? | It should. A new version is built separately and replaces the old one at launch.
 
-@@ shopify-vs-woocommerce | Shopify or WooCommerce: which one is right for you? | Shopify vs WooCommerce: How to Choose | Shopify vs WooCommerce in simple words: cost, control, SEO, upkeep and who each one suits, from a developer who builds online stores. | services: shopify-development,shopify-migration,custom-development
+@@ shopify-vs-woocommerce | Shopify vs WooCommerce: which one is right for you? | Shopify vs WooCommerce (WordPress): Which to Choose | Shopify vs WooCommerce and WordPress in simple words: cost, control, SEO, upkeep and who each one suits, from a developer who builds online stores. | services: shopify-development,shopify-migration,custom-development
 Choose Shopify if you want to sell products and let someone else handle hosting, security and checkout. Choose WooCommerce if you already use WordPress, need deep control and have someone to look after the site.
+## Shopify vs WordPress: is it the same question?
+Almost. WordPress is a tool for building websites. It does not sell products by itself. WooCommerce is the plugin that adds a store to it. So when people compare Shopify and WordPress for selling, they are really comparing Shopify and WooCommerce. If you only need a blog or a company website, WordPress is often the simpler match.
 ## The short comparison
 | | Shopify | WooCommerce |
 | What it is | A hosted store platform | A plugin for WordPress |
@@ -268,7 +305,13 @@ Choose Shopify if you want to sell products and let someone else handle hosting,
 | Content and blog | Good for most stores | Very strong, it is WordPress |
 | Best for | Teams who want to focus on selling | Teams who want control |
 ## Cost: look at the full year
-The WooCommerce plugin is free to install. The store around it is not. You need hosting, a domain, backups and often paid plugins. Shopify has a monthly plan that includes hosting, and apps can add to it. Add up twelve months of each, with the tools you really need. Check current prices on the [Shopify pricing page](https://www.shopify.com/pricing) and with your hosting company.
+| Yearly item | Shopify | WooCommerce |
+| Platform | $19 a month on Basic, paid yearly | Free plugin |
+| Hosting | Included | $25 to $350 a month for most stores |
+| Extra tools | Paid apps if you need them | $29 to $299 a year for each paid extension |
+| Payment fees | Depend on the plan and provider | Set by your payment provider |
+These are the numbers on the [Shopify](https://www.shopify.com/pricing) and [WooCommerce](https://woocommerce.com/pricing/) pricing pages in December 2026.
+The WooCommerce plugin is free to install. The store around it is not. You need hosting, a domain, backups and often paid plugins. Shopify has a monthly plan that includes hosting, and apps can add to it. Add up twelve months of each, with the tools you really need. For the Shopify side, see [what a Shopify website costs](/guides/shopify-website-cost/).
 ## Upkeep: who fixes it on a Sunday?
 With Shopify, the platform takes care of servers and core updates. With WooCommerce, updates to WordPress, the theme and the plugins can affect each other. That is manageable with a good developer. It is stressful without one.
 ## SEO: both can rank
@@ -290,3 +333,55 @@ I work with Shopify often, so I know its strengths best. I still recommend WordP
 ? Is WooCommerce really free? | The plugin is. Hosting, a domain and some extensions usually cost money, and so does your time.
 ? Can I move from WooCommerce to Shopify later? | Yes. Products, customers and orders can be moved, but some features need a replacement and URLs need redirects.
 ? Which one is better for SEO? | Both can do well. Content, structure, speed and links decide far more than the platform.
+@@ shopify-website-cost | How much does a Shopify website cost? | How Much Does a Shopify Website Cost? | What a Shopify website costs: plan fees, themes, domain and apps, what help with the build adds and an example first year with real numbers. | services: shopify-development,shopify-redesign,shopify-migration
+You can run a simple Shopify website from about $240 in the first year if you build it yourself with a free theme. That covers the Basic plan paid yearly and a domain. A paid theme, apps, payment fees and a developer are the parts that raise the total.
+## Shopify website cost at a glance
+| Part | What it costs | Do you need it? |
+| Shopify plan | $19 to $399 a month | Yes |
+| Domain | From about $9 a year | Yes |
+| Theme | Free, or about $110 to $500 | Yes, and a free one is fine to start |
+| Apps | Free or monthly | Only for a real need |
+| Payment fees | A part of each sale | Yes |
+| Design and development | Depends on the scope | Only if you want help |
+I checked these on the Shopify [pricing](https://www.shopify.com/pricing), [domain](https://www.shopify.com/domains) and [theme](https://themes.shopify.com/themes) pages in December 2026. The theme range is what I saw on the first page of paid themes. Prices change and can differ by country.
+## Shopify plan fees
+| Plan | Paid monthly | Paid yearly |
+| Basic | $25 a month | $19 a month |
+| Grow | $65 a month | $49 a month |
+| Advanced | $399 a month | $299 a month |
+| Plus | From $2,300 a month | Ask Shopify |
+Most new stores can start on Basic. Move up only when you need something the higher plan adds. Shopify also shows a 3 day free trial, then $1 a month for 3 months.
+## Two example first years
+### You build it yourself
+| Item | First year |
+| Basic plan, paid yearly | $228 |
+| Domain | From $9 |
+| Free theme | $0 |
+| Total | From $237 |
+### You already have a store and want it improved
+| Item | First year |
+| Basic plan, paid yearly | $228 |
+| My Store Fix package | $450 |
+| Total | $678 |
+Apps, payment fees, photos and ads are not included in either example. Add your own numbers before you decide.
+## What a developer adds to the cost
+Three things decide this part: how many different page layouts you need, how much the theme must change and how ready your content is. My packages for an existing store are $450, $650 and from $1,200 USD, and you can see what is inside each one on the [Shopify redesign page](/services/shopify-redesign/#prices). A new store or a custom feature gets a written price first. See how I work on the [Shopify development page](/services/shopify-development/).
+## Costs that surprise store owners
+- Several small monthly apps that together cost more than the plan
+- A possible extra fee on each sale when you do not use Shopify Payments
+- Product photos and text
+- Moving products and redirects from an old platform, which is a separate [migration job](/services/shopify-migration/)
+- Email tools once your list grows
+## How to keep the cost low
+1. Start with a free theme and your real products
+2. Install an app only when the theme cannot do the job
+3. Pay yearly once you are sure you will stay
+4. Improve the product page before you buy more features
+5. Check your apps every few months and remove what you do not use
+## Is Shopify worth the price?
+It is when you sell products and want hosting, security and checkout handled for you. If content leads your business or you already run WordPress well, compare both first in my [Shopify vs WooCommerce guide](/guides/shopify-vs-woocommerce/).
+? How much does a Shopify store cost per month? | The Basic plan is $25 a month, or $19 a month when you pay for a year. Apps and payment fees come on top.
+? Can I build a Shopify website for free? | You can try it for free for a few days and use a free theme. To sell and keep the store open you need a paid plan.
+? How much does a Shopify theme cost? | The Shopify Theme Store lists 24 free themes. The paid ones I saw in December 2026 cost about $110 to $500.
+? How much does it cost to hire a Shopify developer? | It depends on the scope. My redesign packages for an existing store start at $450 USD. New stores and custom features get a written price before work starts.
+? Is Shopify cheaper than WooCommerce? | It depends on your hosting and paid tools. The WooCommerce plugin is free, but hosting and paid extensions are not. Compare a full year of both.

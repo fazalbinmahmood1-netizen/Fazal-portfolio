@@ -1,4 +1,4 @@
-@@ web-development | the-diver-guy,genius-auto-care,bentbox-comics | /guides/website-cost/,/guides/website-timeline/,/guides/store-speed-checklist/
+@@ web-development | the-diver-guy,genius-auto-care,bentbox-comics | /guides/website-cost/,/guides/website-timeline/,/guides/store-speed-checklist/,/services/shopify-development/
 I build websites for service businesses and growing brands that need more than a nice front page. You get a fast site, forms that work and pages your own team can edit.
 ## Signs you need a new build
 - Changing one line of text means calling a developer
@@ -27,7 +27,7 @@ The number of page types matters more than the number of pages. Ten articles sha
 ? Can you fix my current website instead of rebuilding it? | Often, yes. If the base is sound, a few focused fixes cost less than a new site. I tell you honestly on the audit call if a rebuild is not needed.
 ? Who owns the website when it is finished? | Ownership, access and files are written into the agreement before work starts, so there are no surprises at handover.
 
-@@ web-design | luvrili,dreamfield-linen,vermeil-secret | /blog/website-redesign-brief/,/guides/mobile-store-review/,/guides/website-cost/
+@@ web-design | luvrili,dreamfield-linen,vermeil-secret | /blog/website-redesign-brief/,/guides/mobile-store-review/,/guides/website-cost/,/services/shopify-development/,/guides/shopify-wellness-store-design-examples/
 Good web design helps a stranger understand your offer in a few seconds. I design websites for small businesses around real content, real questions and one clear next step.
 ## When design is the real problem
 People visit but do not write to you. They ask questions your website should have answered. Or they tell you they did not know you offered that service. These are design problems, even if the site looks modern.
@@ -52,7 +52,7 @@ Design and development can be bought together or separately, and I price them se
 ? What do you need from me to start? | Your website address, examples of sites you like, your logo files and a short note on what you want visitors to do. If you are not sure, the free audit call is a good place to start.
 ? Do you write the text too? | I help shape the structure and headlines. Full copywriting can be added to the scope if you need it.
 
-@@ shopify-development | ezy-hydration,apollo-untold,genius-auto-care | /guides/shopify-vs-woocommerce/,/guides/shopify-wellness-store-design-examples/,/guides/website-cost/
+@@ shopify-development | ezy-hydration,apollo-untold,genius-auto-care | /guides/shopify-vs-woocommerce/,/guides/shopify-wellness-store-design-examples/,/guides/shopify-website-cost/
 I set up and develop Shopify stores that your team can run without me. Products are easy to understand, sections are easy to edit and the path to checkout is short.
 ## Who hires me for this
 Some clients are launching their first store. Others have a store that grew too fast: five apps for one job, sections nobody can edit and a mobile layout that was never finished. Both need the same thing, a clean base.
@@ -78,7 +78,7 @@ Your quote separates my work from Shopify’s plan, the theme and any apps. You 
 ? Can my team edit the store after launch? | Yes. Sections are built to be edited in the Shopify theme editor, and I show your team how to do the common updates.
 ? Is Shopify right for my business? | It is a strong choice if you sell products and want hosting and checkout taken care of. If content or custom features matter more, read my [comparison of Shopify and WooCommerce](/guides/shopify-vs-woocommerce/).
 
-@@ shopify-redesign | yatkovski-jewelry,niviru-perfumes,oqba-perfumes,sparkx-ebikes | /guides/shopify-redesign-checklist/,/guides/shopify-cycling-accessories-store-examples/,/guides/one-hour-ecommerce-ux-audit/
+@@ shopify-redesign | yatkovski-jewelry,niviru-perfumes,oqba-perfumes,sparkx-ebikes | /guides/shopify-redesign-checklist/,/guides/shopify-cycling-accessories-store-examples/,/guides/one-hour-ecommerce-ux-audit/,/guides/mobile-store-review/,/guides/website-timeline/,/services/shopify-migration/
 A redesign should make it easier to buy, not only look new. I rebuild the parts of your Shopify store that confuse people and protect the parts that already sell.
 ## Is it time for a redesign?
 - Your best product page is the one you never finished
@@ -120,7 +120,7 @@ I work in a separate copy of your theme. Your live store keeps selling while we 
 ? Should I redesign everything at once? | Not always. If one page type causes most of the trouble, we can start there and measure before doing more.
 ? How do we know if the redesign worked? | We note your conversion rate, average order value and top pages before launch, then compare them after. Season and ad traffic also change the numbers, so we look at those too.
 
-@@ ui-ux-design | bentbox-comics,glowing-flames,zera | /blog/ui-ux-design-handoff/,/guides/one-hour-ecommerce-ux-audit/,/guides/mobile-store-review/
+@@ ui-ux-design | bentbox-comics,glowing-flames,zera | /blog/ui-ux-design-handoff/,/guides/one-hour-ecommerce-ux-audit/,/guides/mobile-store-review/,/guides/website-timeline/
 I design interfaces that people can use without thinking about them. That means clear journeys, wireframes first and Figma files your developers can really build from.
 ## What UX work fixes
 Look for the places where people stop. A menu with nine similar words. A form that asks for too much. A filter that hides the thing they want. None of these show up in a pretty screenshot, and all of them cost you customers.
@@ -145,7 +145,7 @@ I price by the journeys and screens we agree on. Review rounds are fixed in adva
 ? What is the difference between UI and UX? | UX is the path: what people need to do and in which order. UI is the surface: type, color, buttons and spacing. I work on both, and I start with UX.
 ? Do you test designs with users? | We can include simple task tests in the scope. Even five minutes with someone who has never seen the design will show you something.
 
-@@ custom-development | the-diver-guy,outstanding-nutrition,glowing-flames | /guides/website-cost/,/guides/website-timeline/,/blog/ui-ux-design-handoff/
+@@ custom-development | the-diver-guy,outstanding-nutrition,glowing-flames | /guides/website-cost/,/guides/website-timeline/,/blog/ui-ux-design-handoff/,/services/shopify-migration/
 Sometimes a template is not enough. I build custom tools, forms and integrations that follow the way your business works, with clear rules and a clean handover.
 ## Good reasons to go custom
 - Your team copies the same data between two systems by hand
@@ -195,7 +195,7 @@ Many stores do well with a good product options app. Custom work pays off when t
 ? Can customers see a live preview? | Yes, if it is in the scope. We agree how exact the preview has to be, because a rough guide and a print ready preview are very different jobs.
 ? Will it work on phones? | It has to. I design the controls for a thumb first, then adapt them to larger screens.
 
-@@ shopify-migration | outstanding-nutrition,roamstead,zera | /guides/woocommerce-shopify-seo-migration/,/guides/shopify-vs-woocommerce/,/blog/planning-shopify-migration/
+@@ shopify-migration | outstanding-nutrition,roamstead,zera | /guides/woocommerce-shopify-seo-migration/,/guides/shopify-vs-woocommerce/,/blog/planning-shopify-migration/,/guides/shopify-website-cost/
 Moving to Shopify is more than a new theme. I help you plan which products, pages, URLs and tools move, what gets replaced and how to launch without losing your customers on the way.
 ## What a migration really involves
 Products are the easy part. The work is in the details around them: old URLs that still bring visitors, customer accounts, discount rules, reviews, blog posts and the small plugin everyone forgot about.
@@ -220,7 +220,7 @@ The catalog size, the state of your data, the number of integrations and the cle
 ? Will my store be offline during the move? | The new store is built and tested while the old one stays live. The switch itself is planned for a quiet time.
 ? What do you need from me to quote? | Access to your current store or an export, a list of the tools you use and any pages you know bring traffic or sales.
 
-@@ conversion-rate-optimisation | yatkovski-jewelry,echocalm,aura-by-karima,sparkx-ebikes | /guides/one-hour-ecommerce-ux-audit/,/blog/conversion-focused-product-pages/,/guides/shopify-supplement-product-page-checklist/
+@@ conversion-rate-optimisation | yatkovski-jewelry,echocalm,aura-by-karima,sparkx-ebikes | /guides/one-hour-ecommerce-ux-audit/,/blog/conversion-focused-product-pages/,/guides/shopify-supplement-product-page-checklist/,/guides/mobile-store-review/
 You already have visitors. I help more of them buy or get in touch, by finding the point where they hesitate and fixing that first.
 ## Start with the traffic you have
 Buying more visitors for a page that confuses people only makes the problem more expensive. Conversion work looks at what happens after the click. It is usually the faster place to improve.
@@ -270,7 +270,7 @@ For [Yaro Nutrition](/projects/yaro-nutrition/) we designed landing pages that c
 ? How much should I spend to start? | Start with an amount you can afford to learn with. On the call we look at your price and margin and work out what a customer can cost you.
 ? Who owns the ad account? | You do. I work inside your account, so the history and data stay with your business.
 
-@@ ecommerce-marketing | outstanding-nutrition,yaro-nutrition,niviru-perfumes | /blog/ecommerce-marketing-storefront/,/guides/shopify-personalised-gift-merchandising/,/blog/meta-ads-landing-page-checklist/
+@@ ecommerce-marketing | outstanding-nutrition,yaro-nutrition,niviru-perfumes | /blog/ecommerce-marketing-storefront/,/guides/shopify-personalised-gift-merchandising/,/blog/meta-ads-landing-page-checklist/,/guides/shopify-meta-pixel-duplicate-purchase-events/,/services/shopify-seo/
 When one person runs the ads, another runs the store and nobody owns the whole journey, sales slip through the gaps. I connect the campaign, the offer and the product page.
 ## The gap I look for
 Read your latest ad. Then open the page it links to. Does the page continue the same thought? If the ad says gift and the page says new season, the visitor has to start again.
@@ -297,7 +297,7 @@ Campaign management, ad spend and website work are listed separately. You can se
 ? What is the difference between this and Meta ads? | Meta ads covers Facebook and Instagram campaigns. Ecommerce marketing looks at the full plan, including the offer, the store and the timing.
 ? Do you work with small brands? | Yes. A small brand usually needs fewer channels done well. We start with one.
 
-@@ seo | the-diver-guy,echocalm,bentbox-comics | /blog/shopify-seo-foundations/,/guides/woocommerce-shopify-seo-migration/,/guides/store-speed-checklist/
+@@ seo | the-diver-guy,echocalm,bentbox-comics | /blog/shopify-seo-foundations/,/guides/woocommerce-shopify-seo-migration/,/guides/store-speed-checklist/,/services/shopify-seo/
 I fix the technical problems that keep good pages out of search results, and I help you build pages that answer what your customers ask. That helps in Google and in AI tools like ChatGPT.
 ## What usually holds a site back
 - Pages that compete with each other for the same search

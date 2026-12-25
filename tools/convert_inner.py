@@ -93,10 +93,11 @@ def picture(slug, alt, lazy=False):
 def byline(slug):
     d = C.published(slug)
     when = [f'Published <time datetime="{d}">{C.nice(d)}</time>'] if d else []
-    if d != C.UPDATED: when.append(f'Updated <time datetime="{C.UPDATED}">{C.nice(C.UPDATED)}</time>')
+    u = C.updated(slug)
+    if d != u: when.append(f'Updated <time datetime="{u}">{C.nice(u)}</time>')
     return '<p class="blog-byline">By Fazal bin Mahmood · ' + " · ".join(when) + "</p>"
 def article_ld(kind, path, h1, desc, image, slug):
-    a = {"@type": kind, "headline": h1, "description": desc, "mainEntityOfPage": B.SITE + path, "author": {"@id": f"{B.SITE}/#person"}, "publisher": {"@id": f"{B.SITE}/#person"}, "image": B.SITE + image, "dateModified": C.UPDATED}
+    a = {"@type": kind, "headline": h1, "description": desc, "mainEntityOfPage": B.SITE + path, "author": {"@id": f"{B.SITE}/#person"}, "publisher": {"@id": f"{B.SITE}/#person"}, "image": B.SITE + image, "dateModified": C.updated(slug)}
     if C.published(slug): a["datePublished"] = C.published(slug)
     return a
 def rewrite(section, slug):
@@ -196,6 +197,10 @@ def convert(path, source=None):
                     if n.get("@type") == "Service" and slug in C.PRICES: n["offers"] = C.offers(slug)
                 return f'<script type="application/ld+json" id="site-schema">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>'
             head = re.sub(r'<script type="application/ld\+json" id="site-schema">(.*?)</script>', swap, head, flags=re.S)
+            if slug in C.SVC_TITLE:
+                t = e(C.title_for(C.SVC_TITLE[slug]))
+                head = re.sub(r"<title>.*?</title>", lambda m: f"<title>{t}</title>", head, flags=re.S)
+                head = re.sub(r'(<meta (?:property="og|name="twitter):title" content=")[^"]*', lambda m: m.group(1) + t, head)
         else:
             h1 = f"<h1>{e(nh1)}</h1>"
             image = B.gimg(B.GUIDE[slug]) if section == "guides" else B.img(slug.replace("-project-story", ""))
@@ -214,11 +219,14 @@ def convert(path, source=None):
                 d = json.loads(m.group(1))
                 for n in d["@graph"]:
                     if n.get("@type") == "BlogPosting":
-                        n["dateModified"] = C.UPDATED
+                        n["dateModified"] = C.updated(slug)
                         if C.published(slug): n["datePublished"] = C.published(slug)
                 return f'<script type="application/ld+json" id="site-schema">{json.dumps(d, ensure_ascii=False, separators=(",", ":"))}</script>'
             head = re.sub(r'<script type="application/ld\+json" id="site-schema">(.*?)</script>', dates, head, flags=re.S)
         else: inner = re.sub(r"· (\d+) November 2026", r'· Published <time datetime="2026-11-\1">November \1, 2026</time>', inner)
+        if slug in C.EXTRA:
+            i = inner.rfind('<a class="btn"'); assert i > 0, slug
+            inner = inner[:i] + C.render(C.EXTRA[slug])[1] + inner[i:]
         inner += links(C.ARTICLE_LINKS.get(slug) or C.GUIDE_LINKS[slug])
     cur = f"/{section}/" if section in ("services", "guides", "projects", "blog") else ""
     if path == "public/projects/index.html":
