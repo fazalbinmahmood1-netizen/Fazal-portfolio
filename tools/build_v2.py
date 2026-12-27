@@ -8,13 +8,13 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261227-v22a"
+V = "20261228-v23a"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
 FACTS = dict(projects="700+", rating="4.9", reviews="239", countries="30+", since="2019", agency_years="3")
 SOCIAL = OrderedDict([
-    ("LinkedIn", "https://www.linkedin.com/in/fazalbinmahmood/"),
+    ("LinkedIn", "https://www.linkedin.com/in/fazalbinmahmood"),
     ("Fiverr", "https://www.fiverr.com/sellers/fazalbm"),
     ("Instagram", "https://www.instagram.com/fazal.scales/"),
     ("Behance", "https://www.behance.net/fazalmahmood4"),
@@ -55,7 +55,7 @@ for b in DATA["blog"]:
 GUIDE = {g["slug"]: g for g in DATA["guides"]}
 PROJ = {p["slug"]: p for p in DATA["projects"]}
 GIMG_POOL = ["elira-vogue-firenze", "luvrili", "glowing-flames", "marwa-jewels", "niviru-perfumes", "melanated-love", "echocalm", "dreamfield-linen", "papier-wallpaper", "oqba-perfumes", "yaro-nutrition", "sparkx-ebikes", "purevara", "zera"]
-GIMG = {"mobile-store-review": "luvrili", "one-hour-ecommerce-ux-audit": "glowing-flames", "personalised-product-flow": "marwa-jewels", "shopify-cycling-accessories-store-examples": "weflex", "shopify-meta-pixel-duplicate-purchase-events": "genius-auto-care", "shopify-personalised-gift-merchandising": "apollo-untold", "shopify-redesign-checklist": "oqba-perfumes", "shopify-supplement-product-page-checklist": "yaro-nutrition", "shopify-wellness-store-design-examples": "echocalm", "store-speed-checklist": "purevara", "woocommerce-shopify-seo-migration": "zera", "website-cost": "niviru-perfumes", "website-timeline": "papier-wallpaper", "shopify-vs-woocommerce": "sparkx-ebikes", "shopify-website-cost": "elira-vogue-firenze", "wix-to-shopify": "ezy-hydration", "figma-to-shopify": "vermeil-secret", "small-business-website-cost": "supreme-herbal-solutions", "web-designer-cost": "aura-by-karima", "website-redesign-rfp": "dreamfield-linen", "shopify-conversion-rate": "svasth", "multiple-shopify-stores": "vida-nutrition", "squarespace-to-shopify": "zera"}  # one fixed photo per guide
+GIMG = {"mobile-store-review": "luvrili", "one-hour-ecommerce-ux-audit": "glowing-flames", "personalised-product-flow": "marwa-jewels", "shopify-cycling-accessories-store-examples": "weflex", "shopify-meta-pixel-duplicate-purchase-events": "genius-auto-care", "shopify-personalised-gift-merchandising": "apollo-untold", "shopify-redesign-checklist": "oqba-perfumes", "shopify-supplement-product-page-checklist": "yaro-nutrition", "shopify-wellness-store-design-examples": "echocalm", "store-speed-checklist": "purevara", "woocommerce-shopify-seo-migration": "zera", "website-cost": "niviru-perfumes", "website-timeline": "papier-wallpaper", "shopify-vs-woocommerce": "sparkx-ebikes", "shopify-website-cost": "elira-vogue-firenze", "wix-to-shopify": "ezy-hydration", "figma-to-shopify": "vermeil-secret", "small-business-website-cost": "supreme-herbal-solutions", "web-designer-cost": "aura-by-karima", "website-redesign-rfp": "dreamfield-linen", "shopify-conversion-rate": "svasth", "multiple-shopify-stores": "vida-nutrition", "squarespace-to-shopify": "zera", "hire-shopify-freelancer": "bentbox-comics", "launch-shopify-store": "roamstead", "etsy-to-shopify": "yatkovski-jewelry", "landing-page-cost": "the-diver-guy", "bigcommerce-to-shopify": "outstanding-nutrition", "shopify-maintenance": "melanated-love"}  # one fixed photo per guide
 def gimg(g, size=""):
     if g["slug"] in GIMG: return img(GIMG[g["slug"]], size)
     i = [x["slug"] for x in DATA["guides"]].index(g["slug"])
@@ -377,7 +377,7 @@ def build_audit():
 # ================================================================= GUIDES
 def build_guides():
     title = "Free Website & Shopify Guides | Fazal bin Mahmood"
-    desc = "Free practical guides by Fazal bin Mahmood (Fazal Mahmood) on Shopify, website speed, UX, SEO migration and Meta tracking. Simple checklists you can use today."
+    desc = "Free practical guides by Fazal bin Mahmood (Fazal Mahmood) on Shopify, website speed, costs, moving stores and SEO. Simple checklists you can use today."
     feat = [("shopify-redesign-checklist", "Redesign checklist", "Plan a redesign that protects your sales.", "Most redesigns fail because they start with looks, not with the buying journey.", "This checklist turns a redesign into a focused project you can brief, review and test before launch."),
             ("store-speed-checklist", "Speed checklist", "Make your website faster without losing features.", "Slow pages cost you visitors before they see your offer.", "Follow these steps to remove loading work while keeping the features your customers use.")]
     def prow(i, f):
@@ -413,7 +413,7 @@ def photo(n, w, h, alt, sizes, extra=' loading="lazy"'):
 
 def build_story():
     title = "My Story | Fazal bin Mahmood, also known as Fazal Mahmood"
-    desc = "The story of Fazal bin Mahmood (Fazal Mahmood): web developer and marketer since 2019 and founder of Xylo Solutions, with 700+ projects for brands in 30+ countries."
+    desc = "The story of Fazal bin Mahmood (Fazal Mahmood): web developer and marketer since 2019, founder of Xylo Solutions, with 700+ projects in 30+ countries."
     body = f'''<section class="op about" aria-labelledby="h1"><div class="op-photo"><img src="/assets/fazal-cutout.webp?v=3" width="720" height="720" alt="Fazal bin Mahmood" fetchpriority="high"></div>
 <div class="op-words"><p class="op-eyebrow">My story</p><h1 id="h1"><span>Hey,</span> <span>I’m Fazal.</span></h1><p class="op-intro">I build websites that sell and marketing that brings the right customers. Here is how I got here.</p><div class="op-actions"><a class="op-btn" href="#my-story">Read my story</a></div></div></section>
 <section class="chap dark first" id="my-story"><div class="cin">

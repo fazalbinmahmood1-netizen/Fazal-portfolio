@@ -4,15 +4,15 @@ import re, html, json, os
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
 e = lambda s: html.escape(str(s), quote=True)
 UPDATED = "2026-12-19"
-CHANGED = {"store-speed-checklist": "2026-12-25", "one-hour-ecommerce-ux-audit": "2026-12-25", "wix-to-shopify": "2026-12-25", "figma-to-shopify": "2026-12-25", "yatkovski-jewelry-project-story": "2026-12-25", "shopify-website-cost": "2026-12-25", "website-cost": "2026-12-27", "website-timeline": "2026-12-27", "small-business-website-cost": "2026-12-27", "web-designer-cost": "2026-12-27", "website-redesign-rfp": "2026-12-27", "shopify-conversion-rate": "2026-12-27", "multiple-shopify-stores": "2026-12-27", "squarespace-to-shopify": "2026-12-27", "shopify-vs-woocommerce": "2026-12-25", "shopify-redesign-checklist": "2026-12-25", "shopify-seo-foundations": "2026-12-25", "planning-shopify-migration": "2026-12-25"}  # pages rewritten after the main rebuild
+CHANGED = {"store-speed-checklist": "2026-12-25", "one-hour-ecommerce-ux-audit": "2026-12-25", "wix-to-shopify": "2026-12-25", "figma-to-shopify": "2026-12-25", "yatkovski-jewelry-project-story": "2026-12-25", "shopify-website-cost": "2026-12-25", "website-cost": "2026-12-27", "website-timeline": "2026-12-27", "small-business-website-cost": "2026-12-27", "web-designer-cost": "2026-12-27", "website-redesign-rfp": "2026-12-27", "shopify-conversion-rate": "2026-12-27", "multiple-shopify-stores": "2026-12-27", "squarespace-to-shopify": "2026-12-27", "shopify-vs-woocommerce": "2026-12-25", "shopify-redesign-checklist": "2026-12-25", "shopify-seo-foundations": "2026-12-25", "planning-shopify-migration": "2026-12-25", "hire-shopify-freelancer": "2026-12-28", "launch-shopify-store": "2026-12-28", "etsy-to-shopify": "2026-12-28", "landing-page-cost": "2026-12-28", "bigcommerce-to-shopify": "2026-12-28", "shopify-maintenance": "2026-12-28"}  # pages rewritten after the main rebuild
 def updated(slug): return CHANGED.get(slug, UPDATED)
 FIRST = "2026-11-13"                       # first publish date of the stories and early guides, from the git history
 NO_DATE = {"meta-ads-landing-page-checklist", "ui-ux-design-handoff", "website-redesign-brief"}  # first publish date unknown: show only the update
-NEW_GUIDES = ["website-cost", "website-timeline", "shopify-vs-woocommerce", "shopify-website-cost", "wix-to-shopify", "figma-to-shopify", "small-business-website-cost", "web-designer-cost", "website-redesign-rfp", "shopify-conversion-rate", "multiple-shopify-stores", "squarespace-to-shopify"]
-DEC27 = set(NEW_GUIDES[6:])
+NEW_GUIDES = ["website-cost", "website-timeline", "shopify-vs-woocommerce", "shopify-website-cost", "wix-to-shopify", "figma-to-shopify", "small-business-website-cost", "web-designer-cost", "website-redesign-rfp", "shopify-conversion-rate", "multiple-shopify-stores", "squarespace-to-shopify", "hire-shopify-freelancer", "launch-shopify-store", "etsy-to-shopify", "landing-page-cost", "bigcommerce-to-shopify", "shopify-maintenance"]
+DEC27 = set(NEW_GUIDES[6:12]); DEC28 = set(NEW_GUIDES[12:])
 MONTHS = "January February March April May June July August September October November December".split()
 def nice(d): y, m, dd = d.split("-"); return f"{MONTHS[int(m) - 1]} {int(dd)}, {y}"
-def published(slug): return None if slug in NO_DATE else "2026-12-27" if slug in DEC27 else "2026-12-25" if slug in ("shopify-website-cost", "wix-to-shopify", "figma-to-shopify") else UPDATED if slug in NEW_GUIDES else FIRST
+def published(slug): return None if slug in NO_DATE else "2026-12-28" if slug in DEC28 else "2026-12-27" if slug in DEC27 else "2026-12-25" if slug in ("shopify-website-cost", "wix-to-shopify", "figma-to-shopify") else UPDATED if slug in NEW_GUIDES else FIRST
 
 def load(name):
     out = {}
@@ -105,22 +105,28 @@ NICHE_GUIDE = {"svasth": "shopify-supplement-product-page-checklist", "vida-nutr
 ARTICLE_LINKS = {  # the eight service notes
  "conversion-focused-product-pages": ["/guides/shopify-conversion-rate/", "/guides/shopify-supplement-product-page-checklist/", "/blog/svasth-project-story/", "/services/conversion-rate-optimisation/"],
  "ecommerce-marketing-storefront": ["/blog/meta-ads-landing-page-checklist/", "/blog/elira-vogue-firenze-project-story/", "/services/ecommerce-marketing/"],
- "meta-ads-landing-page-checklist": ["/guides/shopify-meta-pixel-duplicate-purchase-events/", "/blog/yaro-nutrition-project-story/", "/services/meta-ads/"],
- "planning-shopify-migration": ["/guides/wix-to-shopify/", "/guides/squarespace-to-shopify/", "/guides/woocommerce-shopify-seo-migration/", "/guides/shopify-vs-woocommerce/", "/services/shopify-migration/"],
+ "meta-ads-landing-page-checklist": ["/guides/landing-page-cost/", "/guides/shopify-meta-pixel-duplicate-purchase-events/", "/blog/yaro-nutrition-project-story/", "/services/meta-ads/"],
+ "planning-shopify-migration": ["/guides/bigcommerce-to-shopify/", "/guides/etsy-to-shopify/", "/guides/wix-to-shopify/", "/guides/squarespace-to-shopify/", "/guides/woocommerce-shopify-seo-migration/", "/guides/shopify-vs-woocommerce/", "/services/shopify-migration/"],
  "shopify-seo-foundations": ["/guides/woocommerce-shopify-seo-migration/", "/blog/roamstead-project-story/", "/services/shopify-seo/"],
  "shopify-storefront-design": ["/guides/shopify-redesign-checklist/", "/blog/glowing-flames-project-story/", "/services/shopify-development/"],
  "ui-ux-design-handoff": ["/guides/figma-to-shopify/", "/blog/website-redesign-brief/", "/guides/website-timeline/", "/services/ui-ux-design/"],
  "website-redesign-brief": ["/guides/website-redesign-rfp/", "/guides/website-cost/", "/blog/shopify-storefront-design/", "/services/web-design/"]}
 GUIDE_LINKS = {
+ "hire-shopify-freelancer": ["/guides/web-designer-cost/", "/guides/shopify-website-cost/", "/guides/website-redesign-rfp/", "/guides/shopify-maintenance/"],
+ "launch-shopify-store": ["/guides/shopify-website-cost/", "/guides/mobile-store-review/", "/blog/shopify-seo-foundations/", "/guides/hire-shopify-freelancer/"],
+ "etsy-to-shopify": ["/guides/launch-shopify-store/", "/guides/shopify-website-cost/", "/guides/personalised-product-flow/", "/guides/multiple-shopify-stores/"],
+ "landing-page-cost": ["/blog/meta-ads-landing-page-checklist/", "/guides/website-cost/", "/guides/web-designer-cost/", "/blog/yaro-nutrition-project-story/"],
+ "bigcommerce-to-shopify": ["/blog/planning-shopify-migration/", "/guides/woocommerce-shopify-seo-migration/", "/guides/shopify-website-cost/", "/guides/squarespace-to-shopify/"],
+ "shopify-maintenance": ["/guides/store-speed-checklist/", "/guides/hire-shopify-freelancer/", "/guides/shopify-website-cost/", "/guides/one-hour-ecommerce-ux-audit/"],
  "small-business-website-cost": ["/guides/website-cost/", "/guides/web-designer-cost/", "/guides/website-timeline/", "/guides/shopify-website-cost/"],
  "web-designer-cost": ["/guides/small-business-website-cost/", "/guides/website-redesign-rfp/", "/blog/website-redesign-brief/", "/guides/figma-to-shopify/"],
  "website-redesign-rfp": ["/blog/website-redesign-brief/", "/guides/website-cost/", "/guides/website-timeline/", "/guides/web-designer-cost/"],
  "shopify-conversion-rate": ["/blog/conversion-focused-product-pages/", "/guides/one-hour-ecommerce-ux-audit/", "/guides/mobile-store-review/", "/guides/store-speed-checklist/"],
  "multiple-shopify-stores": ["/guides/shopify-website-cost/", "/blog/planning-shopify-migration/", "/guides/shopify-vs-woocommerce/", "/guides/shopify-redesign-checklist/"],
- "squarespace-to-shopify": ["/guides/wix-to-shopify/", "/guides/shopify-website-cost/", "/blog/planning-shopify-migration/", "/blog/shopify-seo-foundations/"],
+ "squarespace-to-shopify": ["/guides/wix-to-shopify/", "/guides/launch-shopify-store/", "/guides/shopify-website-cost/", "/blog/planning-shopify-migration/", "/blog/shopify-seo-foundations/"],
  "wix-to-shopify": ["/guides/squarespace-to-shopify/", "/guides/shopify-website-cost/", "/blog/planning-shopify-migration/", "/guides/woocommerce-shopify-seo-migration/", "/guides/figma-to-shopify/"],
  "figma-to-shopify": ["/blog/ui-ux-design-handoff/", "/guides/shopify-website-cost/", "/guides/store-speed-checklist/", "/guides/shopify-redesign-checklist/"],
- "shopify-website-cost": ["/guides/multiple-shopify-stores/", "/guides/website-cost/", "/guides/shopify-vs-woocommerce/", "/guides/website-timeline/", "/guides/shopify-redesign-checklist/"],
+ "shopify-website-cost": ["/guides/launch-shopify-store/", "/guides/multiple-shopify-stores/", "/guides/website-cost/", "/guides/shopify-vs-woocommerce/", "/guides/website-timeline/", "/guides/shopify-redesign-checklist/"],
  "website-cost": ["/guides/small-business-website-cost/", "/guides/web-designer-cost/", "/guides/shopify-website-cost/", "/guides/website-timeline/", "/guides/shopify-vs-woocommerce/", "/guides/mobile-store-review/", "/blog/website-redesign-brief/"], "website-timeline": ["/guides/website-cost/", "/guides/website-redesign-rfp/", "/guides/one-hour-ecommerce-ux-audit/", "/blog/website-redesign-brief/", "/blog/ui-ux-design-handoff/"],
  "shopify-vs-woocommerce": ["/guides/shopify-website-cost/", "/guides/woocommerce-shopify-seo-migration/", "/blog/planning-shopify-migration/"], "store-speed-checklist": ["/guides/mobile-store-review/", "/guides/one-hour-ecommerce-ux-audit/", "/blog/shopify-seo-foundations/"],
  "mobile-store-review": ["/guides/one-hour-ecommerce-ux-audit/", "/guides/store-speed-checklist/", "/blog/marwa-jewels-project-story/"], "personalised-product-flow": ["/guides/shopify-personalised-gift-merchandising/", "/blog/apollo-untold-project-story/", "/blog/conversion-focused-product-pages/"],

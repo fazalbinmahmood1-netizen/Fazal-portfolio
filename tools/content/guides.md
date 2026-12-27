@@ -196,7 +196,7 @@ These are market estimates [published by Elementor](https://elementor.com/blog/w
 | One page | $100 to $500 | $500 to $1,500 | $2,000 to $5,000 |
 | 5 to 10 pages | $300 to $1,000 | $1,500 to $5,000 | $5,000 to $15,000 |
 | Online store | $1,000 to $5,000 | $3,000 to $10,000 | $10,000 to $25,000 or more |
-This comparison was [published by WPZOOM](https://www.wpzoom.com/blog/business-website-cost/) in 2026. If you run a local or service business, my [small business website cost guide](/guides/small-business-website-cost/) goes into more detail. If you want to pay by the hour, see [what a web designer costs](/guides/web-designer-cost/).
+This comparison was [published by WPZOOM](https://www.wpzoom.com/blog/business-website-cost/) in 2026. If you run a local or service business, my [small business website cost guide](/guides/small-business-website-cost/) goes into more detail. If you want to pay by the hour, see [what a web designer costs](/guides/web-designer-cost/). For a single page, see [what a landing page costs](/guides/landing-page-cost/).
 ## How much does a website redesign cost?
 A redesign costs less than a new site when your content, products and domain can stay. It costs more when pages must be rewritten or moved to another platform. For Shopify stores my redesign packages are $450, $650 and from $1,200 USD. For any other website, count the page types that need a new layout and use the tables above as a rough guide. If several companies will quote, send them all the same [website redesign RFP](/guides/website-redesign-rfp/).
 ## The seven things that decide the price
@@ -266,7 +266,7 @@ These ranges combine the 2026 estimates of two agencies, [Clique Studios](https:
 | Custom company website | 10 to 20 weeks |
 | Online store | 2 to 6 months |
 | Large company with complex systems | 3 to 6 months or longer |
-This table follows the ranges [published by Clay](https://clay.global/blog/top-web-design-agencies/how-long-to-design-a-website), an agency in San Francisco, updated in December 2026. Agencies plan for research, several reviewers and custom design. A small team with a clear scope can be faster.
+This table follows the ranges [published by Clay](https://clay.global/blog/best-web-design-agencies/how-long-to-design-a-website), an agency in San Francisco, updated in December 2026. Agencies plan for research, several reviewers and custom design. A small team with a clear scope can be faster.
 ## Website design timeline by phase
 | Phase | Typical time |
 | Goals and research | 1 to 2 weeks |
@@ -424,6 +424,7 @@ Yes, there is a card fee on online payments, and the rate depends on your plan. 
 Apps, payment fees, photos and ads are not included in either example. Add your own numbers before you decide.
 ## What a developer adds to the cost
 Three things decide this part: how many different page layouts you need, how much the theme must change and how ready your content is. My packages for an existing store are $450, $650 and from $1,200 USD, and you can see what is inside each one on the [Shopify redesign page](/services/shopify-redesign/#prices). A new store or a custom feature gets a written price first. See how I work on the [Shopify development page](/services/shopify-development/).
+After launch, plan some time or money for care too. My [Shopify maintenance guide](/guides/shopify-maintenance/) has a checklist and published prices.
 ## Costs that surprise store owners
 - Several small monthly apps that together cost more than the plan
 - A possible extra fee on each sale when you do not use Shopify Payments
@@ -464,7 +465,7 @@ These points come from the Shopify guide to [migrating from Wix](https://help.sh
 - Copy your page text, policies and blog posts into one document
 - List the Wix apps you use and what each one does for you
 ## Step 1: export from Wix
-Export your products first. Wix allows up to 5,000 rows in one CSV file, so a large catalog needs more than one. Then export your contacts and choose the regular CSV format. Only the site owner can [export contacts](https://support.wix.com/en/article/exporting-your-contacts). Export your orders too, even if you do not import them, because you may need them for your records.
+Export your products first. Wix allows up to 5,000 rows in one CSV file, so a large catalog needs more than one. Then export your contacts and choose the regular CSV format. Only the site owner can [export contacts](https://support.wix.com/en/article/wix-contacts-exporting-your-contacts). Export your orders too, even if you do not import them, because you may need them for your records.
 ## Step 2: check products with many options
 This is the part that surprises people. Shopify allows 3 options for each product, such as size, color and material. Wix allows 6. A Wix product with 4 or more options arrives in Shopify as one product without variants.
 Find these products before the import. You can join two options into one, split the product, or collect the extra choice another way. My guide to [personalized product flows](/guides/personalised-product-flow/) helps when customers type or choose many details.
@@ -582,7 +583,7 @@ A small business website with 5 to 10 pages usually costs $1,500 to $5,000 with 
 | Small business, 5 to 10 pages | $300 to $1,000 | $1,500 to $5,000 | $5,000 to $15,000 |
 | Service business with custom features | $500 to $2,000 | $3,000 to $8,000 | $8,000 to $20,000 or more |
 | Online store | $1,000 to $5,000 | $3,000 to $10,000 | $10,000 to $25,000 or more |
-These are market estimates [published by WPZOOM](https://www.wpzoom.com/blog/business-website-cost/) in September 2026, not my prices. Other companies publish similar numbers. [Levitate](https://www.levitate.ai/blog-posts/average-website-design-cost-for-small-businesses-in-2026) says $500 to $5,000 for a freelancer and $5,000 to $15,000 for an agency. [UENI](https://ueni.com/blog/average-cost-for-website/) puts the average at $3,000 to $10,000 when a professional team builds it.
+These are market estimates [published by WPZOOM](https://www.wpzoom.com/blog/business-website-cost/) in September 2026, not my prices. Other companies publish similar numbers. [Levitate](https://www.levitate.ai/blog/average-website-design-cost-for-small-businesses-in-2026) says $500 to $5,000 for a freelancer and $5,000 to $15,000 for an agency. [UENI](https://ueni.com/blog/how-much-does-a-website-cost-in-2026-the-definitive-guide/) puts the average at $3,000 to $10,000 when a professional team builds it.
 ## What you pay every year
 | Cost | Typical price a year |
 | Domain name | $10 to $20 |
@@ -653,7 +654,7 @@ The hours are my example, not a promise. A slow person with a low rate can cost 
 | Fixed price | A clear list of pages and features | New ideas in the middle cost extra |
 | Monthly | Steady work every week | Unused hours, so ask if they roll over |
 ## Web designer or web developer?
-A designer decides how the site looks and how people move through it. A developer builds it in code or on a platform. Many small projects need both. Ask who does the part your designer does not do, or you may receive a beautiful picture and no website. My guide on [turning a Figma design into a store](/guides/figma-to-shopify/) shows how the two jobs connect.
+A designer decides how the site looks and how people move through it. A developer builds it in code or on a platform. Many small projects need both. Ask who does the part your designer does not do, or you may receive a beautiful picture and no website. My guide on [turning a Figma design into a store](/guides/figma-to-shopify/) shows how the two jobs connect. For a store, see [how to hire a Shopify freelancer](/guides/hire-shopify-freelancer/).
 ## 12 questions to ask a web designer before you hire
 1. Can I see three live websites you made, not only pictures?
 2. What exactly did you do on each one?
@@ -786,7 +787,7 @@ A good Shopify conversion rate is about 3.2% or more, which puts a store in the 
 | Top 20% | 3.2% or more |
 | Median store | 1.5% |
 | Lowest 20% | 0.6% or less |
-Source: [Littledata](https://www.littledata.io/average/ecommerce-conversion-rate-%28all-devices%29), 90 days to December 19, 2026. Every store in the study had at least 1,000 sessions and 60 orders. Shopify quotes [slightly lower numbers](https://www.shopify.com/blog/ecommerce-benchmarks) from an earlier Littledata study, with an average of 1.3%.
+Source: [Littledata](https://www.littledata.io/ecommerce-conversion-rate), 90 days to December 19, 2026. Every store in the study had at least 1,000 sessions and 60 orders. Shopify quotes [slightly lower numbers](https://www.shopify.com/blog/ecommerce-benchmarks) from an earlier Littledata study, with an average of 1.3%.
 ## Shopify conversion rate by industry
 | Industry | Median | Top 20% |
 | Health and supplements | 2.9% | 4.7% |
@@ -819,7 +820,7 @@ Shopify also changed how it counts sessions in September 2026. Be careful when y
 | All steps are low on phones only | Speed, button position, forms |
 For orientation, Shopify gives a median add to cart rate of 6.9% and says stores complete about 47% of checkouts on average.
 ## Why people leave the cart
-Baymard has collected [50 studies on cart abandonment](https://baymard.com/lists/cart-abandonment-rate). On average about 70% of carts are left behind. Many people were only looking. The others gave these reasons most often:
+Baymard has collected [50 studies on cart abandonment](https://baymard.com/blog/cart-abandonment-rate). On average about 70% of carts are left behind. Many people were only looking. The others gave these reasons most often:
 - Extra costs were too high: 40%
 - Delivery was too slow: 20%
 - They did not trust the site with card details: 19%
@@ -881,7 +882,7 @@ To change stores, click the store name in the admin and pick another one. Shopif
 Every store has its own plan, so two Basic stores at $25 a month come to $50 a month before apps. Apps and paid themes are added for each store. My [Shopify cost guide](/guides/shopify-website-cost/) has the price of every plan.
 The Plus plan is different. Shopify says a Plus organization can have up to ten stores in its contract at no extra cost: one main store and nine expansion stores. Those extra stores must belong to the same brand and sell the same type of goods.
 ## When Shopify Markets is enough
-With [Markets](https://help.shopify.com/en/manual/markets-new) one store can show different currencies, languages, products, domains and taxes to different customers. You keep one catalog, one set of apps and one report.
+With [Markets](https://help.shopify.com/en/manual/markets) one store can show different currencies, languages, products, domains and taxes to different customers. You keep one catalog, one set of apps and one report.
 Choose Markets when the brand and the products are the same. Choose separate stores when the brand, the stock or the team is really different.
 ## SEO with more than one store
 - Do not copy the same product text to every store
@@ -933,7 +934,7 @@ The image step matters more here than on other platforms. The Squarespace export
 1. Products: open the products panel and choose Export all
 2. Customers: open Contacts and choose Export all contacts
 3. Orders: open Orders, choose Export data and download the CSV
-Squarespace exports [up to 10,000 products](https://support.squarespace.com/hc/en-us/articles/360000694948) at a time. Hidden products are missing from the order file, so check old items by hand.
+Squarespace exports [up to 10,000 products](https://support.squarespace.com/hc/en-us/articles/360000694948-Export-products-to-a-csv) at a time. Hidden products are missing from the order file, so check old items by hand.
 ## Step 3: Fix the product file for Shopify
 The columns have different names and rules. These changes cause most import errors:
 | In Squarespace | In Shopify | What to do |
@@ -962,7 +963,7 @@ You can keep the domain at Squarespace and connect it to Shopify, or transfer it
 | Where it stays | At Squarespace | It moves away |
 | Speed | Better for launch day | Up to 15 days |
 | Limits | None that stop a launch | Not while a 60 day lock is active |
-The lock starts after you buy a domain or change its contact details. Before a [transfer](https://support.squarespace.com/hc/en-us/articles/205812338), save your DNS settings, because you cannot change them while it is running. If your email uses the domain, test it before and after.
+The lock starts after you buy a domain or change its contact details. Before a [transfer](https://support.squarespace.com/hc/en-us/articles/205812338-Transfer-a-domain-away-from-Squarespace), save your DNS settings, because you cannot change them while it is running. If your email uses the domain, test it before and after.
 ## Step 8: Launch checks
 - Place an order on a phone and on a computer
 - Test shipping, taxes and discount codes
@@ -979,3 +980,430 @@ Fifty simple products and little search traffic are a fair weekend job. Get help
 ? Do product reviews move from Squarespace to Shopify? | Squarespace has no export for them. Some Shopify review apps can import a CSV file you create yourself.
 ? Can I keep my Squarespace domain? | Yes. You can connect it to Shopify and leave it at Squarespace, or transfer it after any 60 day lock has ended.
 ? How long does a move from Squarespace to Shopify take? | A small store can be ready in days when the content is clean. Many variants, a new design and a long list of redirects need weeks.
+
+@@ hire-shopify-freelancer | How to hire a Shopify freelancer | How to Hire a Shopify Freelancer: Cost, Steps | How to hire a Shopify freelancer: where to look, what small jobs and full stores cost, questions to ask and how to give safe access to your store. | services: shopify-development,shopify-redesign,custom-functionality
+To hire a Shopify freelancer, write down one clear job, compare three people with live stores you can open, and start with a small paid task. Published prices run from about $100 to $300 for a small theme edit to $2,400 to $4,400 for a full store setup. Give access through a collaborator request, never with your own password.
+I am a freelancer myself, so read this with that in mind. I wrote the checks I would want a friend to use on me.
+## Where to find a Shopify freelancer
+| Place | Good for | Watch out for |
+| Shopify Partner Directory | Full builds, migrations and custom apps | Many listings are agencies, not one person |
+| Upwork | Clear tasks and long lists of applicants | You do the checking yourself |
+| Fiverr | Small jobs with a fixed price | Read what the package leaves out |
+| Storetasker | Matching for one project | Higher starting prices |
+| A personal website or a referral | Working with one known person | Ask for reviews on a platform they cannot edit |
+The [Shopify Partner Directory](https://www.shopify.com/partners/directory) sorts partners by service, such as store building, migrations and marketing.
+## How much does a Shopify freelancer cost?
+| Job | Published price |
+| Small theme edit, 1 to 3 hours | About $100 to $300 |
+| Theme edits on Storetasker | From $475 |
+| Landing page design on Storetasker | From $500 |
+| Full store setup, 30 to 40 hours | About $2,400 to $4,400 |
+| Hourly on Upwork | $20 median, $95 and up for experts |
+These numbers come from a [price check by ed.codes](https://ed.codes/blog/finding-your-first-shopify-developer) in October 2026. They are not my prices. My own packages for an existing store are $450, $650 and from $1,200 USD, and you can see what each one includes on the [Shopify redesign page](/services/shopify-redesign/#prices).
+## Freelancer, agency or full time developer?
+| | Freelancer | Agency | Employee |
+| Best for | One clear job | Several skills at once | Steady work every week |
+| Cost | Lowest for small jobs | Higher, more people | A salary every month |
+| Speed | Fast to start | More planning first | Slow to hire |
+| Risk | One person can be ill or busy | Your contact may not do the work | You need enough work for them |
+## How to hire a Shopify freelancer in 6 steps
+### 1. Write the job in five lines
+Say what is wrong, which pages it touches, which theme and apps you use, your deadline and your budget. A short brief gets better answers than a long wish list.
+### 2. Ask for live stores
+Pictures hide problems. Open two of their stores on your phone. Choose an option, add a product to the cart and go to the checkout.
+### 3. Read the reviews slowly
+Look for words about communication and fixes after delivery. Ten detailed reviews tell you more than a hundred that only say great work.
+### 4. Send the same questions to three people
+Use the list below. Compare the answers, not only the totals.
+### 5. Start with a small paid job
+One section or one bug is enough. You learn how they ask questions, how they report and if they finish on time.
+### 6. Agree the rest in writing
+Write down the pages, the number of changes, the price, the dates and who owns the code.
+## 10 questions to ask a Shopify developer
+1. Which part of these stores did you build yourself?
+2. Will you work in a copy of my theme?
+3. Can my team edit the new sections without code?
+4. Which apps will this need, and what do they cost each month?
+5. What happens to my page addresses?
+6. How do you test on phones?
+7. How many rounds of changes are included?
+8. What is not included in this price?
+9. What happens if something breaks in the first month?
+10. Will I get notes about what you changed?
+## How to give access safely
+Shopify has a special account for this. A partner sends a collaborator request with a 4 digit code from your store. You choose what they can see, and collaborators do not count toward your staff limit.
+1. Open Settings, then Users, and copy the code under Security
+2. Send the code to the freelancer and wait for the request
+3. Check the name, then give a role with only the access the job needs
+4. Remove the person when the work is finished
+The details are in the Shopify page about [collaborator accounts](https://help.shopify.com/en/manual/your-account/users/security/collaborator-accounts). If somebody asks for your own login instead, say no.
+## Warning signs
+- A price before they have seen your store
+- A promise of a sales number
+- Editing the live theme without a copy
+- A paid theme for free, which usually means it is not licensed
+- No answer to the question about support after delivery
+## If you want to compare me with others
+Good. Open my [projects](/projects/), read the [client reviews](/reviews/) and ask me the ten questions above. The [Shopify development page](/services/shopify-development/) shows how I work.
+? How much does it cost to hire a Shopify expert? | Published prices start at about $100 to $300 for a small theme edit. A full store setup is often $2,400 to $4,400. Agencies usually start higher.
+? What are the best sites to hire Shopify developers? | The Shopify Partner Directory, Upwork, Fiverr and Storetasker are the common places. The directory suits larger builds, and the marketplaces suit small, clear jobs.
+? Should I hire a freelancer or an agency for Shopify? | Choose a freelancer for one clear job and a smaller budget. Choose an agency when you need design, code, content and marketing at the same time.
+? Can I hire someone to build my Shopify store for me? | Yes. You still need to supply the product details, photos, policies and business information, because nobody else can know them.
+? Is it safe to give a freelancer access to my store? | It is much safer with a collaborator account. You choose the permissions and can remove the person when the job is done.
+? What should I prepare before I hire someone? | Your goal, a list of pages, links to stores you like, your theme name, your app list, a budget and one person who gives feedback.
+
+@@ launch-shopify-store | How to launch a Shopify store | How to Launch a Shopify Store: Checklist | How to launch a Shopify store step by step: setup, products, payments, test orders and the password, with a launch day and first week checklist. | services: shopify-development,shopify-seo,ecommerce-marketing
+To launch a Shopify store, add your products, set up payments, shipping, taxes and policies, place a test order, choose a plan and then remove the store password. The last two steps make the store public. Everything before them decides if the first visitors can buy without asking you a question.
+## The launch in one table
+| Stage | What you finish | Ready when |
+| 1. Base | Business details, domain, email | Your own address shows the store |
+| 2. Products | Titles, photos, prices, stock | A stranger understands each product |
+| 3. Design | Theme, menu, main pages | It works on a phone |
+| 4. Money | Payments, shipping, taxes | The total at checkout is right |
+| 5. Trust | Policies, contact, about | Every promise has a page |
+| 6. Test | Orders, emails, refunds | You received all the emails |
+| 7. Open | Plan and password | You can order from another phone |
+## Step 1: Set up the base
+- Add your business name and address in Settings
+- Connect your domain
+- Set up the sender email. Shopify asks you to confirm your email domain, or messages can land in spam
+- Decide who answers customers and how fast
+Choose the store address with care. The myshopify.com name can be changed only once.
+## Step 2: Add products people can understand
+Start with your best ten products instead of all two hundred. Each one needs a plain title, clear photos, the size or material, the price and an answer to the most common question. Then group them in collections with names customers use.
+## Step 3: Choose a theme and build the main pages
+A free theme is fine for a first launch. Build the homepage, one collection, the product page, the cart, an about page and a contact page. Look at every one on a phone before a laptop. My [mobile review checklist](/guides/mobile-store-review/) takes about 20 minutes.
+## Step 4: Set payments, shipping and taxes
+- Turn on a payment method your customers know
+- Set shipping zones and prices for every country you sell to
+- Check your tax settings. Collecting and paying tax is your responsibility
+- Show delivery cost and time before the checkout
+## Step 5: Write the policies
+You need shipping, returns, privacy and terms. Use simple words and real numbers. If returns take 14 days, say 14 days on the product page too.
+## Step 6: Place a test order
+With Shopify Payments, open Settings, then Payments, and turn on test mode. Place an order, then check the emails, the stock and the shipping price. Try a refund as well. Turn test mode off afterwards, because real customers cannot pay while it is on. Shopify explains each way to test on its [test order page](https://help.shopify.com/en/manual/checkout-settings/test-orders).
+## Step 7: Choose a plan and remove the password
+1. Choose a plan. During the free trial you do not pay the plan fee until the trial ends
+2. Make sure your business address is saved
+3. Open Online Store, then Preferences
+4. Set the store access to public and save
+5. Open the store on a phone that is not logged in
+These steps follow the Shopify guide to [preparing for launch](https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/setup-prepare-for-launch), checked in December 2026.
+## Shopify launch day checklist
+- Test mode is off
+- One real order went through and was refunded
+- The menu, search and filters work
+- Discount codes give the right price
+- No sample products or sample text are left
+- Every link in the footer opens
+- Analytics counts one order as one order
+- The order email has your name, logo and reply address
+## Your first week
+| Day | What to do |
+| 1 | Submit the sitemap in Google Search Console |
+| 2 | Ask three friends to buy one item while you watch |
+| 3 | Fix the first thing that confused all three |
+| 4 | Send the launch message to people who already know you |
+| 5 | Read every customer question and add the answers to the pages |
+| 7 | Look at visits, carts and orders, then choose one thing to improve |
+Shopify says it can take 48 to 72 hours before a new store appears in search. Ranking for useful searches takes much longer, so start with people you can reach directly. My [Shopify SEO checklist](/blog/shopify-seo-foundations/) covers the next steps.
+## What does it cost to launch?
+You can start from about $237 in the first year if you do the work yourself: the Basic plan paid yearly and a domain. Shopify also shows a 3 day free trial, then $1 a month for 3 months. The [Shopify cost guide](/guides/shopify-website-cost/) has every plan and two example budgets.
+## Mistakes I would avoid
+- Waiting for a perfect logo while the product photos are weak
+- Ten apps before the first order
+- Paid ads on the first day, before the checkout is tested
+- A pop up that covers the product on a phone
+## Do it yourself or get help?
+Ten simple products and a free theme are a fair first project. Get help when you need custom options, many variants, several countries or a fixed launch date. The [Shopify development page](/services/shopify-development/) explains how I work, and my guide on [hiring a Shopify freelancer](/guides/hire-shopify-freelancer/) helps you compare people.
+? How do I open my Shopify store to the public? | Choose a plan, save your business address, then go to Online Store and Preferences and change the access from private to public.
+? How long does it take to launch a Shopify store? | A small store can be ready in days if the products, photos and policies exist. Custom design, many variants or a move from another platform need weeks.
+? How much does it cost to launch a Shopify store? | About $237 for the first year if you build it yourself on the Basic plan paid yearly with a free theme. Apps, payment fees, photos, ads and a developer are extra.
+? Do I need an LLC to start a Shopify store? | I found no Shopify page that asks for one. The license or company form you need depends on where you live and what you sell, so ask a local advisor or your local authority.
+? Can I start a Shopify store with no money? | You can build during the free trial. To sell, you need a plan, so plan for at least the monthly fee and a domain.
+? Can I change the store after launch? | Yes. Work in a copy of the theme for big changes and publish it when it is tested.
+
+@@ etsy-to-shopify | How to move from Etsy to Shopify | Etsy to Shopify: How to Move Your Shop | How to move from Etsy to Shopify: export your listings, fix variants, import them and keep Etsy running while your own store starts to sell. | services: shopify-migration,shopify-development,shopify-seo
+You can move your Etsy listings to Shopify with one CSV file and Shopify’s free Store Migration app. Reviews, customers and past orders are not in that file, and Etsy pages cannot send visitors to your new store. That is why most shops should keep Etsy open and grow the new store next to it.
+## What moves from Etsy to Shopify
+| Part of your shop | Does it move? | How |
+| Active listings | Yes | Etsy CSV, then import |
+| Expired and sold out listings | Not in the export | Renew them first, or add them by hand |
+| Photos | Yes, as links in the file | Check every product after the import |
+| Variations | Partly | They often need editing |
+| Reviews | Not in the file | A review app, or a separate download |
+| Customers and past orders | Not in the file | An app |
+| Shipping settings | No | Set them again in Shopify |
+| Your Etsy search position | No | A new store starts from zero |
+I checked these points in December 2026 in the Shopify guide to [migrating from Etsy](https://help.shopify.com/en/manual/migrating-to-shopify/migrating-from-etsy).
+## Etsy or Shopify?
+| | Etsy | Shopify |
+| Who brings the visitors | Etsy search helps you | You do |
+| Look of the shop | Very similar to other shops | Your own design |
+| Cost | Fees for each listing and sale | A monthly plan, plus payment fees |
+| Next to your product | Other sellers | Only your products |
+| Best for | Starting and testing | Building a brand |
+Many sellers use both. Etsy finds new buyers. Your own store is where they come back.
+## Step 1: Export your Etsy listings
+1. Open Shop Manager, then Settings, then Options
+2. Choose Download Data
+3. Pick Currently for Sale Listings and download the CSV
+4. Keep one copy that you never edit
+Sold out or expired listings are missing. Renewing them on Etsy costs a listing fee each time, so add old products by hand if there are only a few.
+## Step 2: Import the listings into Shopify
+Install the free [Store Migration app](https://apps.shopify.com/store-migration) and upload the file without editing it. The products arrive as drafts, so nobody sees them yet. Start with this way, because the app matches the columns for you.
+## Step 3: Check the variations
+Shopify allows 3 options for each product, such as size, color and material. A listing with 101 or more combinations arrives without its variants. Look for these listings first and split them if you must.
+Personalized items need more thought. The listing file does not build the fields for a name or a date, so plan them again in Shopify. Ask for each detail in its own field, and you get fewer messages later. My guide to [personalized product flows](/guides/personalised-product-flow/) shows how to plan it.
+## Step 4: Rewrite for your own store
+Etsy titles are often long lists of keywords. On your own site they look strange.
+| On Etsy | On your store |
+| Silver Ring, Gift for Her, Minimalist Ring, Boho Ring | Thin silver ring |
+| Tags | Collections, such as Rings or Gifts under $50 |
+| One shop announcement | A homepage and an about page |
+Write the first two lines again for every product. Google should not find the same text in both places if you can avoid it.
+## Step 5: Build what Etsy did for you
+- Shipping zones, prices and delivery times
+- Return, privacy and shipping policies
+- A payment method your buyers know
+- An about page with your face, your process or your workshop
+- A contact page with a real reply time
+## Step 6: Keep your stock correct in both places
+If you sell on both, one item can be sold twice. An app can connect the two shops. Shopify names Shuttle and ShopList as examples, and says that new Etsy connections are no longer possible with its own Marketplace Connect app. For ten products a weekly check by hand may be enough.
+## Step 7: Bring people to the new store
+You cannot redirect an Etsy listing to your own domain. So the new store needs its own visitors:
+1. Use your own domain on your social profiles and business cards
+2. Start an email list on your new store
+3. Write one helpful page for each main product type
+4. Read the [Shopify SEO checklist](/blog/shopify-seo-foundations/) before you publish
+Etsy has rules about contacting buyers. Read them before you use an address from an Etsy order for marketing.
+## When should you close Etsy?
+Not on launch day. Wait until your own store sells every month without help from Etsy, and until you have saved your order records and photos. Some shops never close it.
+## Do it yourself or get help?
+Thirty simple listings are a fair weekend job. Get help when you have many variations, personal details on every order or a brand that needs its own design. The [Shopify migration page](/services/shopify-migration/) shows how I plan a move, and the [Shopify cost guide](/guides/shopify-website-cost/) shows what the store costs each month.
+? Can I transfer my Etsy shop to Shopify? | You can move the active listings with a CSV file. Reviews, customers, past orders and shipping settings are not part of that file.
+? Is it free to move from Etsy to Shopify? | The Store Migration app is free. You still need a Shopify plan to sell, and apps for reviews or stock can cost extra.
+? Can I sell on Etsy and Shopify at the same time? | Yes, and it is often the safest plan. Use an app or a regular check so the stock is right in both shops.
+? Will my Etsy reviews move to Shopify? | Not with the listing file. Some review apps can import them. Only show real reviews and say where they came from.
+? Can I redirect my Etsy shop to my Shopify store? | No. You do not control the Etsy addresses, so your new store needs its own visitors from search, social media and email.
+? Is Shopify better than Etsy? | They do different jobs. Etsy brings buyers who are already searching. Shopify gives you control of the design, the customer experience and the brand.
+
+@@ landing-page-cost | How much does a landing page cost? | Landing Page Cost: What You Really Pay | How much does a landing page cost? Builder, freelancer and agency prices, copywriting and yearly costs, and how to choose the right budget. | services: web-design,meta-ads,conversion-rate-optimisation
+A landing page usually costs $100 to $500 if you build it yourself, $500 to $1,500 with a freelancer and $2,000 to $5,000 with an agency. Text, tracking and testing can add more. A simple page on a cheap builder can cost less than $20 a year.
+## Landing page prices at a glance
+| Who builds it | Typical price | Good for |
+| You, with a builder | $100 to $500 | Testing an idea |
+| Freelancer | $500 to $1,500 | One offer that already sells |
+| Agency | $2,000 to $5,000 | Research, text, design and tests together |
+These are market estimates for a one page website, [published by WPZOOM](https://www.wpzoom.com/blog/business-website-cost/) in 2026. They are not my prices.
+Other sources show how wide the range is:
+| Source | Freelancer | Agency |
+| [Landingi](https://landingi.com/landing-page/cost/), October 2026 | $150 to $2,100 | $1,100 to $3,000 or more |
+| [Convertri](https://www.convertri.com/landing-page-cost-breakdown/), 2026 | $300 to $1,500 | $1,500 to $10,000 or more for a full funnel |
+Both companies sell landing page software, so treat their numbers as estimates too.
+## What a landing page builder costs
+| Tool | Price |
+| Carrd | From $9 a year, or $19 a year with your own domain |
+| Unbounce | From $29 a month, or $22 a month when paid yearly |
+| Your Shopify store | No extra tool for a simple page |
+I read the Carrd and Unbounce prices on their own pages in December 2026. A monthly tool keeps costing money as long as the page is live. $29 a month is $348 a year, so compare a full year and not one month.
+## What makes a landing page cost more
+| Part | Costs less | Costs more |
+| Text | You write it | A copywriter writes it |
+| Design | A good template | A new layout for your brand |
+| Photos | You have them | A photo shoot or product images |
+| Form | Name and email | Several steps with rules |
+| Connections | One email tool | Payments, booking and a sales system |
+| Tests | One version | Two versions compared over weeks |
+Text is the part people forget. Landingi puts copywriting at about $500 to $3,000 for each page. If nobody plans the words, the designer ends up decorating empty space.
+## The cost after launch
+- The builder or hosting plan
+- Your domain
+- Form, email or booking tools
+- Small changes when the offer changes
+- Ad spend, which is separate from the page
+Ask what happens to the page if you stop paying for the tool, and if you can take it with you.
+## How to choose your budget
+Do one small calculation before you ask for quotes.
+1. Write down your profit from one new customer
+2. Divide the page price by that profit
+3. The result is the number of customers the page must bring
+Example: the page costs $900 and one customer brings you $60. You need 15 customers to pay for it. If that sounds easy, the price is fine. If it sounds impossible, fix the offer first or start with a cheaper page.
+## When a cheap page is the right choice
+Use a builder when you do not know yet if people want the offer. Spend one evening, send some visitors and look at what they do. Pay for a better page when people show interest and something on the page is clearly holding them back.
+## What a good landing page includes
+- One offer and one main button
+- A first line that repeats the promise from the ad
+- The price, or how the price is made
+- Proof you can really show
+- Answers to the three questions people ask most
+- A short form that works on a phone
+My [landing page checklist for Meta ads](/blog/meta-ads-landing-page-checklist/) goes through each point.
+## Questions to ask before you pay
+1. Who writes the text?
+2. How many rounds of changes are included?
+3. Is the phone version designed first?
+4. Who connects the form and tests it?
+5. Do I own the page and the files?
+6. What do I pay every month after launch?
+## What it costs with me
+A landing page for one main product is part of my Growth Funnel package, from $1,200 USD. That package also has a rebuilt store, upsells, abandoned cart emails and ad graphics. If you need only one page, tell me the goal and you get a written price first. Look at the landing pages for [Yaro Nutrition](/projects/yaro-nutrition/) and [The Diver Guy](/projects/the-diver-guy/) to see the kind of work.
+? How much does it cost to build a one page website? | Published estimates are $100 to $500 if you do it yourself, $500 to $1,500 with a freelancer and $2,000 to $5,000 with an agency.
+? Can I have a landing page for free? | Yes. Several builders have a free plan, usually with their own name in the address and fewer features. It is fine for testing an idea.
+? Is a landing page better than a website? | They do different jobs. A landing page has one offer and one action. A website explains the whole business. For an ad, a landing page is usually clearer.
+? How long does a landing page take? | A simple page with ready text can take days. Custom design, photos and several people giving feedback can turn it into weeks.
+? What is the cheapest way to make a landing page? | Use a page on the website or store you already pay for. If you have none, a small builder such as Carrd costs $19 a year with your own domain.
+? Should copywriting be included in the price? | Ask, because it often is not. If the quote does not mention text, plan to write it yourself or pay for it separately.
+
+@@ bigcommerce-to-shopify | How to move from BigCommerce to Shopify | BigCommerce to Shopify: Migration Guide | How to migrate from BigCommerce to Shopify: what moves, how options change, the redirect list, real cost ranges and a launch plan for your store. | services: shopify-migration,shopify-seo,custom-functionality
+You can move products, customers, orders and categories from BigCommerce to Shopify with a migration app or edited CSV files. Your theme, apps, shipping rules and customer passwords do not move. The two hard parts are products with many options and the list of redirects, so plan both before you import anything.
+## What moves from BigCommerce to Shopify
+| Part of your store | Does it move? | How |
+| Products and photos | Yes | Migration app or CSV |
+| Categories | Yes, as collections | The menu must be built again |
+| Customers | Yes, without passwords | Migration app or CSV |
+| Past orders | Yes, not by CSV | Migration app or the Shopify API |
+| Coupons | With some apps | Check your app first |
+| Blog posts and pages | Yes | App, or copy by hand |
+| Theme | No | Choose or build a Shopify theme |
+| Apps | No | Find a Shopify version of each one |
+| Shipping and tax rules | No | Set them again |
+I checked these points in December 2026 against the Shopify [migration guide](https://help.shopify.com/en/manual/migrating-to-shopify) and the [Matrixify tutorial](https://matrixify.app/tutorials/migrate-your-bigcommerce-store-to-shopify/) for BigCommerce stores. Shopify’s own free migration app does not list BigCommerce, so most stores use a paid app or a developer.
+## Three ways to migrate
+| Way | Good for | What you do |
+| CSV files | A small, simple catalog | Export, change the columns, import, check |
+| Migration app | Most stores | Connect both stores, test, then run it |
+| Developer or agency | Many options, B2B prices or high traffic | Agree the plan and check the result |
+## Step 1: Make a list of what you really use
+- Products that sold in the last 12 months
+- Pages with the most sales and search visits
+- Every app, and the job it does
+- Options such as text fields, file uploads and dates
+- Special prices for customer groups
+A move is a good moment to leave old products behind. Every product you do not move is one less to check.
+## Step 2: Solve product options first
+This is where BigCommerce and Shopify differ most. Shopify gives each product up to 3 options, such as size, color and material. Each combination is a variant. BigCommerce also has modifiers, such as a text field, a file upload or a date, and these do not become variants.
+| On BigCommerce | On Shopify |
+| Size and color | Two normal options |
+| A fourth option | Join two options, or split the product |
+| Engraving text or a date | A custom field on the product page |
+| File upload | An app or custom work |
+| Rules between options | An app or custom work |
+Take your three most difficult products and build them by hand in Shopify first. If they work, the rest will too. For special fields, see [custom Shopify features](/services/custom-functionality/).
+## Step 3: Import in the right order
+1. Products
+2. Customers
+3. Past orders
+Shopify gives this order so that each order can find its customer and its products. Turn off the staff emails for new orders before you import old ones, or your team can receive a message for each. Always run a small test with ten products before the full import.
+## Step 4: Rebuild categories as collections
+BigCommerce categories can sit inside each other. Shopify collections are flat, and the menu creates the levels. Draw the menu on paper first. Then create the collections it needs, not a copy of every old category.
+## Step 5: Build the redirect list
+Your addresses will change, because each platform has its own pattern.
+| Page | BigCommerce example | Shopify example |
+| Product | /blue-mug/ | /products/blue-mug |
+| Category | /kitchen/mugs/ | /collections/mugs |
+| Blog post | /blog/mug-care/ | /blogs/news/mug-care |
+| Information page | /shipping/ | /pages/shipping |
+Send every old address to the closest new page, not to the homepage. Add the pages with links from other websites, even if they get few visits. Test the list on the day of the launch. The [migration checklist](/blog/planning-shopify-migration/) shows what else to save.
+## Step 6: Launch without losing orders
+1. Pick a quiet day, not the week of a sale
+2. Move the new orders and customers since the first import
+3. Place a test order on a phone and a computer
+4. Switch the domain
+5. Open your 20 most important old links
+6. Submit the new sitemap in Google Search Console
+7. Invite customers to create a new password
+Keep the BigCommerce account until the orders, photos and reports are saved.
+## What a BigCommerce to Shopify migration costs
+| Way | Published price |
+| Migration app, your own time | About $79 to $200 |
+| Managed by a small agency | $5,000 to $15,000 |
+| Full agency project | $25,000 and more |
+These ranges were [published by Suplex](https://suplex.design/blog/migrating-from-bigcommerce-to-shopify), a design agency, in July 2026. They are not my prices. The same article gives 12 to 16 weeks for a mid size store. A small catalog with few options is a much smaller job. I quote a migration after I have seen the catalog, the options and the redirects.
+## Should you move at all?
+Stay on BigCommerce when it does its job, your team knows it and the complaint is only about the design. A redesign is cheaper than a move. Shopify makes sense when you need an app that exists only there, when daily work is too slow, or when your team finds the store too hard to manage. Look at the yearly cost in my [Shopify cost guide](/guides/shopify-website-cost/) before you decide.
+? Can I migrate from BigCommerce to Shopify for free? | Partly. CSV files cost nothing, but you do the work yourself and past orders need an app or the API. Shopify’s free migration app does not list BigCommerce.
+? Will I lose my Google rankings? | Some movement is normal after a change of addresses. A complete redirect list, the same useful text and a check after launch lower the risk.
+? Do customer passwords move to Shopify? | No. Passwords cannot be imported, so you invite customers to create a new one.
+? How long does the move take? | A small store can be ready in a few weeks. One agency publishes 12 to 16 weeks for a mid size store and up to 24 weeks for complex ones.
+? What happens to products with more than 3 options? | You join two options, split the product or use an app. Text fields and file uploads need an app or custom work.
+? Can both stores be live at the same time? | You can build and test the new store behind a password while BigCommerce keeps selling. Switch the domain only when the tests pass.
+
+@@ shopify-maintenance | Shopify maintenance: what it includes and what it costs | Shopify Maintenance: Tasks and Cost | What Shopify maintenance services include, what they cost each month, a weekly to yearly checklist and how to decide if you need a plan at all. | services: shopify-development,agency-partnerships,shopify-seo
+Shopify maintenance is the regular work that keeps a store selling: theme updates, app checks, small fixes, speed and test orders. Shopify looks after the hosting for you. Published plans start at about $630 a month for 5 hours, and many small stores need only a few hours a month or one job at a time.
+## What Shopify does and what is left for you
+| Job | Who does it |
+| Hosting and servers | Shopify |
+| Some theme bug and security fixes | Shopify, automatically |
+| New versions of your theme | You, with one click and a test |
+| Code changes in your theme | You or your developer |
+| Apps you installed | You decide what stays |
+| Products, prices and text | You |
+| Backups of your data | You, with exports or an app |
+Shopify explains how to [back up a store](https://help.shopify.com/en/manual/shopify-admin/duplicate-store): export your products, customers, orders and discount codes as CSV files, and download your theme.
+## What maintenance services usually include
+- Theme updates, tested in a copy first
+- Checks of the cart, checkout and forms
+- App updates and removal of unused apps
+- Small design and content changes
+- Speed checks on phones
+- Broken links and redirects
+- A short report of what was done
+They usually do not include new features, a redesign, photos or ad campaigns. Ask before you sign.
+## Shopify maintenance checklist
+### Every week
+- Open the store on your phone and add a product to the cart
+- Read new customer messages for repeated problems
+- Check that orders, emails and stock look normal
+### Every month
+- Place one test order from start to finish
+- Look at the speed of the homepage, a collection and a product page
+- Check broken links and old discount codes
+- Read the list of apps and their cost
+### Every three months
+- Update the theme in a copy, test it, then publish
+- Export products, customers and orders
+- Remove people who no longer need access
+- Improve the two pages with many views and few sales
+### Every year
+- Read all policies again
+- Check the domain renewal and the payment card
+- Ask if each app still earns its place
+- Update old photos, dates and delivery information
+## How to update a Shopify theme safely
+1. Download or duplicate your current theme
+2. Click the update message in the admin. Shopify makes a new draft copy
+3. Check that your settings and sections are there
+4. Check custom code. Shopify keeps code edits only when they do not conflict
+5. Test the product page, the cart and the menu on a phone
+6. Publish at a quiet hour and keep the old copy
+The rules are in the Shopify page about [updating themes](https://help.shopify.com/en/manual/online-store/themes/managing-themes/updating-themes). Updates are free for themes from the Theme Store.
+## How much does Shopify maintenance cost?
+| Source | Published price |
+| [Shopify](https://www.shopify.com/blog/website-maintenance), small ecommerce sites | About $40 to $500 a month |
+| [Coalition Technologies](https://coalitiontechnologies.com/shopify-maintenance), 5 hours | $630 a month |
+| Coalition Technologies, 17 hours | $1,530 a month |
+| [Craftberry](https://craftberry.co/services/shopify-support-retainers), retainer | From $2,000 a month |
+I read these prices in December 2026. They are not mine. The first line includes stores where the owner does most of the work.
+## Hours, monthly plan or one job at a time?
+| Your store | Usually enough |
+| New, few orders, simple theme | Do it yourself with the checklist |
+| Steady orders, small changes | A developer you call when needed |
+| Weekly campaigns and new pages | A monthly plan with fixed hours |
+| Custom code and many apps | A plan with testing and quick answers |
+Write down every change you wanted in the last three months. If the list has four small items, you do not need a monthly plan yet.
+## What to ask before you sign a plan
+1. How many hours are included?
+2. Do unused hours move to the next month?
+3. How fast do you answer when the checkout is broken?
+4. Do you test in a copy of the theme?
+5. What is not included?
+6. How do I stop the plan?
+## What I offer
+Agencies can use the hours bank from my team: 50 hours a month for $1,000 USD, and 10 unused hours roll over. The details are on the [agency partnerships page](/services/agency-partnerships/#prices). Store owners can start with one job. The Store Fix package for $450 USD covers speed, layout and product page fixes, and it is described on the [Shopify redesign page](/services/shopify-redesign/#prices).
+? Does a Shopify store need maintenance? | Yes, but less than a website you host yourself. Shopify runs the servers. Your theme, apps, content and test orders still need regular checks.
+? How much does Shopify maintenance cost per month? | Shopify gives about $40 to $500 a month for basic care of a small ecommerce site. Agency plans I found start at $630 for 5 hours and reach $2,000 or more.
+? How do I put my Shopify store in maintenance mode? | Go to Online Store, then Preferences, and set the store access to private with a password. Add a short message for visitors and remove the password when you are ready.
+? Does Shopify back up my store? | Do not count on it for your own mistakes. Export your data as CSV files, keep a copy of the theme or use a backup app.
+? Can I do Shopify maintenance myself? | Yes, if the theme has little custom code. Use the weekly and monthly lists above and always update the theme in a copy.
+? How many hours of maintenance does a store need? | Shopify says a small website may need 4 to 10 hours a month. A store with custom code and weekly campaigns can need more.

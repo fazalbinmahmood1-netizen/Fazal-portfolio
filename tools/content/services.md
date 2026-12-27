@@ -27,7 +27,7 @@ The number of page types matters more than the number of pages. Ten articles sha
 ? Can you fix my current website instead of rebuilding it? | Often, yes. If the base is sound, a few focused fixes cost less than a new site. I tell you honestly on the audit call if a rebuild is not needed.
 ? Who owns the website when it is finished? | Ownership, access and files are written into the agreement before work starts, so there are no surprises at handover.
 
-@@ web-design | luvrili,dreamfield-linen,vermeil-secret | /guides/small-business-website-cost/,/guides/web-designer-cost/,/blog/website-redesign-brief/,/guides/mobile-store-review/,/guides/website-cost/,/services/shopify-development/,/guides/shopify-wellness-store-design-examples/
+@@ web-design | luvrili,dreamfield-linen,vermeil-secret | /guides/landing-page-cost/,/guides/small-business-website-cost/,/guides/web-designer-cost/,/blog/website-redesign-brief/,/guides/mobile-store-review/,/guides/website-cost/,/services/shopify-development/,/guides/shopify-wellness-store-design-examples/
 Good web design helps a stranger understand your offer in a few seconds. I design websites for small businesses around real content, real questions and one clear next step.
 ## When design is the real problem
 People visit but do not write to you. They ask questions your website should have answered. Or they tell you they did not know you offered that service. These are design problems, even if the site looks modern.
@@ -52,7 +52,7 @@ Design and development can be bought together or separately, and I price them se
 ? What do you need from me to start? | Your website address, examples of sites you like, your logo files and a short note on what you want visitors to do. If you are not sure, the free audit call is a good place to start.
 ? Do you write the text too? | I help shape the structure and headlines. Full copywriting can be added to the scope if you need it.
 
-@@ shopify-development | ezy-hydration,apollo-untold,genius-auto-care | /guides/multiple-shopify-stores/,/guides/shopify-vs-woocommerce/,/guides/shopify-wellness-store-design-examples/,/guides/shopify-website-cost/
+@@ shopify-development | ezy-hydration,apollo-untold,genius-auto-care | /guides/hire-shopify-freelancer/,/guides/launch-shopify-store/,/guides/shopify-maintenance/,/guides/multiple-shopify-stores/,/guides/shopify-vs-woocommerce/,/guides/shopify-wellness-store-design-examples/,/guides/shopify-website-cost/
 I set up and develop Shopify stores that your team can run without me. Products are easy to understand, sections are easy to edit and the path to checkout is short.
 ## Who hires me for this
 Some clients are launching their first store. Others have a store that grew too fast: five apps for one job, sections nobody can edit and a mobile layout that was never finished. Both need the same thing, a clean base.
@@ -129,6 +129,14 @@ Look for the places where people stop. A menu with nine similar words. A form th
 - User journeys and wireframes before visual design
 - Figma layouts with reusable components
 - A handover that covers states, interactions and responsive behavior
+## What UI/UX design services include
+| Part | What happens | What you receive |
+| UX review | I look at where people stop or get lost | A list of problems in order of importance |
+| User journeys | We agree the steps for each main task | A simple map of the steps |
+| Wireframes | The structure, without color | Screens you can comment on early |
+| UI design | Type, color, buttons and spacing | Phone and desktop layouts in Figma |
+| Handover | Notes and states for the build | Files a developer can work from |
+You can take all five parts or only the one you need. A store with good looks and weak sales often needs only the first three.
 ## My design process
 ### Map the task
 Who is using this, and what do they need to finish? I write it in one sentence per user. If we cannot agree on the sentence, we are not ready for screens.
@@ -138,11 +146,22 @@ Wireframes are quick to change. I use them to settle the order of things before 
 A screen is not only its perfect version. I also design the empty cart, the long name, the error message and the loading moment.
 ## Example: one menu for very different shoppers
 [Glowing Flames](/projects/glowing-flames/) sells indoor fireplaces and outdoor BBQs. We split the departments at the first click, so each shopper leaves the other’s products behind. You can read how to test your own menu in [this article](/blog/glowing-flames-project-story/).
+## Freelance designer, agency or AI tool?
+| | Freelance designer | Large agency | AI tool |
+| Best for | A website, a store or one important flow | Big products with many teams | First ideas and quick drafts |
+| Who you talk to | The person who designs | Often a project manager | Nobody |
+| Knows your customers | After asking you | After a research phase | Only what you type |
+AI can draw a screen in seconds. It does not know why your last ten customers left. I use the answer to that question as the start of the design.
+## What does UI/UX design cost?
+Published rates for web and interface designers run from about $20 to $75 an hour for junior and mid level freelancers and $75 to $130 for senior ones. My guide to [what a web designer costs](/guides/web-designer-cost/) has the sources and project examples. I give you one written price for the agreed screens, so you do not have to count hours.
 ## Scope and timing
 I price by the journeys and screens we agree on. Review rounds are fixed in advance, which keeps the schedule honest for both of us.
 ? Can you work with our existing developer? | Yes. We agree a Figma handover and can review the finished screens together. Responsibilities and review rounds are set before work starts.
 ? What is included in a Figma handoff? | The agreed screens, responsive layouts, reusable components and the important states. We also agree who answers questions during the build.
 ? What is the difference between UI and UX? | UX is the path: what people need to do and in which order. UI is the surface: type, color, buttons and spacing. I work on both, and I start with UX.
+? How much does a UI/UX designer charge? | Published freelance rates run from about $20 to $130 an hour, depending on experience. I give a written price for the agreed journeys and screens before work starts.
+? What are UI/UX design services? | They cover the way a website or app works and looks: a review of the problems, user journeys, wireframes, finished screens and a handover for the developer.
+? Can ChatGPT do UI/UX design? | It can help with ideas, text and quick drafts. It cannot watch your customers, choose between two business goals or check that the finished build works for real people.
 ? Do you test designs with users? | We can include simple task tests in the scope. Even five minutes with someone who has never seen the design will show you something.
 
 @@ custom-development | the-diver-guy,outstanding-nutrition,glowing-flames | /guides/website-redesign-rfp/,/guides/website-cost/,/guides/website-timeline/,/blog/ui-ux-design-handoff/,/services/shopify-migration/
@@ -172,7 +191,7 @@ The feature is rarely the hard part. The hard part is agreeing what should happe
 ? Can another developer take over later? | Yes. I keep the code readable and document how it works and where the settings are.
 ? How do you price custom features? | By the agreed scope. I split it into parts, so you can see what each feature costs and drop the ones that are not worth it.
 
-@@ custom-functionality | marwa-jewels,purevara,apollo-untold | /guides/personalised-product-flow/,/guides/figma-to-shopify/,/guides/shopify-personalised-gift-merchandising/
+@@ custom-functionality | marwa-jewels,purevara,apollo-untold | /guides/bigcommerce-to-shopify/,/guides/personalised-product-flow/,/guides/figma-to-shopify/,/guides/shopify-personalised-gift-merchandising/
 Selling engraved, printed or configurable products on Shopify? I build the customer side and make sure your team receives every detail they need to produce the order.
 ## Where custom products go wrong
 The preview looks great and the order arrives without the text. A customer picks an option that does not exist in that size. Someone types a name that is too long and finds out after paying. Each of these is a support ticket and sometimes a refund.
@@ -212,7 +231,7 @@ Many stores do well with a good product options app. Custom work pays off when t
 ? Can customers see a live preview? | Yes, if it is in the scope. We agree how exact the preview has to be, because a rough guide and a print ready preview are very different jobs.
 ? Will it work on phones? | It has to. I design the controls for a thumb first, then adapt them to larger screens.
 
-@@ shopify-migration | outstanding-nutrition,roamstead,zera | /guides/squarespace-to-shopify/,/guides/wix-to-shopify/,/guides/woocommerce-shopify-seo-migration/,/guides/shopify-vs-woocommerce/,/blog/planning-shopify-migration/,/guides/shopify-website-cost/
+@@ shopify-migration | outstanding-nutrition,roamstead,zera | /guides/bigcommerce-to-shopify/,/guides/etsy-to-shopify/,/guides/squarespace-to-shopify/,/guides/wix-to-shopify/,/guides/woocommerce-shopify-seo-migration/,/guides/shopify-vs-woocommerce/,/blog/planning-shopify-migration/,/guides/shopify-website-cost/
 Moving to Shopify is more than a new theme. I help you plan which products, pages, URLs and tools move, what gets replaced and how to launch without losing your customers on the way.
 ## What a migration really involves
 Products are the easy part. The work is in the details around them: old URLs that still bring visitors, customer accounts, discount rules, reviews, blog posts and the small plugin everyone forgot about.
@@ -237,7 +256,7 @@ The catalog size, the state of your data, the number of integrations and the cle
 ? Will my store be offline during the move? | The new store is built and tested while the old one stays live. The switch itself is planned for a quiet time.
 ? What do you need from me to quote? | Access to your current store or an export, a list of the tools you use and any pages you know bring traffic or sales.
 
-@@ conversion-rate-optimisation | yatkovski-jewelry,echocalm,aura-by-karima,sparkx-ebikes | /guides/shopify-conversion-rate/,/guides/one-hour-ecommerce-ux-audit/,/blog/conversion-focused-product-pages/,/guides/shopify-supplement-product-page-checklist/,/guides/mobile-store-review/
+@@ conversion-rate-optimisation | yatkovski-jewelry,echocalm,aura-by-karima,sparkx-ebikes | /guides/landing-page-cost/,/guides/shopify-conversion-rate/,/guides/one-hour-ecommerce-ux-audit/,/blog/conversion-focused-product-pages/,/guides/shopify-supplement-product-page-checklist/,/guides/mobile-store-review/
 You already have visitors. I help more of them buy or get in touch, by finding the point where they hesitate and fixing that first.
 ## Start with the traffic you have
 Buying more visitors for a page that confuses people only makes the problem more expensive. Conversion work looks at what happens after the click. It is usually the faster place to improve.
@@ -262,10 +281,19 @@ The answer to a buyer’s main question is often on the page already, just in th
 ? What is a good conversion rate? | It depends on your product, price and traffic. Comparing yourself with your own last quarter is more useful than an average from another industry.
 ? Do you only give advice, or do you make the changes too? | Both are possible. You can take the list to your own developer, or my team can build it.
 
-@@ meta-ads | aura-by-karima,melanated-love,yaro-nutrition | /guides/shopify-meta-pixel-duplicate-purchase-events/,/blog/meta-ads-landing-page-checklist/,/blog/ecommerce-marketing-storefront/
+@@ meta-ads | aura-by-karima,melanated-love,yaro-nutrition | /guides/landing-page-cost/,/guides/shopify-meta-pixel-duplicate-purchase-events/,/blog/meta-ads-landing-page-checklist/,/blog/ecommerce-marketing-storefront/
 I plan and run Facebook and Instagram ads together with the page they lead to. The ad makes a promise, the page keeps it and the tracking shows what happened.
 ## Why ads fail when the ads are fine
 I often see good creative sending people to a general homepage. The ad talks about one product and the page talks about the company. People leave, and the ad gets the blame. I look at both sides before I touch the budget.
+## What a Meta ads expert does
+| Job | Question it answers |
+| Offer and audience | Who should see this, and why would they care? |
+| Creative direction | What stops the thumb and makes the point fast? |
+| Campaign structure | Where does each dollar go, and what are we testing? |
+| Landing page | Does the page keep the promise of the ad? |
+| Tracking | Can we trust the number of sales in the report? |
+| Reporting | What do we stop, keep and try next? |
+Pressing Boost on a post does only a small part of this. An expert is useful when you already sell something and want to know which ad, page or offer to change next.
 ## What I handle
 - Audience and offer planning around one campaign goal
 - Campaign structure and creative direction for Facebook and Instagram
@@ -280,8 +308,20 @@ The headline, the photo and the product should feel like the next sentence after
 I check that a purchase is counted once. Duplicate events make weak campaigns look strong. My guide on [duplicate purchase events](/guides/shopify-meta-pixel-duplicate-purchase-events/) shows how to check it yourself.
 ## While the campaign runs
 I look at what the data supports, pause what is not working and test one new idea at a time. You get a plain report: what we spent, what came back and what we do next.
+## How to choose a Meta ads expert
+1. Ask who owns the ad account. It should be you
+2. Ask how they check that a sale is counted once
+3. Ask to see a report, not only a screenshot of a good day
+4. Ask what they do when a campaign does not work
+5. Ask who makes the photos and videos
+6. Walk away if somebody promises a fixed return
+You can use this list on me too.
+## Facebook and Instagram ads for ecommerce
+Online stores need a little more care, because the numbers are small and fast. Before a campaign I look at four things: the profit on one order, the stock of the product, the delivery cost a visitor sees and the speed of the page on a phone. A cheap click does not help if the delivery cost surprises people at the end. The [landing page checklist for Meta ads](/blog/meta-ads-landing-page-checklist/) covers the page in detail.
 ## Pages that support ads
 For [Yaro Nutrition](/projects/yaro-nutrition/) we designed landing pages that connect a goal, such as recovery, to one product. That is exactly the bridge a paid visitor needs.
+? What does a Meta ads expert do? | Plans the offer and audience, sets up Facebook and Instagram campaigns, checks the landing page and tracking, and decides from the results what to stop, keep or test next.
+? Are Meta ads and Facebook ads the same thing? | Almost. Meta is the company behind Facebook and Instagram. Meta ads can run on both, and many people still call all of them Facebook ads.
 ? Is advertising spend included in your fee? | No. Ad spend is separate and is paid through your own ad account. Creative production and landing page work are listed separately too.
 ? Will you guarantee leads or a return on ad spend? | No. Results also depend on the offer, budget, creative, audience and website. We agree the goal and I report what really happened.
 ? How much should I spend to start? | Start with an amount you can afford to learn with. On the call we look at your price and margin and work out what a customer can cost you.
@@ -358,7 +398,7 @@ Technical fixes can be checked the same day. Rankings take longer, and they depe
 ? Can you get my business into ChatGPT answers? | I can improve the things that make it more likely, such as clear content, structured data and consistent mentions. No one can guarantee it.
 ? Do I need a blog? | Only if you will answer questions your customers really ask. Ten useful pages beat a hundred thin ones.
 
-@@ shopify-seo | roamstead,papier-wallpaper,supreme-herbal-solutions | /blog/shopify-seo-foundations/,/guides/woocommerce-shopify-seo-migration/,/guides/shopify-supplement-product-page-checklist/
+@@ shopify-seo | roamstead,papier-wallpaper,supreme-herbal-solutions | /guides/launch-shopify-store/,/blog/shopify-seo-foundations/,/guides/woocommerce-shopify-seo-migration/,/guides/shopify-supplement-product-page-checklist/
 I help Shopify stores get found for the products they sell. The work starts with collections and product pages, because that is where buyers land.
 ## Where Shopify stores lose search traffic
 - Collections with a title, a grid and not one useful sentence
@@ -389,7 +429,7 @@ I do not create twenty collections for twenty versions of the same keyword. It c
 ? Is Shopify good for SEO? | Yes, it gives you a solid technical base. Most problems I see come from content and structure, not from the platform.
 ? Should I write descriptions with AI? | You can use it for a first draft. Then add facts only you know, such as fit, feel and common questions. Without them it will sound like every other store.
 
-@@ agency-partnerships | weflex,vida-nutrition,svasth | /guides/website-redesign-rfp/,/guides/figma-to-shopify/,/blog/ui-ux-design-handoff/,/guides/website-timeline/
+@@ agency-partnerships | weflex,vida-nutrition,svasth | /guides/shopify-maintenance/,/guides/website-redesign-rfp/,/guides/figma-to-shopify/,/blog/ui-ux-design-handoff/,/guides/website-timeline/
 Your agency keeps the client. My team at Xylo Solutions does the agreed build in the background, with your standards, your deadlines and no surprise emails to your customer.
 ## What white label web design means
 You sell the website under your own name and set your own price. We design or build it in the background. Your client sees your brand, your emails and your project lead. White label web design works well when you have the clients but not enough hands.
