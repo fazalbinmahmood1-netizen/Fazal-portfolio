@@ -175,7 +175,7 @@ Four stores we redesigned saw a higher conversion rate: [SparkX eBikes](/project
 ? Should I buy a new theme or change the current one? | If your theme is supported and the structure is sound, improving it is often enough. A new theme makes sense when the old one blocks what you need.
 ? Can I redesign only the product page? | Yes. If most of your visitors land there, it is often the best place to start.
 
-@@ website-cost | How much does a website cost? | How Much Does a Website Cost? Price List | A clear website price list: my packages from $450, typical market prices, monthly costs and seven things that change the price of a website. | services: web-development,shopify-development,web-design
+@@ website-cost | How much does a website cost? | How Much Does a Website Cost? Price List | Website price list: builder, freelancer and agency prices, redesign and domain costs, monthly fees and my own packages from $450. | services: web-development,shopify-development,web-design
 A website usually costs $500 to $2,000 for a basic site, $2,000 to $5,000 for a standard one and $5,000 or more for a premium one. My Shopify redesign packages cost $450, $650 or from $1,200 USD. Page types, features and content decide the rest.
 ## Website price list: my packages and prices
 | Package | Price | What you get |
@@ -191,8 +191,14 @@ My team at Xylo Solutions delivers these packages. Very large catalogs and custo
 | Online store | $3,000 to $10,000 or more |
 | Premium, custom design | $5,000 to $10,000 or more |
 These are market estimates [published by Elementor](https://elementor.com/blog/web-design-packages/) in 2026, not my prices. A freelancer, a small team and a large agency can quote very different numbers for the same site.
+## Builder, freelancer or agency
+| Type of website | Do it yourself | Freelancer | Agency |
+| One page | $100 to $500 | $500 to $1,500 | $2,000 to $5,000 |
+| 5 to 10 pages | $300 to $1,000 | $1,500 to $5,000 | $5,000 to $15,000 |
+| Online store | $1,000 to $5,000 | $3,000 to $10,000 | $10,000 to $25,000 or more |
+This comparison was [published by WPZOOM](https://www.wpzoom.com/blog/business-website-cost/) in 2026. If you run a local or service business, my [small business website cost guide](/guides/small-business-website-cost/) goes into more detail. If you want to pay by the hour, see [what a web designer costs](/guides/web-designer-cost/).
 ## How much does a website redesign cost?
-A redesign costs less than a new site when your content, products and domain can stay. It costs more when pages must be rewritten or moved to another platform. For Shopify stores my redesign packages are $450, $650 and from $1,200 USD. For any other website, count the page types that need a new layout and use the table above as a rough guide.
+A redesign costs less than a new site when your content, products and domain can stay. It costs more when pages must be rewritten or moved to another platform. For Shopify stores my redesign packages are $450, $650 and from $1,200 USD. For any other website, count the page types that need a new layout and use the tables above as a rough guide. If several companies will quote, send them all the same [website redesign RFP](/guides/website-redesign-rfp/).
 ## The seven things that decide the price
 | What | Costs less | Costs more |
 | Page types | A few shared layouts | Many unique layouts |
@@ -203,6 +209,8 @@ A redesign costs less than a new site when your content, products and domain can
 | Integrations | None or one standard tool | Several systems that must talk |
 | Moving | A new site | Old URLs, orders and customers to move |
 Page types matter more than pages. Fifty blog posts use one layout. Five very different pages need five.
+## How much does a website domain cost?
+A normal domain costs about $10 to $20 a year. Short or popular names can cost far more, because somebody already owns them. Look at the renewal price too, since the first year is often cheaper. Buy the domain in your own account, not in the account of your designer.
 ## Costs people forget
 A website also has running costs. Ask about each of them before you sign:
 - Domain name, paid every year
@@ -234,13 +242,15 @@ A low price is fine when the scope is small and clear. It becomes expensive when
 ## How I price a project
 I start with a free 15 minute audit call. If you want my help, I send a scope and a price that shows each part separately. Platform fees and ad spend are never hidden inside my fee, and paid work starts only after you agree.
 ? How much does a basic website cost? | Market estimates put a basic website of a few pages at $500 to $2,000. Ready text and photos keep the price low.
+? How much does a website cost per year? | For a simple WordPress site, the domain, hosting, theme and plugins come to roughly $180 to $680 a year. Shopify Basic costs $300 a year when you pay monthly, or $228 when you pay for the year.
+? How much does it cost to redesign a website? | It depends on the number of page types and how much content can stay. A small site with ready content can cost close to the price of a new small site, and my Shopify redesign packages start at $450.
 ? How much does a Shopify redesign cost? | My packages are $450 for a Store Fix, $650 for a Conversion Rebuild and from $1,200 USD for a Growth Funnel. The price is agreed in writing before work starts.
 ? Is a Shopify store cheaper than a custom website? | Often yes for selling products, because hosting and checkout are part of the platform. Custom websites make sense when you need features a platform does not offer.
 ? Do I have to pay everything at once? | Payment terms differ. I put the price and schedule in writing before work starts. Larger projects can be split into phases.
 ? How much does a website cost per month? | Shopify Basic is $25 a month when you pay monthly. Then add your domain, apps, email tools and support. Ask for this number in writing, because it continues after the build is paid.
 ? Can I get an exact price on the first call? | For a Shopify redesign package, the prices are on this page. For other projects I need the page list, features and content first. Then you get a written scope and price.
 
-@@ website-timeline | How long does a website redesign or build take? | How Long Does It Take to Build or Redesign a Website? | How long it takes to build or redesign a website: typical weeks by website size, my own Shopify timelines and a simple three week plan. | services: web-development,shopify-migration,shopify-redesign
+@@ website-timeline | How long does a website redesign or build take? | Website Redesign Timeline: How Long It Takes | How long does a website redesign take? Typical weeks by size, type and phase, a website design timeline you can copy and what causes delays. | services: web-development,shopify-migration,shopify-redesign
 A full website redesign usually takes 4 to 16 weeks for a small or medium website, and 4 months or more for a large one. My Shopify redesign packages take about 1 to 4 weeks, because they focus on the key pages of a store you already have. Late content and slow feedback cause most delays.
 ## How long a website redesign takes by size
 | Website size | Typical redesign time |
@@ -249,6 +259,23 @@ A full website redesign usually takes 4 to 16 weeks for a small or medium websit
 | Large, about 40 to 100 pages or more | 16 to 24 weeks |
 | Enterprise, with complex systems | 4 to 12 months |
 These ranges combine the 2026 estimates of two agencies, [Clique Studios](https://cliquestudios.com/faq/website-redesign-timeline-and-process) and [Design Studio UI UX](https://www.designstudiouiux.com/blog/website-redesign-timeline/). They are not my prices or promises. Use them to check if a schedule you receive sounds realistic.
+## How long it takes by type of project
+| Project | Typical time |
+| New look, same structure | 4 to 10 weeks |
+| Small business or marketing site | 6 to 12 weeks |
+| Custom company website | 10 to 20 weeks |
+| Online store | 2 to 6 months |
+| Large company with complex systems | 3 to 6 months or longer |
+This table follows the ranges [published by Clay](https://clay.global/blog/top-web-design-agencies/how-long-to-design-a-website), an agency in San Francisco, updated in December 2026. Agencies plan for research, several reviewers and custom design. A small team with a clear scope can be faster.
+## Website design timeline by phase
+| Phase | Typical time |
+| Goals and research | 1 to 2 weeks |
+| Structure and page plan | 1 to 2 weeks |
+| Design | 2 to 4 weeks |
+| Build and connections | 2 to 6 weeks |
+| Content move and SEO | 1 to 4 weeks |
+| Testing | 1 to 2 weeks |
+These phase times are for a medium size redesign and come from the same Clay guide. Do not simply add them up, because some phases run at the same time. Another agency, [LOW/CODE](https://www.lowcode.agency/blog/website-redesign-timeline), plans 14 weeks for a standard project and says content is often the part that decides the launch date.
 ## My Shopify redesign timelines
 | Package | What changes | Typical time |
 | Store Fix | Mobile layout, product page, trust and shipping information | About 1 week |
@@ -296,6 +323,7 @@ A landing page has one goal and a few sections. A store has products, payments, 
 3. Decide what can wait until after launch
 4. Avoid launching on the day of a big sale
 5. Tell your team when their feedback is due
+6. If several companies will quote, put the dates in your [website redesign RFP](/guides/website-redesign-rfp/)
 If the date cannot move, make the scope smaller. Cutting the testing is the worst way to save time.
 ## After launch
 A new website is not finished on launch day. Search engines need time to visit it. If you moved from an old address, Google says a small or medium site can take [a few weeks](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes) for most pages to be processed. Google also says to keep the redirects for at least 1 year. Use the first weeks to check forms, orders and search data.
@@ -305,6 +333,8 @@ After the free audit call I review your scope, content and access. Then you get 
 ? How long does it take to build a website? | It depends on the number of page types, the features and who writes the content. A small landing page with ready content can be quick. A full store or custom site needs weeks, because every page has to be written, built and tested.
 ? How long does a Shopify redesign take? | About 1 week for a Store Fix, 2 to 3 weeks for a Conversion Rebuild and about 4 weeks for a Growth Funnel. Slow feedback and missing content add time.
 ? Can a website be built in a week? | A small landing page with ready content can move quickly. A full store with many products, integrations or a migration needs more time to build and test properly.
+? What is a normal website design timeline? | Goals and structure take 2 to 4 weeks, design 2 to 4, the build 2 to 6 and testing 1 to 2. Small sites are at the low end, and some steps can overlap.
+? How long does it take to design a website before the build? | Two to four weeks is typical for the design phase of a medium size site. Clear feedback from one person keeps it short.
 ? What should I prepare before I hire a developer? | Your goal, a page list, text, photos, logo files, access to your domain and two or three websites you like.
 ? Why do website projects run late? | Most often because content or decisions arrive late, or because the scope grows. A clear plan on both sides prevents most of it.
 ? Will my current website stay online during the work? | It should. A new version is built separately and replaces the old one at launch.
@@ -543,3 +573,409 @@ Are you an agency with a finished design and nobody to build it? See my [white l
 ? Do I need Figma before I build a Shopify store? | No. A good theme with your own content can be enough. A design file helps when the brand, the product or the buying steps need something special.
 ? Will the store look exactly like my Figma file? | It should be very close. Text length, screen size and app content change small things, so agree on what must match exactly.
 ? Can my team edit the store afterwards? | Yes, if the design is built as sections with settings. Ask for this before the work starts.
+
+@@ small-business-website-cost | How much does a small business website cost? | Average Website Cost for a Small Business | The average cost of website design for a small business: builder, freelancer and agency prices, yearly running costs and how to set a budget. | services: web-design,web-development,shopify-development
+A small business website with 5 to 10 pages usually costs $1,500 to $5,000 with a freelancer and $5,000 to $15,000 with an agency. If you build it yourself, expect $300 to $1,000. Running it adds roughly $180 to $680 a year for the domain, hosting, theme and plugins.
+## Average cost of website design for a small business
+| Type of website | Do it yourself | Freelancer | Agency |
+| One page | $100 to $500 | $500 to $1,500 | $2,000 to $5,000 |
+| Small business, 5 to 10 pages | $300 to $1,000 | $1,500 to $5,000 | $5,000 to $15,000 |
+| Service business with custom features | $500 to $2,000 | $3,000 to $8,000 | $8,000 to $20,000 or more |
+| Online store | $1,000 to $5,000 | $3,000 to $10,000 | $10,000 to $25,000 or more |
+These are market estimates [published by WPZOOM](https://www.wpzoom.com/blog/business-website-cost/) in September 2026, not my prices. Other companies publish similar numbers. [Levitate](https://www.levitate.ai/blog-posts/average-website-design-cost-for-small-businesses-in-2026) says $500 to $5,000 for a freelancer and $5,000 to $15,000 for an agency. [UENI](https://ueni.com/blog/average-cost-for-website/) puts the average at $3,000 to $10,000 when a professional team builds it.
+## What you pay every year
+| Cost | Typical price a year |
+| Domain name | $10 to $20 |
+| Hosting | $120 to $360 |
+| Premium theme | $50 to $100 |
+| Plugins | $0 to $200 or more |
+| Total | About $180 to $680 |
+The single prices come from the same WPZOOM guide and I added them up. They fit a WordPress website. Shopify works differently, because hosting is part of the monthly plan. My [Shopify cost guide](/guides/shopify-website-cost/) shows those numbers.
+Email, booking tools, photos and changes to the site are extra. Ask for them in the first quote.
+## Which option fits your business?
+### Build it yourself
+Good when you are testing an idea, the budget is small and you have free evenings. The price is low because your own time is not in it.
+### Hire a freelancer
+Good when you know what you need and want one person to talk to. Check who helps you if that person is ill or busy. My guide on [what a web designer costs](/guides/web-designer-cost/) explains rates and the questions to ask.
+### Hire an agency
+Good when the site needs design, code, content and marketing at the same time. You pay for a team, so ask who will really do the work.
+## What makes a small business website cost more
+- More page types, not only more pages
+- Booking, payments, member areas or calculators
+- Writing and photos that do not exist yet
+- Several languages or locations
+- Moving old pages and keeping their Google rankings
+- Connections to your stock, booking or customer system
+## How to set your budget in 4 steps
+1. Write the one action a visitor should take, such as call, book or buy
+2. List the pages that lead to that action
+3. Mark each feature as needed now or later
+4. Add the yearly costs, then ask for quotes on that exact list
+Now every quote answers the same question, so you can compare them fairly.
+## Is a cheap website good enough?
+Sometimes. A plumber with a clear one page site, a phone number and real reviews can win more calls than a rival with twenty weak pages. A cheap site is a bad deal when it is slow on phones, when you cannot edit it or when somebody else owns your domain.
+## Where a small budget should go first
+1. A clear first screen that says what you do and where
+2. A phone layout that works with one thumb
+3. Real photos, reviews and prices or price ranges
+4. One simple way to contact you or buy
+5. Basic SEO, so each service has its own page
+You can check these points with my free [website audit checklist](/guides/one-hour-ecommerce-ux-audit/).
+## How my own prices work
+My fixed packages are for Shopify stores: $450, $650 and from $1,200 USD. The [website cost guide](/guides/website-cost/) lists what is inside each one. For any other small business website I look at your page list first and then send a written scope and price. See the [website design service](/services/web-design/) for how that works.
+? What is the average cost of website design for a small business? | Published estimates for 2026 put a small business website at $1,500 to $5,000 with a freelancer and $5,000 to $15,000 with an agency. Building it yourself costs $300 to $1,000 plus your time.
+? How much does a small business website cost per month? | For a simple WordPress site, the yearly costs of $180 to $680 come to about $15 to $57 a month. Support, email and marketing are extra.
+? How much does it cost to build a business website yourself? | About $300 to $1,000 for a small site with 5 to 10 pages. The bigger cost is your time.
+? Can I get a business website for free? | Free plans exist, but they often show the builder's name or do not allow your own domain. A business should at least own its domain, which is usually $10 to $20 a year.
+? How many pages does a small business website need? | Many need only a homepage, one page for each main service, an about page, reviews and a contact page. Add more when you have something useful to say.
+? Do I own the website after I pay for it? | Not always. Ask for it in writing: the domain, the hosting account, the design files and the code should be in your name.
+
+@@ web-designer-cost | How much does it cost to hire a web designer? | Cost to Hire a Website Designer: Rates | What a website designer costs per hour and per project, freelancer against agency, what a fair quote includes and 12 questions to ask before you hire. | services: web-design,ui-ux-design,web-development
+Hiring a web designer usually costs $20 to $75 an hour for junior and mid level freelancers and $75 to $130 for senior ones. A complete small business website is often quoted as one price: about $500 to $5,000 with a freelancer and $5,000 to $15,000 with an agency.
+## Website designer rates by experience
+| Experience | Typical hourly rate |
+| Junior, up to 2 years | $20 to $40 |
+| Mid level, 2 to 5 years | $40 to $75 |
+| Senior, 5 to 10 years | $75 to $130 |
+| Expert with a special field, 10 years or more | $130 to $220 |
+These are worldwide estimates [published by goLance](https://golance.com/hiring/best-freelance-web-designers-hourly-rate) in October 2026. On its own marketplace most designers ask for $10 to $20 an hour, so the same job can get very different offers.
+A full time employee is a different calculation. In the United States, web developers and digital designers earned a median of $47.85 an hour, or $99,520 a year, [according to the Bureau of Labor Statistics](https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm) (2025 data).
+## From hourly rate to project price
+An hourly rate means little until you know the hours. This example uses the mid level rate from the table.
+| Job | Example hours | At $40 to $75 an hour |
+| One landing page | 15 | $600 to $1,125 |
+| Small website, 5 pages | 40 | $1,600 to $3,000 |
+| Larger website, 15 pages | 100 | $4,000 to $7,500 |
+The hours are my example, not a promise. A slow person with a low rate can cost more than a fast person with a high one, so always ask for both numbers.
+## Hourly, fixed price or monthly?
+| Way to pay | Good for | Watch out for |
+| Hourly | Small changes and unclear work | The total can grow, so agree a limit |
+| Fixed price | A clear list of pages and features | New ideas in the middle cost extra |
+| Monthly | Steady work every week | Unused hours, so ask if they roll over |
+## Web designer or web developer?
+A designer decides how the site looks and how people move through it. A developer builds it in code or on a platform. Many small projects need both. Ask who does the part your designer does not do, or you may receive a beautiful picture and no website. My guide on [turning a Figma design into a store](/guides/figma-to-shopify/) shows how the two jobs connect.
+## 12 questions to ask a web designer before you hire
+1. Can I see three live websites you made, not only pictures?
+2. What exactly did you do on each one?
+3. Who will do my work, you or somebody else?
+4. What do you need from me, and when?
+5. How many rounds of changes are included?
+6. Is the phone version designed or just squeezed?
+7. Who writes the text and finds the photos?
+8. Will my old page addresses keep working?
+9. Can my team edit the site without you?
+10. Who owns the design files, the code and the domain?
+11. What costs continue after launch?
+12. What happens if something breaks in the first month?
+Good designers like these questions. If somebody avoids number 10, stop there.
+## How to choose a web designer
+- Look for work close to your type of business
+- Open their sites on your own phone
+- Read reviews on a platform they cannot edit
+- Start with a small paid job before a large one
+- Compare written scopes, not only totals
+### Warning signs
+- A promise of first place on Google
+- A price before they know your pages
+- No contract and no list of what is included
+- Pressure to pay everything today
+## How to pay less without a worse result
+Prepare your text, photos and logo files first. Choose one person to give feedback. Reuse a few good layouts instead of asking for a new one on every page. Move the nice extras to a second phase.
+## What it costs to work with me
+My Shopify packages have fixed prices: $450, $650 and from $1,200 USD. Agencies can test my team with a $99 trial task. Every other project gets a written scope and price after a free 15 minute audit call. You can read [real client reviews](/reviews/) and look at the [website design service](/services/web-design/) before you decide.
+? How much does it cost for a website designer? | Typical published rates are $20 to $40 an hour for juniors, $40 to $75 for mid level designers and $75 to $130 for seniors. For a full small business website, freelancers often quote $500 to $5,000.
+? How much does it cost to hire a website developer? | It depends on the hours and the features. In the United States, the median pay for web developers and digital designers is $47.85 an hour, and freelance rates can be lower or higher than that.
+? Is a freelancer cheaper than an agency? | Usually yes, because you pay for one person. An agency costs more and can cover design, code, content and marketing at the same time.
+? Should I pay a web designer upfront? | A deposit is normal. Avoid paying the full price before you have seen any work, and link each payment to a finished step.
+? How long does a web designer need? | A small website often takes weeks, not days. Content and feedback decide most of it.
+? Can I hire a web designer for one page only? | Yes. One landing page or one product page is a good first job, because you see how the person works before you spend more.
+
+@@ website-redesign-rfp | Website redesign RFP template | Website Redesign RFP: Free Template | A free website redesign RFP template you can copy, with the sections to include, questions for vendors, a scoring table and common mistakes. | services: web-development,web-design,agency-partnerships
+A website redesign RFP is a short document that asks several companies to quote for the same project. It should cover your business, goals, current site, scope, technical needs, budget range, dates and how you will choose. Two to five clear pages are enough for most small and medium companies. You can copy the template below.
+## Do you need an RFP at all?
+| Your situation | Better choice |
+| Several people must approve the choice | RFP |
+| Public body, school or nonprofit with buying rules | RFP |
+| Large site with systems that must connect | RFP |
+| Small site and one decision maker | A one page brief and two calls |
+| You only need a few fixes | A paid audit or a small first job |
+RFP means request for proposal. If a brief is enough for you, use my simpler guide to [writing a website redesign brief](/blog/website-redesign-brief/).
+## What to include in a website redesign RFP
+| Section | What to write |
+| About you | What you sell, to whom and where |
+| Goals | Three to five results you want |
+| Current website | Address, platform, visits and problems |
+| Scope | Pages, features, content and languages |
+| Technical needs | CMS, integrations, hosting, accessibility |
+| SEO and data | Old addresses to keep, analytics and tracking |
+| Budget | A range, even if it is a best guess |
+| Dates | Questions, proposals, decision and launch |
+| Choosing | Who decides and what counts most |
+## Website redesign RFP template
+Copy the text below into a document and replace the words in brackets.
+### 1. About us
+[Company] sells [products or services] to [customers] in [places]. We have [number] people. Our website is [address] and it runs on [platform].
+### 2. Why we want a redesign
+- Problem one: [for example, few visitors on phones send a request]
+- Problem two: [for example, our team cannot edit pages]
+- Problem three: [for example, the site is slow]
+### 3. What success looks like
+- [Number] more requests or orders a month
+- [Page] is easy to find and use on a phone
+- Our team can update [content] without a developer
+### 4. Scope
+- Page types: [homepage, service, product, article, contact]
+- Number of pages to move: [number]
+- Features: [forms, booking, search, payments]
+- Content: [we write it, you write it, or we share it]
+- Not included: [list]
+### 5. Technical needs
+- Platform: [fixed, or open to advice]
+- Must connect to: [CRM, stock, email tool]
+- Accessibility: [the standard you must meet, for example WCAG 2.2 AA]
+- SEO: redirects for every old address that has visits or links
+- Tracking: [analytics and ad tools] must work on launch day
+### 6. Budget and dates
+- Budget range: [low number] to [high number]
+- Questions until: [date]
+- Proposals until: [date]
+- Decision: [date]
+- Wanted launch: [date], and the reason for this date
+### 7. What to send us
+- Your understanding of our problem in half a page
+- Three similar live websites and what you did on each
+- The people who will work on this project
+- Steps, dates and what you need from us
+- Price for each part, plus yearly costs after launch
+- Two clients we can call
+### 8. How we choose
+[Name] and [name] will score every proposal with the table we share here. The contact for all questions is [name and email].
+## A simple scoring table
+| What you score | Weight |
+| Understands our problem | 25 |
+| Similar work and references | 25 |
+| Plan and dates | 20 |
+| Price and yearly costs | 20 |
+| Communication | 10 |
+Change the weights so they match what matters to you. Score alone first, then compare scores together. This stops the loudest person from deciding for everybody.
+## Should you share your budget?
+Yes, at least a range. Both [Blue Compass](https://www.bluecompass.com/blog/what-to-include-in-your-website-redesign-rfp) and [New Media Campaigns](https://www.newmediacampaigns.com/blog/website-design-request-for-proposal-template-tips), two companies that answer RFPs, advise it. Without a number you get offers for very different websites. If you do not know what is normal, start with my [website cost guide](/guides/website-cost/).
+## Realistic dates
+Give vendors enough time to ask questions and think. Two to three weeks between sending the RFP and the deadline is a sensible start. Then add time for calls and a contract before the project begins. The [redesign timeline guide](/guides/website-timeline/) shows how long the work itself takes.
+## Mistakes that bring bad proposals
+- Fifty pages of rules and one line about the goal
+- Asking for free designs before a contract
+- Hiding the budget
+- Sending it to twenty companies and answering nobody
+- Choosing the lowest price without reading the scope
+- Forgetting redirects, training and support after launch
+## What I look for when I read an RFP
+As a developer, I look for the goal first, then the page types, then who will decide. When those three are clear, I can give an honest plan and price. When they are missing, every number is a guess. If you want a second opinion on your draft, bring it to a [free audit call](/free-audit/).
+? What is a website redesign RFP? | It is a request for proposal: a document that describes your redesign project and asks several companies to send a plan and a price for the same scope.
+? How long should a website RFP be? | Two to five pages are enough for most small and medium companies. Put long lists, such as page addresses, in a separate file.
+? How many companies should get the RFP? | Three to five is a practical number. You get a real comparison and still have time to answer good questions.
+? What is the difference between an RFP and a brief? | An RFP asks several companies to compete and explains how you choose. A brief explains the project to a company you already want to work with.
+? Should an RFP ask for free design ideas? | I advise against it. Designs made before anybody understands your customers are guesses. Ask for similar work and a clear plan instead.
+? Who should write the RFP? | The person who owns the result of the website, with input from sales, marketing and whoever updates the content.
+
+@@ shopify-conversion-rate | What is a good Shopify conversion rate? | Good Shopify Conversion Rate: Benchmarks | The average Shopify conversion rate, benchmarks by industry and device, where to find yours in the admin and which part of your store to fix first. | services: conversion-rate-optimisation,shopify-redesign,shopify-development
+A good Shopify conversion rate is about 3.2% or more, which puts a store in the top 20%. The median store converts 1.5% of its sessions, based on 530 Shopify stores measured by Littledata from September to December 2026. Your industry, price and traffic change what is normal for you.
+## Average Shopify conversion rate
+| Group of stores | Conversion rate |
+| Top 10% | 4.8% or more |
+| Top 20% | 3.2% or more |
+| Median store | 1.5% |
+| Lowest 20% | 0.6% or less |
+Source: [Littledata](https://www.littledata.io/average/ecommerce-conversion-rate-%28all-devices%29), 90 days to December 19, 2026. Every store in the study had at least 1,000 sessions and 60 orders. Shopify quotes [slightly lower numbers](https://www.shopify.com/blog/ecommerce-benchmarks) from an earlier Littledata study, with an average of 1.3%.
+## Shopify conversion rate by industry
+| Industry | Median | Top 20% |
+| Health and supplements | 2.9% | 4.7% |
+| Beauty and skincare | 2.6% | 4.8% |
+| Food and drink | 2.1% | 6.1% |
+| Fashion and apparel | 1.2% | 2.1% |
+| Home and furniture | 1.1% | 2.1% |
+| Jewelry and accessories | 0.9% | 1.6% |
+This is why one number for everybody is misleading. A jewelry store at 1.6% is doing well. A supplement store at 1.6% has work to do.
+## Mobile and desktop
+| Device | Median | Top 20% |
+| Mobile | 1.8% | 3.6% |
+| Desktop | 1.4% | 3.9% |
+In this study the median phone rate is higher than the desktop one. If your phone rate is far below your desktop rate, look at your [mobile store](/guides/mobile-store-review/) first.
+## How to calculate your conversion rate
+Divide the sessions that ended with an order by all sessions, then multiply by 100. With 10,000 sessions and 150 sessions with an order, the rate is 1.5%. At 3.2% the same traffic would bring 320.
+A session is one visit. The same person can have several sessions before buying.
+## Where to find it in Shopify
+1. Open Analytics in your Shopify admin
+2. Click Reports
+3. Filter the category by Behavior
+4. Open Conversion rate breakdown
+The report shows all sessions, sessions with cart additions, sessions that reached checkout and sessions that completed it. Shopify explains each step in its [behavior reports guide](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/behaviour-reports).
+Shopify also changed how it counts sessions in September 2026. Be careful when you compare numbers from before and after that month.
+## Find the step that loses customers
+| What you see | Look at first |
+| Few people add to cart | Product page, price, photos, wrong traffic |
+| Many add to cart, few reach checkout | Cart, shipping costs, discount codes |
+| Many reach checkout, few finish | Payment methods, delivery time, trust, errors |
+| All steps are low on phones only | Speed, button position, forms |
+For orientation, Shopify gives a median add to cart rate of 6.9% and says stores complete about 47% of checkouts on average.
+## Why people leave the cart
+Baymard has collected [50 studies on cart abandonment](https://baymard.com/lists/cart-abandonment-rate). On average about 70% of carts are left behind. Many people were only looking. The others gave these reasons most often:
+- Extra costs were too high: 40%
+- Delivery was too slow: 20%
+- They did not trust the site with card details: 19%
+- The site wanted them to create an account: 18%
+- The checkout was too long or complicated: 17%
+Most of these can be improved without a new website.
+## What I would fix first
+1. Show shipping costs and delivery time on the product page
+2. Put the main benefit, price and button on the first phone screen
+3. Add real reviews close to the button
+4. Remove popups that cover the product
+5. Allow guest checkout and common payment methods
+6. Make the first image load fast
+Change one thing at a time and write down the date. Then you know what helped. My [product page guide](/blog/conversion-focused-product-pages/) goes deeper into points 1 to 3.
+## Real examples from my client work
+After a redesign by my team, SparkX eBikes had a conversion rate up 34% after 4 weeks and Yatkovski Jewelry up 27% after 1 month. These are changes compared with each store's own old rate, not the rate itself. You can see [all client results](/services/#results). Another store may get a different result.
+## When the conversion rate lies
+- A sale or a famous post brings many visitors who only look
+- Ads to cold audiences lower the rate and can still make profit
+- A store with a few hundred visits moves up and down by chance
+- A high rate with very low prices can earn less than a lower rate
+So read it together with your average order value and your profit.
+? What is the average conversion rate for Shopify stores? | The median is 1.5% according to Littledata, which measured 530 Shopify stores in the 90 days to December 19, 2026.
+? Is a 2% conversion rate good on Shopify? | It is above the median of 1.5%. It is strong for fashion or jewelry and below the median for supplements and beauty.
+? Is a 5% conversion rate realistic? | It is possible but rare. Only the top 10% of stores reach 4.8% or more. Returning customers and email traffic often convert better than new visitors.
+? Why is my Shopify conversion rate so low? | The usual reasons are traffic that does not match the product, an unclear product page, surprise shipping costs, slow phone pages and missing trust. The conversion rate breakdown shows which step is weak.
+? How many visits do I need before I trust the number? | More is better. Littledata only counts stores with at least 1,000 sessions and 60 orders, which is a useful minimum for your own store too.
+? Does a redesign improve the conversion rate? | It can, when it fixes a real problem your data shows. A new look alone does not promise more orders.
+
+@@ multiple-shopify-stores | Can you have multiple Shopify stores? | Multiple Shopify Stores: How It Works | Yes, you can run multiple Shopify stores. What you pay for each, what is shared, how to add a second store and when Shopify Markets is better. | services: shopify-development,custom-functionality,shopify-migration
+Yes, you can have more than one Shopify store with the same email address and switch between them in the admin. Each store has its own plan, products and settings, so budget for every store separately. If you only want to sell in more countries, one store with Shopify Markets is often enough.
+## One store or several?
+| Your situation | Usually better |
+| Same products, more countries | One store with Markets |
+| Same products, more languages or currencies | One store with Markets |
+| Two brands with different names and customers | Two stores |
+| Wholesale and retail with different rules | Check B2B features first, then a second store |
+| Different stock and team in each country | Two or more stores |
+| Testing a new product | One store with a landing page |
+A second store doubles some work: apps, theme updates, product changes, tracking and support. Start with one store and split only when there is a clear reason.
+## What is shared between stores and what is not
+| Part | Shared? |
+| Your login | Yes, when you use the same email address |
+| Products and collections | No |
+| Stock | No, unless an app connects it |
+| Settings, shipping and taxes | No |
+| Apps | No, they are billed for each store |
+| Paid theme license | No, one license for each store |
+Shopify describes these rules for [expansion stores](https://help.shopify.com/en/manual/organization-settings/expansion-stores) on the Plus plan. Treat stores on the smaller plans as fully separate too.
+## How to add a second Shopify store
+1. Log in to your Shopify admin with the email address you already use
+2. If you have an organization, open Settings, then Organization, and click Create store
+3. If you do not, start a new store and sign up with the same email address
+4. Choose a plan for the new store
+5. Add your theme, products, shipping, taxes and payments
+6. Connect a domain and place a test order
+To change stores, click the store name in the admin and pick another one. Shopify calls this the [store switcher](https://help.shopify.com/en/manual/your-account/logging-in/store-switcher). If a store is missing there, it probably uses a different email address.
+## What several stores cost
+Every store has its own plan, so two Basic stores at $25 a month come to $50 a month before apps. Apps and paid themes are added for each store. My [Shopify cost guide](/guides/shopify-website-cost/) has the price of every plan.
+The Plus plan is different. Shopify says a Plus organization can have up to ten stores in its contract at no extra cost: one main store and nine expansion stores. Those extra stores must belong to the same brand and sell the same type of goods.
+## When Shopify Markets is enough
+With [Markets](https://help.shopify.com/en/manual/markets-new) one store can show different currencies, languages, products, domains and taxes to different customers. You keep one catalog, one set of apps and one report.
+Choose Markets when the brand and the products are the same. Choose separate stores when the brand, the stock or the team is really different.
+## SEO with more than one store
+- Do not copy the same product text to every store
+- Give each brand its own domain
+- For countries, tell Google which version belongs to which country and language
+- Do not split a small site in two, because each new domain starts from zero
+- Keep one clear main address for every product
+If you want to bring two stores together, plan the redirects before you close one. The rules are the same as in a [Shopify migration](/services/shopify-migration/).
+## How to manage several stores without chaos
+- Use one naming system for products and SKUs in all stores
+- Keep a list of apps for each store and what they cost
+- Give team members access only to the stores they need
+- Test theme changes in one store first
+- Look at each store's profit alone, not only the total
+## Four questions before you open a second store
+1. Would a customer be confused if both offers were in one store?
+2. Do I have the time to run two stores every week?
+3. Is the first store already making a profit?
+4. Can Markets, a collection or a landing page do the same job?
+If you answer no to the first question, stay with one store.
+? How many Shopify stores can I have? | You can have more than one with the same email address. I did not find a public limit for the smaller plans in the Shopify help pages. A Plus contract includes up to ten stores.
+? Do I have to pay for each Shopify store? | Plan for it, yes. Each store has its own plan, and apps and theme licenses are also paid for each store. Plus is different, because its contract can include up to ten stores.
+? Can I have two Shopify stores with one email? | Yes. Stores with the same email address appear together in the store switcher, so you can move between them after one login.
+? Can two Shopify stores share inventory? | Not by default. You need an app or another stock system that connects them.
+? Can I use one theme on two Shopify stores? | A paid theme needs a license for each store. You can use a free Shopify theme in as many stores as you like.
+? Do I need a second store to sell in another country? | Usually not. Shopify Markets lets one store show other currencies, languages and domains.
+
+@@ squarespace-to-shopify | How to move from Squarespace to Shopify | Squarespace to Shopify: Migration Steps | How to move from Squarespace to Shopify step by step: exports, CSV fixes, images, redirects and the domain, and what you must rebuild by hand. | services: shopify-migration,shopify-seo,shopify-development
+You can move products, customers and order records from Squarespace to Shopify with CSV files. The files need editing before Shopify accepts them. Reviews, the design and some images do not move, and blog posts must be copied by hand. Keep Squarespace open until the new store has passed a real test order.
+## What moves from Squarespace to Shopify
+| Part of your store | Does it move? | How |
+| Physical products and services | Yes | CSV export, then edit and import |
+| Digital products and gift cards | No | Add them again by hand |
+| Customers | Yes | Contacts export, then edit and import |
+| Past orders | Not directly | CSV export, then an app |
+| Product reviews | No export | Collect them in a review app |
+| Blog posts and pages | Not directly | Copy them by hand |
+| Design | No | Rebuild it in a Shopify theme |
+| Domain | Yes | Connect it, or transfer it later |
+I checked these points in December 2026 in the [Shopify guide for Squarespace stores](https://help.shopify.com/en/manual/migrating-to-shopify/migrating-from-squarespace) and in the Squarespace help pages.
+## Step 1: Make a safety copy
+- Save a list of every page address
+- Download your product images in full size
+- Copy page text, policies and blog posts into one document
+- Write down your best pages by sales and by search visits
+- Take pictures of your shipping, tax and domain settings
+The image step matters more here than on other platforms. The Squarespace export leaves out featured images, variant images and the alt text.
+## Step 2: Export products, customers and orders
+1. Products: open the products panel and choose Export all
+2. Customers: open Contacts and choose Export all contacts
+3. Orders: open Orders, choose Export data and download the CSV
+Squarespace exports [up to 10,000 products](https://support.squarespace.com/hc/en-us/articles/360000694948) at a time. Hidden products are missing from the order file, so check old items by hand.
+## Step 3: Fix the product file for Shopify
+The columns have different names and rules. These changes cause most import errors:
+| In Squarespace | In Shopify | What to do |
+| Product URL | URL handle | Copy it to every variant row |
+| Categories | Type | Use one word, then build collections |
+| Price and Sale Price | Price and Compare at price | Put the old price in Compare at price |
+| Weight | Weight in grams | Pounds times 453.6, kilograms times 1,000 |
+| Visible: Yes or No | Published: true or false | Replace the words |
+| Hosted Image URLs | Product image URL | One address in each row |
+Try five products first. When they look right, import the rest.
+## Step 4: Import and check
+Import the file under Products in your Shopify admin. Do not publish the products to your sales channels yet, so nobody sees half finished pages. Then check prices, variants, stock, images and text. Products with a missing variant option fail and must be added by hand.
+Add the customers after that. Passwords do not move, so customers log in or register again in the new store.
+## Step 5: Rebuild the design
+A Squarespace template cannot run on Shopify. Choose a theme and rebuild the pages that bring money first: homepage, one collection, one product page and the cart. Do not copy old problems. If your designer already has screens, read [how Figma becomes a Shopify store](/guides/figma-to-shopify/).
+## Step 6: Redirect every old address
+Shopify has fixed address patterns. Products live under /products/, collections under /collections/ and normal pages under /pages/. So most of your addresses will change.
+1. Put the old address in one column
+2. Put the closest new address next to it
+3. Import the list as URL redirects in Shopify
+4. Open your 20 best old links and see where they land
+Send each old page to the most similar new page, not to the homepage. My [Shopify SEO basics](/blog/shopify-seo-foundations/) explain what else to check.
+## Step 7: Move the domain last
+You can keep the domain at Squarespace and connect it to Shopify, or transfer it.
+| Topic | Connect | Transfer |
+| Where it stays | At Squarespace | It moves away |
+| Speed | Better for launch day | Up to 15 days |
+| Limits | None that stop a launch | Not while a 60 day lock is active |
+The lock starts after you buy a domain or change its contact details. Before a [transfer](https://support.squarespace.com/hc/en-us/articles/205812338), save your DNS settings, because you cannot change them while it is running. If your email uses the domain, test it before and after.
+## Step 8: Launch checks
+- Place an order on a phone and on a computer
+- Test shipping, taxes and discount codes
+- Submit the new sitemap in Google Search Console
+- Check that your ads and analytics count one order as one order
+- Cancel Squarespace only when everything is saved
+## Is Shopify the right move for you?
+Stay on Squarespace when the website is mostly pages, a portfolio or bookings and you sell a few items. Shopify makes more sense when the shop is the main business and you need better control of variants, stock, shipping and apps. Compare the yearly cost with my [Shopify cost guide](/guides/shopify-website-cost/) before you decide.
+## Do it yourself or get help?
+Fifty simple products and little search traffic are a fair weekend job. Get help when you have hundreds of variants, important Google rankings or a launch date that cannot move. You can see how I plan it on the [Shopify migration page](/services/shopify-migration/).
+? Can I transfer my Squarespace website to Shopify? | You can transfer the data, not the design. Products, customers and order records come out as CSV files. The layout must be rebuilt with a Shopify theme.
+? Will I lose my Google rankings when I leave Squarespace? | Some movement is normal. Redirect every old address to the closest new page and keep your best text and titles to lower the risk.
+? Can I move my Squarespace blog to Shopify? | Not with an import. Squarespace exports a WordPress file that Shopify cannot read, so the posts are copied by hand or with help from an app.
+? Do product reviews move from Squarespace to Shopify? | Squarespace has no export for them. Some Shopify review apps can import a CSV file you create yourself.
+? Can I keep my Squarespace domain? | Yes. You can connect it to Shopify and leave it at Squarespace, or transfer it after any 60 day lock has ended.
+? How long does a move from Squarespace to Shopify take? | A small store can be ready in days when the content is clean. Many variants, a new design and a long list of redirects need weeks.

@@ -43,6 +43,12 @@ Key facts:
 
 ## Guides
 
+- [How much does a small business website cost?](https://fazalbinmahmood.com/guides/small-business-website-cost/): freelancers $1,500 to $5,000, agencies $5,000 to $15,000, running costs $180 to $680 a year
+- [How much does it cost to hire a web designer?](https://fazalbinmahmood.com/guides/web-designer-cost/): hourly rates by experience, project prices and 12 questions to ask
+- [Website redesign RFP template](https://fazalbinmahmood.com/guides/website-redesign-rfp/): free template, sections, scoring table and mistakes
+- [What is a good Shopify conversion rate?](https://fazalbinmahmood.com/guides/shopify-conversion-rate/): median 1.5%, top 20% from 3.2%, benchmarks by industry
+- [Can you have multiple Shopify stores?](https://fazalbinmahmood.com/guides/multiple-shopify-stores/): what is shared, what each store costs, Shopify Markets
+- [How to move from Squarespace to Shopify](https://fazalbinmahmood.com/guides/squarespace-to-shopify/): exports, CSV changes, redirects and domain
 - [How much does a Shopify website cost?](https://fazalbinmahmood.com/guides/shopify-website-cost/)
 - [How to move from Wix to Shopify](https://fazalbinmahmood.com/guides/wix-to-shopify/)
 - [How to turn a Figma design into a Shopify store](https://fazalbinmahmood.com/guides/figma-to-shopify/)
