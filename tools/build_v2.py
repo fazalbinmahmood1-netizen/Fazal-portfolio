@@ -222,7 +222,8 @@ def result_box(slug):
             return f'<div class="res-box"><p class="res-n">+{up}</p><div><p class="res-l">Conversion rate</p><p class="res-t">{after[:1].upper() + after[1:]} after the redesign</p>{x}</div></div>'
     return ""
 
-BOOKS = {"Redesign checklist": "redesign-checklist", "Speed checklist": "speed-checklist", "UX audit": "ux-audit"}
+BOOKS = {"Websites that sell": "websites-that-sell", "Redesign checklist": "redesign-checklist", "Speed checklist": "speed-checklist", "UX audit": "ux-audit"}
+BOOKJS = '<script src="/assets/book.js?v=1" defer></script>'  # opens /book/ as a book over the page
 def book(title, cls=""):
     """The 3D booklet with Fazal on the cover, rendered in Blender."""
     b = f"/assets/booklet-{BOOKS[title]}"
@@ -300,12 +301,12 @@ def build_home():
 <div class="wrap mq-foot"><p>Reviews from my Fiverr profile.</p><div><button class="pause" type="button" aria-pressed="false" aria-label="Pause reviews"><svg class="pz" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg><svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><a class="btn-outline" href="/reviews/">Read all reviews</a></div></div></div>
 </section>
 <section class="sec sec-mint" aria-labelledby="guide">
-<div class="wrap feature"><div class="copy"><p class="eyebrow">Free guide</p><h2 id="guide" class="display">Redesign without<br>losing sales</h2>
-<p>A redesign should make buying easier, not just look new. This checklist helps you plan the project, protect what already works and test before launch.</p>
-<p>Use it before you brief a designer, or share it with your team.</p>
-<div class="actions"><a class="btn" href="/guides/shopify-redesign-checklist/">Read the checklist</a><a class="tlink dark" href="/guides/">All guides</a></div>
+<div class="wrap feature"><div class="copy"><p class="eyebrow">Free book</p><h2 id="guide" class="display">Websites<br>that sell</h2>
+<p>What really works in store design, conversion, funnels and SEO. Small ideas, simple drawings and real sources.</p>
+<p>Open it and read it here. No sign up. Planning a redesign? Start with the <a href="/guides/shopify-redesign-checklist/">Shopify redesign checklist</a>.</p>
+<div class="actions"><a class="btn" href="/book/" data-book>Open the book</a><a class="tlink dark" href="/guides/">All guides</a></div>
 <div class="related"><a href="/guides/one-hour-ecommerce-ux-audit/" aria-hidden="true" tabindex="-1">{book("UX audit", cls="sm")}</a><div><span class="micro muted">Also free</span><b>One hour ecommerce UX audit</b><p>Find the friction in your store in one focused hour.</p><a class="tlink dark" href="/guides/one-hour-ecommerce-ux-audit/">Read the guide</a></div></div></div>
-<a class="stage" href="/guides/shopify-redesign-checklist/" aria-label="Read the Shopify redesign checklist">{book("Redesign checklist")}</a></div></section>
+<a class="stage" href="/book/" data-book aria-label="Open the free book, Websites That Sell">{book("Websites that sell")}</a></div></section>
 <section class="band" aria-labelledby="world">
 <div class="wrap"><p class="eyebrow">Worldwide</p><h2 id="world" class="display">Clients in<br><span class="a">{FACTS["countries"]} countries</span></h2>
 <div class="band-body"><div><div class="map" data-map><div class="map-inner map-ph"></div></div><ul class="countries" aria-label="Countries where I have clients">{clist}</ul></div>
@@ -323,7 +324,7 @@ def build_home():
 <div><div class="brand"><img src="/assets/fazal-signature.webp" width="1042" height="237" alt="" loading="lazy"></div><span class="micro">Free website audit</span><h3>Find out what is stopping your visitors from buying</h3></div>
 <div><p>Book a free 15 minute call. I will review your website and give you one clear next step, whether or not we work together.</p><a class="btn" href="/free-audit/">Get my free audit</a></div></div>
 </div></section>'''
-    page("/", title, desc, body, ld=schema("/", title, desc, extra=[C.faq_ld(C.FAQS["home"], "/")]))
+    page("/", title, desc, body, ld=schema("/", title, desc, extra=[C.faq_ld(C.FAQS["home"], "/")]), scripts=BOOKJS)
 
 # ================================================================= SERVICES
 def build_services():
@@ -421,12 +422,13 @@ def build_guides():
 <div class="pair"><div class="p ph">{photo("bookshelf", 1200, 1800, "Fazal bin Mahmood standing next to a bookshelf", "(max-width: 767px) 92vw, 400px")}</div><div class="l ph"><img src="{img("oqba-perfumes")}" width="1000" height="649" alt="" loading="lazy"></div></div>
 <aside class="ws on-dark"><p><strong>Want me to look at your website instead?</strong> Book a free 15 minute audit call. <span class="nw">Online.</span> <span class="nw">No obligation.</span></p><a class="btn" href="/free-audit/">Get my free audit</a></aside>
 </div></section>
+<section class="sec" aria-labelledby="bookh"><div class="wrap"><article class="prow"><a class="art" href="/book/" data-book aria-label="Open the free book, Websites That Sell">{book("Websites that sell")}</a><div class="rcopy"><p class="eyebrow">Free book</p><h2 id="bookh" class="display">Websites that sell</h2><p class="sub">Design, conversion, funnels and SEO in one book.</p><div class="rt"><p>One idea on every page, with a drawing to remember it by.</p><p>It goes back to the original studies and keeps what a store owner can use. Some famous tips did not survive.</p></div><div class="actions"><a class="btn" href="/book/" data-book>Open the book</a></div></div></article></div></section>
 <section class="sec sec-mint" aria-labelledby="feat"><div class="wrap"><div class="sec-head"><h2 id="feat" class="display">Start with<br>these two</h2><p>The two guides that fix the most common problems I see.</p></div>{prow(0, feat[0])}</div></section>
 <section class="sec" aria-label="Speed checklist"><div class="wrap">{prow(1, feat[1])}</div></section>
 <section id="all" class="sec sec-grey" aria-labelledby="allh"><div class="wrap"><div class="sec-head"><h2 id="allh" class="display">All<br>guides</h2><p>Shopify, UX, speed, SEO migration and ads tracking.</p></div><div class="bgrid">{cards}</div></div></section>'''
     items = [{"@type": "ListItem", "position": i + 1, "url": SITE + g["url"], "name": g["h1"]} for i, g in enumerate(DATA["guides"])]
     ld = schema("/guides/", title, desc, "CollectionPage", [{"@type": "ItemList", "itemListElement": items}], [("Home", "/"), ("Guides", "/guides/")])
-    page("/guides/", title, desc, body, "/guides/", ld=ld, og=img("niviru-perfumes"))
+    page("/guides/", title, desc, body, "/guides/", ld=ld, og=img("niviru-perfumes"), scripts=BOOKJS)
 
 # ================================================================= MY STORY
 def photo(n, w, h, alt, sizes, extra=' loading="lazy"'):
