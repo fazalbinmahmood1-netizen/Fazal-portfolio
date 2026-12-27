@@ -8,7 +8,7 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261228-v23a"
+V = "20261228-v24a"
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -222,8 +222,12 @@ def result_box(slug):
             return f'<div class="res-box"><p class="res-n">+{up}</p><div><p class="res-l">Conversion rate</p><p class="res-t">{after[:1].upper() + after[1:]} after the redesign</p>{x}</div></div>'
     return ""
 
-def book(title, kicker="Free guide", by="Fazal bin Mahmood", cls=""):
-    return f'<div class="book {cls}" aria-hidden="true"><div class="back"></div><div class="side"></div><div class="front"><span class="k">{e(kicker)}</span><span class="t">{e(title)}</span><span class="by">{e(by)}</span></div></div>'
+BOOKS = {"Redesign checklist": "redesign-checklist", "Speed checklist": "speed-checklist", "UX audit": "ux-audit"}
+def book(title, cls=""):
+    """The 3D booklet with Fazal on the cover, rendered in Blender."""
+    b = f"/assets/booklet-{BOOKS[title]}"
+    if "sm" in cls: return f'<img class="bk3 sm" src="{b}-240.webp" width="240" height="270" alt="" loading="lazy">'
+    return f'<img class="bk3" src="{b}.webp" srcset="{b}-600.webp 600w, {b}.webp 1200w" sizes="(max-width: 767px) 300px, 460px" width="1200" height="1350" alt="{e(title)} booklet by Fazal bin Mahmood" loading="lazy">'
 
 REV = DATA["reviews"]
 TOP = REV[:42]  # hand picked: used on Home, Services, Contact and the spotlight
@@ -301,7 +305,7 @@ def build_home():
 <p>Use it before you brief a designer, or share it with your team.</p>
 <div class="actions"><a class="btn" href="/guides/shopify-redesign-checklist/">Read the checklist</a><a class="tlink dark" href="/guides/">All guides</a></div>
 <div class="related"><a href="/guides/one-hour-ecommerce-ux-audit/" aria-hidden="true" tabindex="-1">{book("UX audit", cls="sm")}</a><div><span class="micro muted">Also free</span><b>One hour ecommerce UX audit</b><p>Find the friction in your store in one focused hour.</p><a class="tlink dark" href="/guides/one-hour-ecommerce-ux-audit/">Read the guide</a></div></div></div>
-<a class="stage" href="/guides/shopify-redesign-checklist/" aria-label="Read the Shopify redesign checklist">{book("Shopify redesign checklist")}</a></div></section>
+<a class="stage" href="/guides/shopify-redesign-checklist/" aria-label="Read the Shopify redesign checklist">{book("Redesign checklist")}</a></div></section>
 <section class="band" aria-labelledby="world">
 <div class="wrap"><p class="eyebrow">Worldwide</p><h2 id="world" class="display">Clients in<br><span class="a">{FACTS["countries"]} countries</span></h2>
 <div class="band-body"><div><div class="map" data-map><div class="map-inner map-ph"></div></div><ul class="countries" aria-label="Countries where I have clients">{clist}</ul></div>
