@@ -319,8 +319,12 @@ def returns(s):
 @art
 def simple(s):
     s.rect(28, 20, 286, 52, PAPER); s.text(171, 53, "ELEVATE YOUR RITUAL", 14.5, c=SOFT); s.cross(338, 40, 1.3); s.rect(28, 92, 286, 52, GREEN); s.text(171, 125, "COFFEE THAT IS EASY TO DRINK", 12); s.tick(334, 122, 1.3); s.text(200, 176, "READERS PICK THE SIMPLE ONE", 12.5)
+# drawings of ideas that were cut from the book: not written, but kept here so every other drawing keeps its number and its lines
+OFF = {"dials", "heroes", "pots", "ladder", "size", "fees", "answer", "phones"}
 def build(out):
     import os; os.makedirs(out, exist_ok=True); said = {}
-    for i, (k, f) in enumerate(A.items()): s = S(i+11); f(s); open(f"{out}/{k}.svg", "w").write(s.svg()); said[k] = s.t
+    for i, (k, f) in enumerate(A.items()):
+        if k in OFF: continue
+        s = S(i+11); f(s); open(f"{out}/{k}.svg", "w").write(s.svg()); said[k] = s.t
     return said
 if __name__ == "__main__": print(len(build("public/assets/book")))
