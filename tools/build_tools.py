@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_v2 as B, build_book as K
 from html import escape as e
 PDF_URL = "/downloads/websites-that-sell.pdf"
-TV = "1"  # bump when tools.js, tools.css, lead.js or lead.css change after publishing
+TV = "1"  # bump when tools.js, tools.css change after publishing
 IDEAS = len(re.findall(r"(?m)^## ", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "book.txt"), encoding="utf-8").read()))
 
 def fld(k, label, v, unit=""):
@@ -125,20 +125,15 @@ TOOLS = [
 BY = {t["key"]: t for t in TOOLS}
 def url(t): return f'/tools/{t["slug"]}/'
 def card(t): return f'<a class="tl-card" href="{url(t)}"><em>{TOOLS.index(t) + 1:02d}</em><b>{e(t["short"])}</b><span>{e(t["card"])}</span><u>Open the calculator</u></a>'
-def lead_form(i):
-    """Same form as in public/assets/lead.js. Without JavaScript it posts to /api/book."""
-    return f'''<form class="ld-form" action="/api/book" method="post" novalidate><label class="sr" for="ld-s{i}">Your email address</label>
-<div class="ld-row"><input id="ld-s{i}" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourstore.com" required><button type="submit">Get the PDF</button></div>
-<input class="ld-hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-<p class="ld-err" role="alert" hidden></p><p class="ld-fine">It downloads right away. I may email you about the book and my work. No spam. <a href="/privacy/">Privacy</a></p></form>'''
+lead_form = B.lead_form
 COVER = f'<img src="/assets/booklet-websites-that-sell-600.webp" srcset="/assets/booklet-websites-that-sell-600.webp 600w, /assets/booklet-websites-that-sell.webp 1200w" sizes="(max-width: 900px) 240px, 340px" width="1200" height="1350" alt="Websites That Sell, a free book by Fazal bin Mahmood" loading="lazy">'
 def book_band():
     return f'''<section class="ld-band" aria-labelledby="bookh"><div class="wrap ld-grid"><a class="ld-cover" href="/book/">{COVER}</a>
 <div class="ld-copy"><p class="eyebrow">From my free book</p><h2 id="bookh">This calculator is one page of Websites That Sell</h2><p>{IDEAS} ideas on design, pricing, checkout, funnels and SEO for online stores. Small drawings, simple words and your own numbers.</p>
 {lead_form(1)}<p class="ld-alt"><a href="/book/">Or read the book online, free and with no sign up</a></p></div></div></section>'''
 def shell(path, title, desc, body, ld):
-    css = f'<link rel="stylesheet" href="/assets/tools.css?v={TV}"><link rel="stylesheet" href="/assets/lead.css?v={TV}">'
-    out = B.head(path, title, desc, ld, og="/assets/booklet-websites-that-sell.webp", ogalt="Free ecommerce calculators by Fazal bin Mahmood", extra_css=css) + "\n<body>\n" + B.header("/tools/") + f'\n<main id="main">\n{body}\n</main>\n' + B.footer() + f'<script src="/assets/tools.js?v={TV}" defer></script><script src="/assets/lead.js?v={TV}" defer></script>\n</body></html>\n'
+    css = f'<link rel="stylesheet" href="/assets/tools.css?v={TV}"><link rel="stylesheet" href="/assets/lead.css?v={B.LV}">'
+    out = B.head(path, title, desc, ld, og="/assets/booklet-websites-that-sell.webp", ogalt="Free ecommerce calculators by Fazal bin Mahmood", extra_css=css) + "\n<body>\n" + B.header("/tools/") + f'\n<main id="main">\n{body}\n</main>\n' + B.footer(book=False) + f'<script src="/assets/tools.js?v={TV}" defer></script>\n</body></html>\n'
     B.write(path, out)
 def crumbs(trail): return '<nav class="crumbs" aria-label="Breadcrumb">' + '<span aria-hidden="true">/</span>'.join(f'<a href="{u}">{e(n)}</a>' if u else f'<span aria-current="page">{e(n)}</span>' for n, u in trail) + "</nav>"
 
@@ -192,8 +187,8 @@ def build_thanks():
     body = f'''<section class="ld-band" aria-labelledby="h1"><div class="wrap ld-grid"><span class="ld-cover">{COVER.replace(' loading="lazy"', "")}</span>
 <div class="ld-copy"><p class="eyebrow">Free PDF</p><h1 id="h1" class="ld-h1">Your PDF is ready</h1><p>The whole book, with worksheets for your own numbers and a score sheet for your store.</p>
 <a class="ld-dl" href="{PDF_URL}" download="Websites That Sell by Fazal bin Mahmood.pdf">Download the PDF</a><p class="ld-next">Want me to look at your store? <a href="/free-audit/">Get a free 15 minute audit</a></p></div></div></section>'''
-    css = f'<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/lead.css?v={TV}">'
-    out = B.head("/book/pdf/", title, desc, B.schema("/book/pdf/", title, desc), og="/assets/booklet-websites-that-sell.webp", ogalt="Websites That Sell, a free book by Fazal bin Mahmood", extra_css=css) + "\n<body>\n" + B.header("/guides/") + f'\n<main id="main">\n{body}\n</main>\n' + B.footer() + "\n</body></html>\n"
+    css = f'<meta name="robots" content="noindex"><link rel="stylesheet" href="/assets/lead.css?v={B.LV}">'
+    out = B.head("/book/pdf/", title, desc, B.schema("/book/pdf/", title, desc), og="/assets/booklet-websites-that-sell.webp", ogalt="Websites That Sell, a free book by Fazal bin Mahmood", extra_css=css) + "\n<body>\n" + B.header("/guides/") + f'\n<main id="main">\n{body}\n</main>\n' + B.footer(book=False) + "\n</body></html>\n"
     B.write("/book/pdf/", out)
 
 PRIV = '<h2>The free book as a PDF</h2><p>When you ask for the PDF of my book, I collect your email address. I may email you about the book and my work. You can ask me to stop, or to delete your address, at any time by emailing <a href="mailto:info@xylosolutions.com">info@xylosolutions.com</a>.</p>'

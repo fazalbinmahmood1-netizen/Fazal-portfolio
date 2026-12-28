@@ -1494,3 +1494,21 @@ body>.header,body>.footer,body>.ct-foot{flex:none}
 a:hover>.bk3,a:focus-visible>.bk3{transform:translateY(-8px) rotate(-1deg)}
 @media (max-width:767px){.bk3{width:300px}.art .bk3{width:280px}.bk3.sm{width:76px}}
 @media (prefers-reduced-motion:reduce){.bk3{transition:none}a:hover>.bk3{transform:none}}
+
+/* Free book: hero button and footer offer */
+.hero-book{display:inline-flex;align-items:center;justify-content:center;gap:11px;min-height:62px;padding:12px 34px;border-radius:100px;border:1.5px solid rgba(236,200,133,.75);background:rgba(18,16,14,.35);color:#fff;font:700 clamp(17px,1.4vw,20px)/1.2 var(--body);text-decoration:none;transition:background .2s,border-color .2s,color .2s}
+.hero-book svg{width:25px;height:25px;color:#ecc885;flex:none}
+.hero-book:hover{background:#f4eadc;border-color:#f4eadc;color:#1c1917}.hero-book:hover svg{color:#1c1917}
+.hero-home .hero-row{gap:18px}
+.footer{grid-template-areas:"book book" "brand form" "dir dir" "legal legal"}
+.f-book{grid-area:book;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center;margin:6px 0 34px;padding:24px 36px 24px 30px;border-radius:20px;background:#f4eadc;color:#1c1917}
+.f-cover img{display:block;width:118px;height:auto;filter:drop-shadow(0 12px 14px rgba(28,25,23,.3))}
+.f-bcopy .micro{color:#6d5f4a}
+.f-bcopy h2{font:400 clamp(30px,2.9vw,42px)/1.04 var(--bebas);letter-spacing:.01em;margin:6px 0 8px;color:#1c1917}
+.f-bcopy p:last-child{max-width:56ch;font-size:16px;line-height:1.5;color:#4b453f}
+.f-bact{display:grid;justify-items:center;gap:4px}
+.f-bact .btn{min-height:54px;padding:12px 30px;font-size:17px;justify-content:center;white-space:nowrap}
+.f-read{display:inline-flex;align-items:center;min-height:40px;font-size:14.5px;color:#1c1917;text-underline-offset:4px}
+@media (max-width:1023px){.footer{grid-template-areas:"book" "brand" "form" "dir" "legal"}.f-book{gap:22px;padding:22px 24px}.f-cover img{width:96px}}
+@media (max-width:767px){.hero-home .hero-row{flex-direction:column;gap:12px}.hero-book{width:min(100%,330px);min-height:56px}
+.f-book{grid-template-columns:auto minmax(0,1fr);gap:16px 18px;padding:20px 18px 12px}.f-cover img{width:92px}.f-bcopy h2{font-size:30px;margin:4px 0 6px}.f-bcopy p:last-child{font-size:15px}.f-bact{grid-column:1/-1;justify-items:stretch}.f-bact .btn{width:100%}.f-read{justify-content:center;min-height:44px}}

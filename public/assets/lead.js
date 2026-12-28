@@ -1,6 +1,6 @@
 /* The book as a PDF for an email address. Opens a small dialog from any link with data-pdf, and runs the forms on the page.
    Without JavaScript the same form posts to /api/book and lands on /book/pdf/. */
-(()=>{const d=document,V='1',KEY='bk-pdf',PDF='/downloads/websites-that-sell.pdf',NAME='Websites That Sell by Fazal bin Mahmood.pdf',t0=Date.now();let dlg=null,opener=null,n=0;
+(()=>{const d=document,V='2',KEY='bk-pdf',PDF='/downloads/websites-that-sell.pdf',NAME='Websites That Sell by Fazal bin Mahmood.pdf',t0=Date.now();let dlg=null,opener=null,n=0;
 const got=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}},keep=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
 const css=()=>{if(!d.querySelector('link[href*="/assets/lead.css"]')){const l=d.createElement('link');l.rel='stylesheet';l.href='/assets/lead.css?v='+V;d.head.append(l)}};
 const form=()=>{const id='ld-e'+(++n);return `<form class="ld-form" action="/api/book" method="post" novalidate><label class="sr" for="${id}">Your email address</label>

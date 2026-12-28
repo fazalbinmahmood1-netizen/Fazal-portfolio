@@ -8,7 +8,8 @@ from collections import Counter, OrderedDict
 
 ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
-V = "20261228-v24a"
+V = "20261229-v25a"
+LV = "2"  # lead.js and lead.css: bump here and in lead.js when either changes after publishing
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -118,11 +119,25 @@ def header(cur=""):
 <button class="burger" type="button" aria-label="Open menu" aria-expanded="false"><svg class="b" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div></div></header>'''
 
-def footer():
+def lead_form(i):
+    """Same form as in public/assets/lead.js. Without JavaScript it posts to /api/book."""
+    return f'''<form class="ld-form" action="/api/book" method="post" novalidate><label class="sr" for="ld-s{i}">Your email address</label>
+<div class="ld-row"><input id="ld-s{i}" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourstore.com" required><button type="submit">Get the PDF</button></div>
+<input class="ld-hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="ld-err" role="alert" hidden></p><p class="ld-fine">It downloads right away. I may email you about the book and my work. No spam. <a href="/privacy/">Privacy</a></p></form>'''
+
+def footer_book():
+    """The free book offer at the top of the footer. The button opens the PDF sign-up in lead.js."""
+    return '''<section class="f-book" aria-labelledby="f-book"><a class="f-cover" href="/book/" tabindex="-1" aria-hidden="true"><img src="/assets/booklet-websites-that-sell-600.webp" width="600" height="675" alt="" loading="lazy"></a>
+<div class="f-bcopy"><p class="micro">Free book by Fazal bin Mahmood</p><h2 id="f-book">Websites That Sell</h2><p>What really works in store design, conversion, funnels and SEO. With worksheets for your own numbers.</p></div>
+<div class="f-bact"><a class="btn" href="/book/#pdf" data-pdf>Get the free book</a><a class="f-read" href="/book/">Or read it online</a></div></section>
+'''
+
+def footer(book=True):
     soc = "".join(f'<a href="{u}" rel="me noopener" aria-label="{n}">{ICON[n]}</a>' for n, u in SOCIAL.items() if u)
     li = lambda items: "".join(f'<li><a href="{h}">{t}</a></li>' for t, h in items)
     return f'''<footer class="footer">
-<div class="f-brand"><img src="/assets/fazal-signature.webp" width="1042" height="237" alt="Fazal bin Mahmood" loading="lazy"><div><b>Fazal bin Mahmood</b><span>Websites that sell. Marketing that scales.</span></div></div>
+{footer_book() if book else ""}<div class="f-brand"><img src="/assets/fazal-signature.webp" width="1042" height="237" alt="Fazal bin Mahmood" loading="lazy"><div><b>Fazal bin Mahmood</b><span>Websites that sell. Marketing that scales.</span></div></div>
 <form class="f-form" action="/contact/" method="get"><label class="sr" for="f-site">Your website address</label><input id="f-site" name="website" type="text" inputmode="url" placeholder="yourwebsite.com" autocomplete="url"><button type="submit">Get my free audit</button></form>
 <div class="f-dir">
 <div><h2>Services</h2><ul>{li([("Web Development", "/services/web-development/"), ("Shopify Development", "/services/shopify-development/"), ("Website Design", "/services/web-design/"), ("Meta Ads", "/services/meta-ads/"), ("SEO", "/services/seo/"), ("All services", "/services/")])}</ul></div>
@@ -132,11 +147,11 @@ def footer():
 </div>
 <div class="f-legal"><span>© 2026 Fazal bin Mahmood. Founder of Xylo Solutions.</span><nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/sitemap.xml">Sitemap</a></nav></div>
 </footer>
-<script src="/assets/v2.js?v={V}" defer></script>'''
+<script src="/assets/v2.js?v={V}" defer></script><script src="/assets/lead.js?v={LV}" defer></script>'''
 
-def page(path, title, desc, body, cur="", ld=None, og=None, ogalt=None, scripts=""):
+def page(path, title, desc, body, cur="", ld=None, og=None, ogalt=None, scripts="", extra_css=""):
     ld = ld or schema(path, title, desc)
-    kw = {}
+    kw = {"extra_css": extra_css}
     if og: kw["og"] = og
     if ogalt: kw["ogalt"] = ogalt
     out = head(path, title, desc, ld, **kw) + "\n<body>\n" + header(cur) + f'\n<main id="main">\n{body}\n</main>\n' + footer() + scripts + "\n</body></html>\n"
@@ -223,7 +238,7 @@ def result_box(slug):
     return ""
 
 BOOKS = {"Websites that sell": "websites-that-sell", "Redesign checklist": "redesign-checklist", "Speed checklist": "speed-checklist", "UX audit": "ux-audit"}
-BOOKJS = '<script src="/assets/book.js?v=3" defer></script><script src="/assets/lead.js?v=1" defer></script>'  # opens /book/ as a book over the page
+BOOKJS = '<script src="/assets/book.js?v=3" defer></script>'  # opens /book/ as a book over the page
 def book(title, cls=""):
     """The 3D booklet with Fazal on the cover, rendered in Blender."""
     b = f"/assets/booklet-{BOOKS[title]}"
@@ -274,7 +289,7 @@ def build_home():
 <h1 id="h1" class="display"><span class="l1">Websites that</span> <span class="a">sell.</span></h1>
 <p class="hero-sub">I’m Fazal bin Mahmood. I build websites and run marketing that brings you the right customers.</p>
 <div class="hero-row"><a class="btn hero-cta" href="/free-audit/">Get my free audit</a>
-<span class="hero-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Free 15 minute audit<i></i>Online</span></div></div></section>
+<a class="hero-book" href="/book/#pdf" data-pdf><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.7v13.6c3.5-.2 6.5.3 8.5 1.8 2-1.5 5-2 8.5-1.8V4.7C17 4.5 14 5 12 6.5zm0 0v13.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Get my free book</a></div></div></section>
 {stats_strip()}
 <section class="sec" aria-labelledby="what">
 <div class="wrap"><div class="sec-head"><div><p class="eyebrow">What I can do for you</p><h2 id="what" class="display">Everything your brand<br>needs to grow online</h2></div>
@@ -303,8 +318,9 @@ def build_home():
 <section class="sec sec-mint" aria-labelledby="guide">
 <div class="wrap feature"><div class="copy"><p class="eyebrow">Free book</p><h2 id="guide" class="display">Websites<br>that sell</h2>
 <p>What really works in store design, conversion, funnels and SEO. Small ideas, simple drawings and your own numbers.</p>
-<p>Open it and read it here. No sign up. Planning a redesign? Start with the <a href="/guides/shopify-redesign-checklist/">Shopify redesign checklist</a>.</p>
-<div class="actions"><a class="btn" href="/book/" data-book>Open the book</a><a class="tlink dark" href="/guides/">All guides</a></div>
+<p>Enter your email and I will give you the whole book as a PDF, with worksheets for your own numbers.</p>
+<div class="ld-light">{lead_form("h")}</div>
+<p class="ld-or">Or <a href="/book/" data-book>open the book and read it here</a>. No sign up.</p>
 <div class="related"><a href="/guides/one-hour-ecommerce-ux-audit/" aria-hidden="true" tabindex="-1">{book("UX audit", cls="sm")}</a><div><span class="micro muted">Also free</span><b>One hour ecommerce UX audit</b><p>Find the friction in your store in one focused hour.</p><a class="tlink dark" href="/guides/one-hour-ecommerce-ux-audit/">Read the guide</a></div></div></div>
 <a class="stage" href="/book/" data-book aria-label="Open the free book, Websites That Sell">{book("Websites that sell")}</a></div></section>
 <section class="band" aria-labelledby="world">
@@ -324,7 +340,7 @@ def build_home():
 <div><div class="brand"><img src="/assets/fazal-signature.webp" width="1042" height="237" alt="" loading="lazy"></div><span class="micro">Free website audit</span><h3>Find out what is stopping your visitors from buying</h3></div>
 <div><p>Book a free 15 minute call. I will review your website and give you one clear next step, whether or not we work together.</p><a class="btn" href="/free-audit/">Get my free audit</a></div></div>
 </div></section>'''
-    page("/", title, desc, body, ld=schema("/", title, desc, extra=[C.faq_ld(C.FAQS["home"], "/")]), scripts=BOOKJS)
+    page("/", title, desc, body, ld=schema("/", title, desc, extra=[C.faq_ld(C.FAQS["home"], "/")]), scripts=BOOKJS, extra_css=f'<link rel="stylesheet" href="/assets/lead.css?v={LV}">')
 
 # ================================================================= SERVICES
 def build_services():

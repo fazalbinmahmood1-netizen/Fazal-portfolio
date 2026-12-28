@@ -75,3 +75,9 @@ dialog.ld[open]{grid-template-columns:1fr;animation-name:ld-up}
 .ld-alt a{color:inherit;text-underline-offset:4px}
 .ld-band.slim{border-top:1px solid rgba(255,255,255,.1)}
 .ld-x:focus-visible{outline:2px solid var(--honey,#ecc885);outline-offset:2px}
+
+/* On a light section, like the book section on the homepage */
+.ld-light .ld-form,.ld-light .ld-done{margin-top:22px;max-width:520px}
+.ld-light .ld-fine{color:#625c55}
+.ld-light .ld-err{color:#8a3a12}
+.feature .ld-or{margin-top:14px;font-size:15.5px}
