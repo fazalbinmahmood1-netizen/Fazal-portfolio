@@ -53,7 +53,11 @@
 .bkp .pg{height:100%;display:flex;flex-direction:column;font-size:var(--fs,17px)}
 .bkp .pgi{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:34px 44px 10px;scrollbar-width:thin}
 .bkp .pg-open .pgi,.bkp .pg-title .pgi,.bkp .pg-end .pgi{display:flex;flex-direction:column;justify-content:safe center}.bkp .pg-title .pgi{align-items:center}
-.bkp .pgf{padding:8px 44px 16px}.bkp .bk-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}.bkp.l .pgf{flex-direction:row-reverse}
+.bkp .pgf{padding:8px 44px 16px}.bkp .pgi.fits{overflow:hidden}
+.bkp .pg.tight{line-height:1.45}.bkp .pg.tight p{margin-bottom:.5em}.bkp .pg.tight .bk-h{margin-bottom:.25em}.bkp .pg.tight .bk-art{margin:.1em auto .5em}.bkp .pg.tight .bk-proof{margin-bottom:.4em!important}.bkp .pg.tight .bk-tip{margin:.6em 0 .45em!important;padding:.5em .8em}.bkp .pg.tight .bk-calc{margin:.5em 0;padding:.55em .75em .45em}.bkp .pg.tight ul,.bkp .pg.tight ol{margin-bottom:.55em}.bkp .pg.tight .bk-wb li{padding:.3em 0}.bkp .pg.tight .bk-do label{padding:.42em 0}.bkp .pg.tight .bk-short li{padding:.34em 0 .34em 1.3em}.bkp .pg.tight h4{margin:.8em 0 .35em}.bkp .pg.tight .bk-q{margin-top:.6em;padding:.55em .8em}
+/* one page at a time: the bars above and below already show the chapter and the page number */
+.one .bkp .pgf{display:none}.one .bkp .pgi{padding:22px 20px 16px}.one .bkp .pg.tight .pgi{padding:14px 18px 10px}
+.bkp .bk-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}.bkp.l .pgf{flex-direction:row-reverse}
 .bkp.cov{background:#1c1917}.bkp.cov::after{background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 3%)}.bkp.cov img{width:100%;height:100%;object-fit:cover;display:block}
 .bkp.back{display:grid;place-items:center}.bkp.back img{width:46%;height:auto}
 .leaf{position:absolute;top:0;left:var(--w);width:var(--w);height:var(--h);transform-style:preserve-3d;transform-origin:0 50%;z-index:5;will-change:transform}

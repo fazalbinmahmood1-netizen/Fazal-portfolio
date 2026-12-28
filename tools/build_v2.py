@@ -223,7 +223,7 @@ def result_box(slug):
     return ""
 
 BOOKS = {"Websites that sell": "websites-that-sell", "Redesign checklist": "redesign-checklist", "Speed checklist": "speed-checklist", "UX audit": "ux-audit"}
-BOOKJS = '<script src="/assets/book.js?v=2" defer></script>'  # opens /book/ as a book over the page
+BOOKJS = '<script src="/assets/book.js?v=3" defer></script>'  # opens /book/ as a book over the page
 def book(title, cls=""):
     """The 3D booklet with Fazal on the cover, rendered in Blender."""
     b = f"/assets/booklet-{BOOKS[title]}"
@@ -302,7 +302,7 @@ def build_home():
 </section>
 <section class="sec sec-mint" aria-labelledby="guide">
 <div class="wrap feature"><div class="copy"><p class="eyebrow">Free book</p><h2 id="guide" class="display">Websites<br>that sell</h2>
-<p>What really works in store design, conversion, funnels and SEO. Small ideas, simple drawings and real sources.</p>
+<p>What really works in store design, conversion, funnels and SEO. Small ideas, simple drawings and your own numbers.</p>
 <p>Open it and read it here. No sign up. Planning a redesign? Start with the <a href="/guides/shopify-redesign-checklist/">Shopify redesign checklist</a>.</p>
 <div class="actions"><a class="btn" href="/book/" data-book>Open the book</a><a class="tlink dark" href="/guides/">All guides</a></div>
 <div class="related"><a href="/guides/one-hour-ecommerce-ux-audit/" aria-hidden="true" tabindex="-1">{book("UX audit", cls="sm")}</a><div><span class="micro muted">Also free</span><b>One hour ecommerce UX audit</b><p>Find the friction in your store in one focused hour.</p><a class="tlink dark" href="/guides/one-hour-ecommerce-ux-audit/">Read the guide</a></div></div></div>

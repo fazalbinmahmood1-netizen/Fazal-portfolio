@@ -3,7 +3,7 @@ import os, re, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_v2 as B, book_art
 from build_v2 import e
-BV = "2"
+BV = "3"
 TITLE = "Websites That Sell"
 PROOF = {"proven": "Strong proof", "good": "Good sign", "weak": "One test only", "rule": "Working rule", "mine": "My clients"}
 SAID = book_art.build(os.path.join(B.ROOT, "assets", "book"))
@@ -24,6 +24,7 @@ def parse():
         elif ln.startswith("@ "): idea["src"].append(ln[2:].split(" | "))
         else: idea["body"].append(ln)
     return ch
+SOURCES = False  # the source lines stay in book.txt for our own fact checks, they are not printed
 PDF = False  # tools/book_pdf.py sets this: the same pages, made to work on paper
 def fld(k, label, v, unit="", step="any"):
     if PDF: return f'<label><span>{label}</span><b class="bk-box"></b>{f"<i>{unit}</i>" if unit else ""}</label>'
@@ -97,7 +98,7 @@ def pages():
         add("pg-open", f'<p class="bk-n">Chapter {i}</p><h2>{e(c["t"])}</h2><p class="bk-line">{e(c["line"])}</p>{art(c["art"], c["t"])}{qz}', f"ch-{i}", name)
         for d in c["ideas"]:
             pic = "" if d["art"] == "results" else art(d["art"], d["t"])
-            src = f'<p class="bk-src">{"Sources" if len(d["src"]) > 1 else "Source"}: ' + ". ".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in d["src"]) + "</p>" if d["src"] else ""
+            src = f'<p class="bk-src">{"Sources" if len(d["src"]) > 1 else "Source"}: ' + ". ".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in d["src"]) + "</p>" if d["src"] and SOURCES else ""
             tip = f'<p class="bk-tip"><b>Try this</b>{rich(d["tip"])}</p>' if d["tip"] else ""
             add("", f'<p class="bk-proof p-{d["proof"]}">{PROOF[d["proof"]]}</p><h3 class="bk-h">{e(d["t"])}</h3>{pic}{body_html(d["body"])}{tip}{src}', "", name)
         todo = "".join("<li><label>" + (BOX if PDF else f'<input type="checkbox" data-k="{i}-{j}">') + f"<span>{e(x)}</span></label></li>" for j, x in enumerate(c["todo"]))
@@ -107,16 +108,16 @@ def pages():
         add("pg-score", f'<h2>Your store score</h2><p class="bk-ss">Count your ticks for each chapter and write them here.</p><ul class="bk-sp">{rows}<li class="tot"><span>All together</span><b class="bk-box"></b><em>of {sum(len(c["todo"]) for c in ch)}</em></li></ul><p class="bk-sw"><b>Start with the chapter where you ticked the least.</b> Do its open boxes first. Then look at your numbers again next month.</p>', "score")
     else: add("pg-score", '<h2>Your store score</h2><div class="bk-score"><p class="bk-ss">Tick the boxes at the end of each chapter. This page adds them up and shows you which chapter to start with.</p></div>', "score")
     aud = '<p class="bk-note">fazalbinmahmood.com/free-audit</p>' if PDF else ""
-    add("pg-end", f'<h2>Now go and fix one thing</h2>{art("signature", "Now go build")}<p>Do not try to do all of it. Pick the chapter that hurts the most, do its short list, and look at your numbers again next month.</p><p>Want a second pair of eyes? Send me your website. I will show you what I would fix first. It is free.</p><p><a class="btn" href="/free-audit/">Get my free audit</a></p>{aud}<p class="bk-note">Facts and links were checked in December 2026. Rules and tools change, so check the source before a big decision. Every store is different.</p>', "end")
+    add("pg-end", f'<h2>Now go and fix one thing</h2>{art("signature", "Now go build")}<p>Do not try to do all of it. Pick the chapter that hurts the most, do its short list, and look at your numbers again next month.</p><p>Want a second pair of eyes? Send me your website. I will show you what I would fix first. It is free.</p><p><a class="btn" href="/free-audit/">Get my free audit</a></p>{aud}<p class="bk-note">Facts were checked in December 2026. Rules and tools change, so check again before a big decision. Every store is different.</p>', "end")
     return ch, pg, ideas
 def build():
     ch, pg, ideas = pages()
-    desc = f"Free book by Fazal bin Mahmood on websites that sell: design, product pages, pricing, checkout, funnels, heatmaps and SEO. {ideas} ideas with sources, calculators and a store score."
+    desc = f"Free book by Fazal bin Mahmood on websites that sell: design, product pages, pricing, checkout, funnels, heatmaps and SEO. {ideas} ideas with drawings, calculators and a store score."
     title = "Websites That Sell | Free Ecommerce Design, CRO & SEO Book"
     n = len(pg)
     body = f'''<section class="band bk-hero" aria-labelledby="h1"><div class="wrap"><a class="bk-cover" href="#start" data-book aria-label="Open the book">{B.book("Websites that sell").replace(' loading="lazy"', ' fetchpriority="high"')}</a>
 <div><p class="eyebrow">Free book. No sign up.</p><h1 id="h1" class="display">Websites<br><span class="a">that sell</span></h1>
-<p class="bk-lead">What really works in store design, conversion, funnels and SEO. {ideas} small ideas with simple drawings, calculators for your own numbers, and the source where there is a study behind it.</p>
+<p class="bk-lead">What really works in store design, conversion, funnels and SEO. {ideas} small ideas with simple drawings and calculators for your own numbers.</p>
 <div class="actions"><a class="btn" href="#start" data-book>Open the book</a><a class="tlink" href="#contents">Read it as a page</a></div>
 <p class="bk-meta">{len(ch)} chapters. {n} short pages. Written by Fazal bin Mahmood.</p></div></div></section>
 <div id="book" class="bk-flat" data-cover="/assets/book-cover.webp?v={BV}">{"".join(pg)}</div>'''

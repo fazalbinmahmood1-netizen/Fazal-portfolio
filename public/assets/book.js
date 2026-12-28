@@ -2,7 +2,7 @@
 (()=>{const d=document,Q=(s,r=d)=>r.querySelector(s),LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)');let P=null,cover='',load=null,R=null,from=null;
 const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
-function css(){if(Q('link[href*="/assets/book.css"]'))return Promise.resolve();return new Promise(r=>{const l=d.createElement('link');l.rel='stylesheet';l.href='/assets/book.css?v=2';l.onload=l.onerror=r;d.head.append(l)})}
+function css(){if(Q('link[href*="/assets/book.css"]'))return Promise.resolve();return new Promise(r=>{const l=d.createElement('link');l.rel='stylesheet';l.href='/assets/book.css?v=3';l.onload=l.onerror=r;d.head.append(l)})}
 function get(){return load||(load=(async()=>{let b=Q('#book');const c=css();if(!b){const r=await fetch('/book/');if(!r.ok)throw 0;b=new DOMParser().parseFromString(await r.text(),'text/html').querySelector('#book')}
 cover=b.dataset.cover;P=[...b.children].map(x=>d.importNode(x,true));const i=new Image;i.src=cover;await Promise.all([c,i.decode().catch(()=>0)])})().catch(e=>{load=null;throw e}))}
 const total=()=>P.length;let i=0,one=false,busy=false,w=0,h=0;const fit={};
@@ -31,8 +31,10 @@ else if(n<0||n>last())p.classList.add('none');else if(n>total()){p.classList.add
 else{const a=P[n-1].cloneNode(true);p.dataset.n=n;a.removeAttribute('id');a.querySelectorAll('img').forEach(m=>m.loading='eager');hyd(a);p.append(a)}return p}
 const last=()=>one?total()+1:total()+1+(total()%2?0:1);
 function size(p,again){const n=p.dataset.n;if(!n)return;const g=p.firstChild,b=Q('.pgi',g),key=n+'|'+w+'|'+h+'|'+(Q('.bk-q.done',g)?1:0);if(again)delete fit[key];const base=one?17:Math.min(19,Math.max(15.5,h/41));
-if(!fit[key]){let f=base,min=one?16:15,a=1;g.style.setProperty('--fs',f+'px');while(f>min&&b.scrollHeight>b.clientHeight+1){f-=.5;g.style.setProperty('--fs',f+'px')}while(a>.62&&b.scrollHeight>b.clientHeight+1){a-=.06;g.style.setProperty('--a',a)}if(b.scrollHeight>b.clientHeight+1&&one){a=1}fit[key]=[f,a]}
-g.style.setProperty('--fs',fit[key][0]+'px');g.style.setProperty('--a',fit[key][1]);const m=()=>b.classList.toggle('bk-more',b.scrollHeight-b.clientHeight-b.scrollTop>6);b.tabIndex=b.scrollHeight>b.clientHeight+1?0:-1;b.onscroll=m;m()}
+/* make the page fit its sheet so nothing scrolls: smaller type, then a smaller drawing, then tighter spacing, then the last steps of both */
+const ov=()=>b.scrollHeight>b.clientHeight+1,set=(f,a,t)=>{g.style.setProperty('--fs',f+'px');g.style.setProperty('--a',a);g.classList.toggle('tight',!!t)};b.classList.remove('fits');
+const run=()=>{let f=base,a=1,t=0;const lo=one?16:15;set(f,a,t);while(ov()&&f>lo){f-=.5;set(f,a,t)}while(ov()&&a>.7){a-=.05;set(f,a,t)}if(ov()){t=1;set(f,a,t)}while(ov()&&f>14.5){f-=.25;set(f,a,t)}while(ov()&&a>.56){a-=.04;set(f,a,t)}while(ov()&&f>13){f-=.25;set(f,a,t)}while(ov()&&a>.42){a-=.04;set(f,a,t)}return[f,a,t]};
+if(!fit[key])fit[key]=run();set(...fit[key]);if(ov())fit[key]=run();const more=ov(),m=()=>b.classList.toggle('bk-more',b.scrollHeight-b.clientHeight-b.scrollTop>6);b.classList.toggle('fits',!more);b.tabIndex=more?0:-1;b.onscroll=m;m()}
 function put(par,...ps){ps.forEach(p=>{par.append(p);size(p)})}
 const norm=n=>one?n:(n<1?0:n%2?n:n-1),max=()=>one?total()+1:norm(total()+1);
 const sides=n=>n===0?[-1,0]:[n,n+1];
@@ -57,13 +59,14 @@ r.addEventListener('click',e=>{const a=e.target.closest('a'),b=e.target.closest(
 else if(a){const u=a.getAttribute('href');if(u[0]==='#'){e.preventDefault();go(find(u))}}else if(i===0&&e.target.closest('.bkp'))step(true)});
 R.g.addEventListener('input',()=>go(+R.g.value,true));
 let x=0,y=0,id=null;R.s.addEventListener('touchstart',e=>{id=e.touches.length===1&&!e.target.closest('input,.bk-calc');x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+R.s.addEventListener('touchmove',e=>{if(e.cancelable&&e.touches.length===1&&!(window.visualViewport&&visualViewport.scale>1.05)&&!e.target.closest('input,.pgi:not(.fits)'))e.preventDefault()},{passive:false});
 R.s.addEventListener('touchend',e=>{if(!id||(window.visualViewport&&visualViewport.scale>1.05))return;const c=e.changedTouches[0],a=c.clientX-x,b=c.clientY-y;if(Math.abs(a)>45&&Math.abs(a)>Math.abs(b)*1.6)step(a<0)},{passive:true})}
 function drop(){if(!R)return;const r=R;R=null;r.off.forEach(x=>x.inert=false);d.documentElement.style.overflow=r.ov;r.r.classList.remove('on');setTimeout(()=>r.r.remove(),260);if(from&&from.focus)from.focus({preventScroll:true})}
 function shut(){if(history.state&&history.state.bk)history.back();else drop()}
 addEventListener('popstate',drop);let rt;const typing=()=>R&&d.activeElement&&d.activeElement.matches('.bkr input[data-i]');addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(R&&!busy&&!typing())lay()},150)});
 const scope=()=>R?R.b:Q('#book');
 d.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const t=ticks();t[k]=e.target.checked?1:0;LS.set('bk-ticks',JSON.stringify(t));const s=scope();if(s)score(s)});
-d.addEventListener('input',e=>{const n=e.target;if(!n.dataset||!n.dataset.i)return;const v=jget('bk-vals'),c=n.closest('.bk-calc');v[n.dataset.i]=n.value;if(c.dataset.calc==='keep'){const g=k=>Math.max(0,parseFloat(Q('[data-i="'+k+'"]',c).value)||0);v.keep_=Math.round((g('p')-g('c')-g('s')-g('f'))*100)/100}LS.set('bk-vals',JSON.stringify(v));const s=scope();if(s)calc(s)});
+d.addEventListener('input',e=>{const n=e.target;if(!n.dataset||!n.dataset.i)return;const v=jget('bk-vals'),c=n.closest('.bk-calc');v[n.dataset.i]=n.value;if(c.dataset.calc==='keep'){const g=k=>Math.max(0,parseFloat(Q('[data-i="'+k+'"]',c).value)||0);v.keep_=Math.round((g('p')-g('c')-g('s')-g('f'))*100)/100}LS.set('bk-vals',JSON.stringify(v));const s=scope();if(s)calc(s);if(R){const p=n.closest('.bkp');if(p)size(p)}});
 d.addEventListener('focusout',e=>{if(R&&e.target.matches&&e.target.matches('.bkr input[data-i]'))setTimeout(()=>{if(R&&!busy&&!typing()&&(R.s.clientWidth!==R.lw||R.s.clientHeight!==R.lh))lay()},250)});
 d.addEventListener('click',e=>{const b=e.target.closest('.bk-q button');if(!b)return;const x=b.closest('.bk-q'),q=jget('bk-quiz');if(q[x.dataset.q])return;q[x.dataset.q]=b.dataset.v;LS.set('bk-quiz',JSON.stringify(q));const s=scope();if(s){quiz(s);score(s)}if(R){const p=x.closest('.bkp');if(p)size(p,1)}});
 if(Q('#book'))hyd(Q('#book'));

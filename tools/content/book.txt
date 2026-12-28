@@ -60,7 +60,7 @@ So people do scroll. But every screen down gets less attention than the one befo
 ? A red buy button sells more than a green one | myth | A study of more than 6,700 store experiments included 81 color tests. On average they moved revenue by 0.0%. What gets noticed is contrast with the rest of the page.
 ## Red does not beat green | proven | apples
 You may know the story of the red button that beat the green one. Those were clicks, not sales. Critics say the page around it was mostly green, so red was the odd one out.
-A later study looked at more than 6,700 experiments on online stores and travel sites. The 81 color tests in it moved revenue by 0.0% on average. (The authors sold testing software, and PwC checked the method.)
+A later study looked at more than 6,700 experiments on online stores and travel sites. The 81 color tests in it moved revenue by 0.0% on average. (The authors sold testing software, and an outside firm checked the method.)
 Color does not sell by itself. **Contrast** gets noticed.
 > Stop testing button colors. Test your offer.
 @ Browne and Swarbrick Jones, 2017 | https://www.gwern.net/doc/economics/advertising/2017-browne.pdf
@@ -252,7 +252,7 @@ A date is better than a speed. "Arrives Tuesday, June 9" makes nobody do math.
 @ Baymard Institute, product pages, 2026 | https://baymard.com/blog/current-state-ecommerce-product-page-ux
 @ Baymard Institute, checkout, 2026 | https://baymard.com/blog/current-state-of-checkout-ux
 ## Remove boxes, not steps | good | hurdles
-The number of boxes matters more than the number of steps. The average US checkout asks for almost 15 fields. Researchers at Baymard say 7 or 8 can be enough.
+The number of boxes matters more than the number of steps. The average US checkout asks for almost 15 fields. Researchers say 7 or 8 can be enough.
 Use one box for the full name. Hide the second address line behind a small link. Keep billing the same as shipping unless people change it.
 And let guests in. In a US survey, 18% of people who left a checkout said the store wanted them to make an account. Make "Continue as guest" a real button, and offer the account after they pay.
 > Count the boxes in your checkout. Remove three.
