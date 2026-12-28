@@ -335,6 +335,9 @@ def service_page(slug, h1, trail, lead, main, faq, projects, helpful):
     if has_table and slug in ("shopify-redesign", "agency-partnerships"): price = secs.pop(next(k for k, (h, _) in enumerate(secs) if "prices" in h.lower()))
     secs = [x for x in secs if not x[0].startswith("Results from")]  # the same numbers are on the project cards
     won = {x[0] for x in RESULTS}; merged = sum(p in won for p in projects) >= 2
+    if merged:  # only projects with a confirmed result under this heading, the others stay linked below
+        helpful = helpful + [f'<a href="/projects/{p}/">{e(pname(p))} project</a>' for p in projects if p not in won]
+        projects = [p for p in projects if p in won] + [x[0] for x in RESULTS if x[0] and x[0] not in projects]
     def body_of(x):
         x = x.replace("<ul>", '<ul class="sv-list">')
         hs = re.split(r"<h3>(.*?)</h3>", x)
