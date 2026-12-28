@@ -78,3 +78,13 @@ Key facts:
 
 - [Blog](https://fazalbinmahmood.com/blog/)
 - [Sitemap](https://fazalbinmahmood.com/sitemap.xml)
+
+## Free tools
+
+- [Free ecommerce calculators](https://fazalbinmahmood.com/tools/): six calculators from the book Websites That Sell
+- [Break even ROAS calculator](https://fazalbinmahmood.com/tools/break-even-roas-calculator/): What one order really leaves you, and the ROAS your ads must beat.
+- [Max CPC calculator](https://fazalbinmahmood.com/tools/max-cpc-calculator/): The most you can pay for one click before your ads lose money.
+- [Discount break even calculator](https://fazalbinmahmood.com/tools/discount-break-even-calculator/): How many more orders a discount needs to earn the same money.
+- [Ecommerce funnel calculator](https://fazalbinmahmood.com/tools/ecommerce-funnel-calculator/): Find the step of your store that loses the most buyers.
+- [A/B test sample size calculator](https://fazalbinmahmood.com/tools/ab-test-sample-size-calculator/): How many visitors and months a test needs before it proves anything.
+- [Customer lifetime value calculator](https://fazalbinmahmood.com/tools/customer-lifetime-value-calculator/): What a new customer is worth in the first year.

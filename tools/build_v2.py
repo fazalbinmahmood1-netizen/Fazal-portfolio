@@ -110,7 +110,7 @@ def header(cur=""):
 <a class="topbar" href="/free-audit/"><span>Get a free 15 minute website audit<span class="hide-tb"> and find what stops visitors from buying</span>. <span class="nw">Online, no obligation.</span></span><span class="chip">Claim my free audit</span></a>
 <div class="nav"><a class="logo" href="/" aria-label="Fazal bin Mahmood home"><img src="/assets/fazal-signature.webp" width="1042" height="237" alt="Fazal bin Mahmood"></a>
 <div class="nav-right"><nav aria-label="Main"><ul class="menu">
-<li><button type="button" aria-haspopup="true" aria-expanded="false">What I Do {CARET}</button><div class="drop">{a("/services/", "Services")}{a("/free-audit/", "Free Audit")}{a("/guides/", "Guides")}{a("/projects/", "Projects")}<a class="ext" href="https://xylosolutions.com/">Xylo Solutions</a></div></li>
+<li><button type="button" aria-haspopup="true" aria-expanded="false">What I Do {CARET}</button><div class="drop">{a("/services/", "Services")}{a("/free-audit/", "Free Audit")}{a("/guides/", "Guides")}{a("/tools/", "Free Tools")}{a("/projects/", "Projects")}<a class="ext" href="https://xylosolutions.com/">Xylo Solutions</a></div></li>
 <li><button type="button" aria-haspopup="true" aria-expanded="false">About {CARET}</button><div class="drop">{a("/about/", "My Story")}{a("/reviews/", "Reviews")}{a("/blog/", "Blog")}</div></li>
 <li>{a("/services/", "Services")}</li>
 <li>{a("/free-audit/", "Free Audit", "hot")}</li>
@@ -126,7 +126,7 @@ def footer():
 <form class="f-form" action="/contact/" method="get"><label class="sr" for="f-site">Your website address</label><input id="f-site" name="website" type="text" inputmode="url" placeholder="yourwebsite.com" autocomplete="url"><button type="submit">Get my free audit</button></form>
 <div class="f-dir">
 <div><h2>Services</h2><ul>{li([("Web Development", "/services/web-development/"), ("Shopify Development", "/services/shopify-development/"), ("Website Design", "/services/web-design/"), ("Meta Ads", "/services/meta-ads/"), ("SEO", "/services/seo/"), ("All services", "/services/")])}</ul></div>
-<div><h2>Explore</h2><ul>{li([("Free Audit", "/free-audit/"), ("Projects", "/projects/"), ("Guides", "/guides/"), ("Blog", "/blog/"), ("Reviews", "/reviews/")])}</ul></div>
+<div><h2>Explore</h2><ul>{li([("Free Audit", "/free-audit/"), ("Projects", "/projects/"), ("Guides", "/guides/"), ("Free Tools", "/tools/"), ("Free Book", "/book/"), ("Blog", "/blog/"), ("Reviews", "/reviews/")])}</ul></div>
 <div><h2>About</h2><ul>{li([("My Story", "/about/"), ("Work with me", "/contact/"), ("Xylo Solutions", "https://xylosolutions.com/"), ("Agency partners", "/services/agency-partnerships/")])}</ul></div>
 <div><h2>Connect</h2><div class="social">{soc}</div><p>Email <a href="mailto:info@xylosolutions.com">info@xylosolutions.com</a></p></div>
 </div>
@@ -223,7 +223,7 @@ def result_box(slug):
     return ""
 
 BOOKS = {"Websites that sell": "websites-that-sell", "Redesign checklist": "redesign-checklist", "Speed checklist": "speed-checklist", "UX audit": "ux-audit"}
-BOOKJS = '<script src="/assets/book.js?v=3" defer></script>'  # opens /book/ as a book over the page
+BOOKJS = '<script src="/assets/book.js?v=3" defer></script><script src="/assets/lead.js?v=1" defer></script>'  # opens /book/ as a book over the page
 def book(title, cls=""):
     """The 3D booklet with Fazal on the cover, rendered in Blender."""
     b = f"/assets/booklet-{BOOKS[title]}"

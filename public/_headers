@@ -9,3 +9,7 @@ https://:version.:project.pages.dev/*
 # Same browser caching for assets as the old host (1 day).
 /assets/*
   Cache-Control: public, max-age=86400
+
+# The PDF of the book is given for an email address. Keep the file out of search results.
+/downloads/*
+  X-Robots-Tag: noindex

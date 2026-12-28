@@ -108,8 +108,14 @@ def pages():
         add("pg-score", f'<h2>Your store score</h2><p class="bk-ss">Count your ticks for each chapter and write them here.</p><ul class="bk-sp">{rows}<li class="tot"><span>All together</span><b class="bk-box"></b><em>of {sum(len(c["todo"]) for c in ch)}</em></li></ul><p class="bk-sw"><b>Start with the chapter where you ticked the least.</b> Do its open boxes first. Then look at your numbers again next month.</p>', "score")
     else: add("pg-score", '<h2>Your store score</h2><div class="bk-score"><p class="bk-ss">Tick the boxes at the end of each chapter. This page adds them up and shows you which chapter to start with.</p></div>', "score")
     aud = '<p class="bk-note">fazalbinmahmood.com/free-audit</p>' if PDF else ""
-    add("pg-end", f'<h2>Now go and fix one thing</h2>{art("signature", "Now go build")}<p>Do not try to do all of it. Pick the chapter that hurts the most, do its short list, and look at your numbers again next month.</p><p>Want a second pair of eyes? Send me your website. I will show you what I would fix first. It is free.</p><p><a class="btn" href="/free-audit/">Get my free audit</a></p>{aud}<p class="bk-note">Facts were checked in December 2026. Rules and tools change, so check again before a big decision. Every store is different.</p>', "end")
+    pdf = "" if PDF else '<p class="bk-note"><a href="/book/#pdf" data-pdf>Get this book as a PDF</a></p>'
+    add("pg-end", f'<h2>Now go and fix one thing</h2>{art("signature", "Now go build")}<p>Do not try to do all of it. Pick the chapter that hurts the most, do its short list, and look at your numbers again next month.</p><p>Want a second pair of eyes? Send me your website. I will show you what I would fix first. It is free.</p><p><a class="btn" href="/free-audit/">Get my free audit</a></p>{aud}{pdf}<p class="bk-note">Facts were checked in December 2026. Rules and tools change, so check again before a big decision. Every store is different.</p>', "end")
     return ch, pg, ideas
+PDFBAND = '''<section id="pdf" class="ld-band slim" aria-labelledby="pdfh"><div class="wrap ld-grid"><div class="ld-copy"><p class="eyebrow">Free PDF</p><h2 id="pdfh">Take the book with you</h2><p>The whole book as a PDF, with worksheets for your own numbers and a score sheet for your store.</p></div>
+<form class="ld-form" action="/api/book" method="post" novalidate><label class="sr" for="ld-s0">Your email address</label>
+<div class="ld-row"><input id="ld-s0" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@yourstore.com" required><button type="submit">Get the PDF</button></div>
+<input class="ld-hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="ld-err" role="alert" hidden></p><p class="ld-fine">It downloads right away. I may email you about the book and my work. No spam. <a href="/privacy/">Privacy</a></p></form></div></section>'''
 def build():
     ch, pg, ideas = pages()
     desc = f"Free book by Fazal bin Mahmood on websites that sell: design, product pages, pricing, checkout, funnels, heatmaps and SEO. {ideas} ideas with drawings, calculators and a store score."
@@ -118,13 +124,14 @@ def build():
     body = f'''<section class="band bk-hero" aria-labelledby="h1"><div class="wrap"><a class="bk-cover" href="#start" data-book aria-label="Open the book">{B.book("Websites that sell").replace(' loading="lazy"', ' fetchpriority="high"')}</a>
 <div><p class="eyebrow">Free book. No sign up.</p><h1 id="h1" class="display">Websites<br><span class="a">that sell</span></h1>
 <p class="bk-lead">What really works in store design, conversion, funnels and SEO. {ideas} small ideas with simple drawings and calculators for your own numbers.</p>
-<div class="actions"><a class="btn" href="#start" data-book>Open the book</a><a class="tlink" href="#contents">Read it as a page</a></div>
+<div class="actions"><a class="btn" href="#start" data-book>Open the book</a><a class="tlink" href="#contents">Read it as a page</a><a class="tlink" href="#pdf" data-pdf>Get the PDF</a></div>
 <p class="bk-meta">{len(ch)} chapters. {n} short pages. Written by Fazal bin Mahmood.</p></div></div></section>
+{PDFBAND}
 <div id="book" class="bk-flat" data-cover="/assets/book-cover.webp?v={BV}">{"".join(pg)}</div>'''
     hp = [{"@type": "Chapter", "position": i, "name": c["t"], "description": c["line"], "url": f"{B.SITE}/book/#ch-{i}"} for i, c in enumerate(ch, 1)]
     bk = {"@type": "Book", "@id": f"{B.SITE}/book/#book", "name": TITLE, "url": f"{B.SITE}/book/", "description": desc, "bookFormat": "https://schema.org/EBook", "numberOfPages": n, "inLanguage": "en", "isAccessibleForFree": True, "datePublished": "2026-12-28",
           "author": {"@id": f"{B.SITE}/#person"}, "image": f"{B.SITE}/assets/booklet-websites-that-sell.webp", "about": ["Ecommerce website design", "Conversion rate optimization", "Sales funnels", "Ecommerce SEO"], "hasPart": hp}
     ld = B.schema("/book/", title, desc, "WebPage", [bk], [("Home", "/"), ("Guides", "/guides/"), (TITLE, "/book/")])
-    out = B.head("/book/", title, desc, ld, og="/assets/booklet-websites-that-sell.webp", ogalt="Websites That Sell, a free book by Fazal bin Mahmood", extra_css=f'<link rel="stylesheet" href="/assets/book.css?v={BV}">') + "\n<body>\n" + B.header("/guides/") + f'\n<main id="main">\n{body}\n</main>\n' + B.footer() + f'<script src="/assets/book.js?v={BV}" defer></script>\n</body></html>\n'
+    out = B.head("/book/", title, desc, ld, og="/assets/booklet-websites-that-sell.webp", ogalt="Websites That Sell, a free book by Fazal bin Mahmood", extra_css=f'<link rel="stylesheet" href="/assets/book.css?v={BV}"><link rel="stylesheet" href="/assets/lead.css?v=1">') + "\n<body>\n" + B.header("/guides/") + f'\n<main id="main">\n{body}\n</main>\n' + B.footer() + f'<script src="/assets/book.js?v={BV}" defer></script><script src="/assets/lead.js?v=1" defer></script>\n</body></html>\n'
     B.write("/book/", out); print("pages", n, "ideas", ideas)
 if __name__ == "__main__": build()
