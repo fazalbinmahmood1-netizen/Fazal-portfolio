@@ -1,31 +1,30 @@
 # Know your numbers | A pretty website that loses money is still losing money. Start with the math. | money
+? A 20% discount needs about 20% more orders to earn the same money | myth | With the numbers in this chapter it needs 67% more. A discount is paid from your profit, not from your price.
 ## Three dials control every sale | rule | dials
 Every online store runs on three dials. How many people visit. How many of them buy. How much each one spends.
 Sales = visitors x conversion rate x order value.
 Turn one dial up by 10% and sales go up by 10%. Turn all three up by 10% and sales go up by 33%. Small moves multiply.
 > Write your three numbers on paper before you touch the design.
 ## Find what one order really leaves you | rule | order80
-Say an order is worth $80. The product costs $24. Shipping and packing cost $10. The payment fee is about $2.62. Returns cost you about $3.38 per order on average.
-You keep $40. I call it your **keep number**. It pays for ads, salaries, rent and profit.
-Most owners look at the $80. Ads must be judged on the $40.
-> Work out the keep number for your three best sellers.
+Say an order is worth $80. The product costs $24. Shipping and packing cost $10. Payment fees and returns take about $6.
+You keep $40. I call it your **keep number**. Most owners look at the $80. Ads must be judged on the $40.
+!keep
 ## Know the most you can pay for a click | rule | click
-If 2 out of 100 visitors buy, and each order leaves you $40, then 100 visitors are worth $80. One visitor is worth 80 cents.
-Pay more than 80 cents per click and you lose money on the first order.
-Now improve the page so 3 out of 100 buy. The same visitor is worth $1.20. This is why the website comes before the ads.
-> Conversion rate x keep number = your maximum price per click.
+If 2 out of 100 visitors buy, and each order leaves you $40, one visitor is worth 80 cents. Pay more than that for a click and you lose money on the first order.
+Make the page better so 3 out of 100 buy, and the same visitor is worth $1.20. This is why the website comes before the ads.
+!click
 ## A 20% discount can need 67% more orders | rule | discount
-Take 20% off that $80 order. To keep it simple, leave the other costs the same. The price drops by $16, and all of it comes out of your keep number. You now keep $24, not $40.
-To earn the same money, you need 67% more orders. With a 10% discount you still need 25% more.
+Take 20% off that $80 order. The price drops by $16, and all of it comes out of your keep number. You now keep $24, not $40.
 Discounts can work. But they are paid from profit, not from price.
-> Before any sale, divide your old keep number by the new one.
+!discount
 = Sales come from three dials: visitors, conversion rate and order value.
 = Judge ads on what you keep, not on what you sell.
 = A better page raises the price you can afford for every click.
-+ Calculate the keep number for your best seller
-+ Calculate your maximum price per click
-+ Check if your last discount earned or lost money
-# Win the first screen | The hero has one job. Tell the right person they are in the right place. | hero
++ I know what my best seller leaves me after all costs
++ I know the most I can pay for one click
++ I checked if my last discount earned or lost money
+# Win the first screen | The first screen has one job. Tell the right person they are in the right place. | hero
+? People do not scroll, so everything important must fit on the first screen | myth | People do scroll. But in an eye tracking study, 57% of viewing time went to the first screen, so your promise and best proof belong there.
 ## Pick the hero that fits your business | rule | heroes
 There is no best hero for everyone. The right one depends on what you sell.
 W: One big mood picture for every kind of store
@@ -36,95 +35,53 @@ B: Luxury: one large picture and very few words
 ## Say what it is before you say how it feels | rule | tent
 A truck cover company had a beautiful adventure video on its homepage. In user tests, people asked if the site sold outdoor trips or truck covers.
 They changed it to a video of the product and a plain sentence about it. An agency reported 26% more conversions. It is one case, and more than one thing changed, so take the lesson and not the number.
-> Show your first screen to a stranger for five seconds. Ask what you sell.
+> Show a stranger the page your ad opens, for five seconds. Ask what you sell.
 @ Conversion Rate Experts, Diamondback Covers case | https://conversion-rate-experts.com/diamondback-covers-new-homepage-hero-video-win-report/
-## Slide two is where messages go to die | weak | slider
-On one university homepage with almost 3.8 million visits, about 1 in 100 people clicked the slider. Of those clicks, 89% went to the first slide.
-A slider often means the team could not agree on one message. The visitor pays for it.
-If you must keep one, never let it move by itself on a phone. There is no mouse, so the page cannot know that somebody is still reading.
-> Pick your strongest message. Give the others their own section lower down.
-@ Erik Runyon, 2013 | https://erikrunyon.com/2013/07/carousel-interaction-stats/
-@ Baymard Institute | https://baymard.com/blog/homepage-carousel
+## Simple words win | good | simple
+The headline is the first thing people read. So we try to make it clever.
+Researchers looked at more than 31,000 headline tests at two big news sites. The versions with common words and easy sentences got more clicks.
+Then they asked 249 professional writers to choose. The writers showed no preference for the simple one. Ordinary readers did.
+So you are a bad judge of your own headline. So am I. And this was news and clicks, not stores and orders, so test it on a stranger.
+> Rewrite your headline with words a 12 year old uses. Ask a stranger which one is clearer.
+@ Shulman, Markowitz and Rogers, Science Advances, 2024 | https://doi.org/10.1126/sciadv.adn2555
 ## People scroll, but attention fades | good | candle
 In an eye tracking study on desktop screens, 57% of viewing time was spent on the first screen. In 2010 it was 80%.
 So people do scroll. But every screen down gets less attention than the one before it.
-Put your promise and your best proof at the top. Put the details below for the people who want them.
 > If a visitor only saw your first two screens, would they know why to buy?
 @ Nielsen Norman Group, 2018, 120 people | https://www.nngroup.com/articles/scrolling-and-attention/
 = Match the hero to the type of business.
 = Say what you sell in plain words.
-= One strong message beats five rotating ones.
-+ Do the five second test with a stranger
-+ Replace the slider with one message
-+ Check your first screen on a real phone
-# Use color like a system | There is no magic color. There is only a color with a job. | paint
+= The first screen gets most of the attention. Use it.
++ A stranger can say what I sell after five seconds on my ad page
++ My headline uses words a 12 year old would use
++ My promise and best proof are on the first two screens
++ I checked my first screen on a real phone
+# Design that looks expensive | Premium is not more decoration. It is fewer mistakes. | expensive
+? A red buy button sells more than a green one | myth | A study of more than 6,700 store experiments included 81 color tests. On average they moved revenue by 0.0%. What gets noticed is contrast with the rest of the page.
 ## Red does not beat green | proven | apples
-You may know the story of the red button that got 21% more clicks. Those were clicks, not sales. Critics say the page around it was mostly green, so red was the odd one out.
-A later study looked at more than 6,700 experiments on online stores and travel sites. Color changes moved revenue by 0.0% on average. (The authors sold testing software, and PwC checked the method.)
+You may know the story of the red button that beat the green one. Those were clicks, not sales. Critics say the page around it was mostly green, so red was the odd one out.
+A later study looked at more than 6,700 experiments on online stores and travel sites. The 81 color tests in it moved revenue by 0.0% on average. (The authors sold testing software, and PwC checked the method.)
 Color does not sell by itself. **Contrast** gets noticed.
 > Stop testing button colors. Test your offer.
 @ Browne and Swarbrick Jones, 2017 | https://www.gwern.net/doc/economics/advertising/2017-browne.pdf
-## Give every color one job | rule | pots
+## Give one color one job | rule | pots
 You need six colors, and five of them should be quiet. Page, surface, main text, soft text and lines.
-The sixth is your action color. Use it only for things people can press. If it is also on icons, headings and backgrounds, it stops meaning anything.
-I call this the **one loud color** rule.
-> List everything on your page in the action color. If you cannot click it, change it.
-## Check the text on your button | proven | squint
-Good contrast is a number, not an opinion. Normal text needs at least 4.5 to 1. Large text needs 3 to 1.
-White text on a honey gold button only reaches about 1.6 to 1. Dark text on the same button passes easily.
-Bright brand colors usually need dark text. Many beautiful stores get this wrong on the most important button they have.
-> Search for a free contrast checker and test your main button today.
+The sixth is your action color. Use it only for things people can press. I call this the **one loud color** rule.
+Then check that people can read it. Normal text needs a contrast of at least 4.5 to 1. White text on a honey gold button only reaches about 1.6 to 1. Dark text on the same button passes easily.
+> List everything in your action color. If you cannot click it, change it.
 @ W3C, WCAG 2.2 | https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
-## Fewer colors, calmer page | good | calm
-In a study with 119 real company websites, people liked the pages that were simple and felt familiar. Pages that were very busy or very unusual scored lower.
-This was about liking a page, not buying from it. But nobody buys from a page they left.
-> Count the colors on your homepage. Then remove two.
-@ Tuch and others, Google Research, 2012 | https://research.google/pubs/the-role-of-visual-complexity-and-prototypicality-regarding-first-impression-of-websites-working-towards-understanding-aesthetic-judgments/
-= No color wins everywhere. Contrast with the page is what matters.
-= Five quiet colors and one loud one.
-= Test your button text for contrast.
-+ Remove the action color from everything that is not clickable
-+ Check the contrast of your main button
-+ Delete two colors from your homepage
-# Make people read in the right order | Hierarchy is deciding what gets seen first. If you do not decide, nobody will. | order
 ## One loud, a few medium, the rest quiet | rule | blur
 Every screen needs one thing people see first. Then two or three things they see second. Everything else can wait.
 When everything is bold, nothing is bold.
 Try the **blur test**. Take a screenshot, blur it, and look at it. The shape you still see is what your visitor sees first. If it is not your product or your button, change the size or the contrast.
 > Blur a screenshot of your product page right now.
-## The F pattern is a warning | good | fpattern
-Many people say you should design for the F pattern, because eyes move in the shape of an F.
-The researchers who found it say something else. People read in an F when a page gives them nothing better to follow. It is a sign of a wall of text.
-The better way to scan is from heading to heading. So give them headings worth reading.
-> Delete all the body text in your head. Do the headings still sell?
-@ Nielsen Norman Group | https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/
-@ Scanning patterns | https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/
-## Use a ladder of sizes, not random ones | rule | ladder
-Pick one size for normal text. Multiply it by the same number each time to get the bigger ones.
-Start at 18 and multiply by 1.25. You get 18, 23, 28, 35, 44 and 55. Use only those.
-W: 15, 17, 19, 22, 26, 31 and 40 on one page
-B: Three sizes on a screen, all from the same ladder
-Two font families are enough. One with character for headings, one that is easy to read for everything else.
-## Make the text bigger than you think | good | arm
-Normal text should be at least 16 pixels. 17 or 18 is more comfortable.
-Keep lines between 50 and 75 characters, with a line height around 1.5. Longer lines make the eye lose its place.
-And one hidden trap. If the text inside a form field is smaller than 16 pixels, an iPhone may zoom the whole page when somebody taps it. That can happen in your checkout.
+## Use a ladder of sizes | rule | ladder
+Pick one size for normal text, at least 16 pixels. Multiply it by the same number each time to get the bigger ones. Start at 18 and multiply by 1.25. You get 18, 23, 28, 35, 44 and 55. Use only those.
+Keep lines between 50 and 75 characters. Two font families are enough.
+One hidden trap. If the text inside a form field is smaller than 16 pixels, an iPhone may zoom the whole page when somebody taps it. That can happen in your checkout.
 > Set every form field to 16 pixels or more.
 @ Baymard Institute on line length, 2022 | https://baymard.com/blog/line-length-readability
 @ Rick Strahl on iPhone zoom | https://weblog.west-wind.com/posts/2023/Apr/17/Preventing-iOS-Textbox-Auto-Zooming-and-ViewPort-Sizing
-## Space is glue | good | dots
-Things that sit close together look like they belong together. Things with space between them look separate.
-So put less space inside a group and more space around it. A heading must sit closer to its own text than to the text above it.
-This one rule fixes more ugly pages than any new font.
-> Make the space around a group at least twice the space inside it.
-@ Nielsen Norman Group, 2020 | https://www.nngroup.com/articles/gestalt-proximity/
-= Decide what is seen first, second and third.
-= Headings alone should tell the whole story.
-= Close means together. Far means separate.
-+ Do the blur test on your top three pages
-+ Rewrite your headings so they sell on their own
-+ Set body text to 17 or 18 pixels
-# Look expensive | Premium is not more decoration. It is fewer mistakes. | expensive
 ## Consistency is the luxury | rule | windows
 Cheap looking sites are rarely ugly. They are uneven.
 W: Three corner styles, four button styles, five shadows
@@ -134,31 +91,15 @@ B: One light, one background, one crop
 W: Stars, timers, seals and badges together
 B: One proof point next to the decision
 > Count your font sizes, shadows and corners. Cut each number in half.
-## Give the product room | weak | ring
-In a test in a jewelry shop, the same number of pieces was spread over more than twice the space. The number of buyers roughly doubled.
-That was one real shop, so do not expect the same result online. But the idea is clear. Space around a product says that it matters.
-If you sell on low price and big choice, the opposite can be right. People want to compare fast.
-> Selling on quality? Show fewer products in each row.
-@ Sevilla and Townsend, 2016, as reported by FashionUnited | https://fashionunited.com/news/retail/shoppers-prefer-to-buy-products-with-more-space-around-them-says-study/2016112513756
-## Unknown brands need more than white space | good | tshirt
-A famous brand can put one bag on a white page and look rich. An unknown brand can do the same and look empty.
-Research on fashion images found the same thing. For a famous luxury brand, simple images felt more luxurious. For an unknown brand, richer images did.
-So do not copy Apple too early. Show the materials, the making, the people and the proof.
-> Add one close up that shows how well the product is made.
-@ Journal of Brand Management, 2018 | https://ideas.repec.org/a/pal/jobman/v25y2018i5d10.1057_s41262-018-0092-6.html
-## Move less, and move faster | good | snail
-Animation should answer the visitor, not entertain the designer.
-A small change like a tick needs about 0.1 seconds. A menu or a popup needs 0.2 to 0.3 seconds. Over half a second starts to feel slow.
-Things should enter a little slower and leave a little faster.
-> Remove every animation that makes a visitor wait for text or a price.
-@ Nielsen Norman Group, 2020 | https://www.nngroup.com/articles/animation-duration/
+= No color wins everywhere. Contrast is what gets noticed.
+= Five quiet colors and one loud one.
 = Premium is mostly consistency.
-= Space tells people that a product matters.
-= New brands need proof and detail, not emptiness.
-+ Cut your font sizes, shadows and corner styles in half
-+ Use one light and one crop for product photos
-+ Remove animations that delay reading
-# Let the pictures sell | People cannot touch your product. Every picture must answer a question their hands would ask. | camera
++ My action color is only on things people can press
++ The text on my main button passes a contrast check
++ My product or button is what you see first in a blurred screenshot
++ My form fields use text of 16 pixels or more
+# Make the product page do the selling | People cannot touch your product. The page must answer what their hands would ask. | camera
+? A perfect 5.0 star rating sells the most | myth | In one large study, buying peaked between 4.0 and 4.7 stars. People trust a product that looks real.
 ## Every picture answers one question | rule | questions
 Do not ask how many photos you need. Ask what the buyer still does not know. I call this the **picture questions** list.
 1. What is it? The whole product, clean
@@ -170,11 +111,11 @@ Do not ask how many photos you need. Ask what the buyer still does not know. I c
 7. What do I get? Everything in the box
 > Find the question your gallery does not answer. Shoot that one first.
 ## Show the size | good | size
-In testing, 42% of people tried to work out a product's size from the pictures. In 2026, 37% of the sites checked had no picture that helps them.
+In testing in 2017, 42% of people tried to work out a product's size from the pictures. In 2026, 37% of the sites checked had no picture that helps them.
 Numbers in a table do not help much. A hand, a chair or a person does.
 This is one of the cheapest photos you can take, and it can prevent a wrong order.
 > Take one photo of your best seller next to a hand.
-@ Baymard Institute | https://baymard.com/blog/in-scale-product-images
+@ Baymard Institute, 2017 | https://baymard.com/blog/in-scale-product-images
 @ Baymard Institute, 2026 | https://baymard.com/blog/current-state-ecommerce-product-page-ux
 ## Put a video in the gallery | good | video
 Researchers chose 66 products at random on a real fashion store and turned product videos on and off.
@@ -186,141 +127,270 @@ But 59% of people in another test did not watch the videos. So never put an impo
 @ Baymard Institute, 2019 | https://baymard.com/blog/embedding-product-page-videos
 ## Get five reviews before you get five hundred | good | fivestars
 The first few reviews do most of the work. In one large study, a product with five reviews was far more likely to be bought than a product with none. Products that sell well also get more reviews, so do not expect the same jump.
-And a perfect 5.0 is not the goal. Buying peaked between 4.0 and 4.7 stars. People trust a product that is real.
-> Sort your products by number of reviews. Ask first for the ones with zero.
+A perfect 5.0 is not the goal. Buying peaked between 4.0 and 4.7 stars, and 53% of shoppers in testing went looking for the bad reviews.
+Do not ask too early. In two experiments with more than 300,000 marketplace customers in South Korea, a request sent the next day brought fewer reviews than no request at all. Later requests brought more.
+> Ask for the review after people have had time to use the product.
 @ Spiegel Research Center, 2017 | https://spiegel.medill.northwestern.edu/How-Online-Reviews-Influence-Sales
+@ Baymard Institute, 2019 | https://baymard.com/blog/respond-to-negative-user-reviews
+@ Jung and others, Journal of Marketing, 2023 | https://www.ama.org/2023/01/10/asking-for-customer-reviews-at-the-right-time-sooner-is-not-always-better/
+## Do not hide the words in tabs | good | tabs
+Many themes put the description, the details and the reviews in a row of tabs. In 2026, 29% of stores still did.
+In testing, people missed what was inside those tabs again and again. They saw the first tab and thought that was all.
+One long page works better. On a long phone page, use closed sections under each other, with clear titles.
+> Open your product page on a phone. Can you reach the description, the details and the reviews by scrolling only?
+@ Baymard Institute, 2026 | https://baymard.com/blog/avoid-horizontal-tabs
 = A gallery is a list of answers.
-= Size is the question most stores forget.
-= Video sells what is worn or used together.
-+ Add a size photo to your best seller
-+ Add a photo of everything in the box
-+ Ask for reviews on products that have none
-# Write buttons people press | A button is a promise about what happens next. | button
-## The button is not the problem | proven | paintbtn
-The same study of 6,700 experiments looked at button changes. On average they moved revenue by -0.2%. New button words moved it by -0.3%.
-So when a page does not sell, the button is rarely the reason. The reason is above the button. The offer is weak, the price is a surprise, or a question has no answer.
-A broken or hidden button is different. Fix that today.
-> Write down the last question a buyer has before pressing. Answer it next to the button.
+= Five honest reviews beat a perfect score.
+= What sits in a tab is often never seen.
++ My best seller has a photo that shows its size
++ My gallery shows everything that comes in the box
++ Every product I advertise has at least five reviews
++ The description and reviews are on the page, not inside tabs
+# Help people find it | Nobody buys what they cannot find. And most of them are looking on a phone. | find
+? The bottom of a phone screen is the easiest place to tap | myth | The researcher behind the famous thumb zone picture later said to disregard it. People tap the center of the screen most accurately.
+## Phones are where the orders are | good | phones
+In one large benchmark, phones brought 77% of the visits to retail sites in 2025. In the US holiday season of 2025, 56.4% of online orders were placed on a phone.
+On those big sites, a desktop visit was still much more likely to end in an order.
+Small stores can be different. In a benchmark of about 500 Shopify stores, phones converted a little better than desktops. So do not trust the industry line. Check your own numbers.
+> Write down four numbers: the phone share of your visits and of your orders, and your conversion rate on phone and on desktop.
+@ Contentsquare, 2026 | https://contentsquare.com/guides/retail-digital-experience/
+@ Adobe, 2026 | https://news.adobe.com/news/2026/01/adobe-holiday-shopping-season
+@ Littledata, December 2026 | https://www.littledata.io/average/ecommerce-conversion-rate
+## The thumb zone picture is wrong | good | thumbmap
+You have seen the picture. A phone with a green zone at the bottom, where the thumb reaches easily, and red corners at the top.
+It goes back to a researcher who watched 1,333 people use their phones in public. Later, with more data, he called the well known chart incorrect. People keep changing how they hold the phone, and they tap the **center** of the screen most accurately.
+A button can be about 7 millimeters in the center. In a corner it needs about 12.
+> Put choices like size and color in the middle, with room around them. Give the menu and cart icons in the corners a bigger tap area.
+@ Steven Hoober, UXmatters, 2013 | https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php
+@ Steven Hoober, UXmatters, 2017 | https://www.uxmatters.com/mt/archives/2017/03/design-for-fingers-touch-and-people-part-1.php
+## Show the menu, do not hide it | good | menu
+Most phone themes show a logo, three lines and a cart. Everything else is hidden.
+In a test with 179 people, a hidden menu was used in 57% of cases on phones. When some links were visible next to it, navigation was used in 86%. Tasks also took longer with the hidden menu.
+Names matter too. In another study, shoppers took a tile called "New arrivals" for the whole catalog. Some decided the store was small, and left.
+> Under your phone header, show your 3 to 5 top categories as a row of links. Use plain names.
+@ Nielsen Norman Group, 2016 | https://www.nngroup.com/articles/hamburger-menus/
+@ Baymard Institute, 2021 | https://baymard.com/blog/mobile-homepage-provide-full-scope
+## People search for "returns" | good | searchret
+In testing, about half of shoppers preferred the search box to the menu. And they do not only type product names.
+In 2026, 66% of the stores checked had problems with searches like "returns" or "shipping". One in three test users tried one. Searches for a feature, like "waterproof jacket", had problems on 39% of sites.
+> Type these on your phone: a product name with a typo, a feature, a problem it solves, "returns" and "shipping". Fix what fails.
+@ Baymard Institute, 2026 | https://baymard.com/blog/ecommerce-search-query-types
+## Load more, and a Back button that goes back | good | loadmore
+There are three ways to show a long collection. Page numbers, endless scroll, and a "Load more" button.
+In testing, people on numbered pages saw little of the list. With endless scroll they only skimmed, and they could never reach the footer. "Load more" worked best, after 15 to 30 products on a phone.
+Then check the Back button. In 2020, 59% of stores broke it in at least one way. After a product, Back must return people to the same place in the list.
+> Open a collection on your phone, load more, open a product and press Back. Are you where you were?
+@ Baymard Institute in Smashing Magazine, 2016 | https://www.smashingmagazine.com/2016/03/pagination-infinite-scrolling-load-more-buttons/
+@ Baymard Institute, 2020 | https://baymard.com/blog/back-button-expectations
+= Check your own phone numbers before you believe anybody's.
+= What people can see, they use. What is hidden, they forget.
+= Search and Back are part of your navigation.
++ I know my conversion rate on phone and on desktop
++ My top categories are visible on a phone without opening a menu
++ My search finds "returns" and "shipping"
++ Back returns people to the same place in a collection
+# Price and offer | The best design cannot save a weak offer. And a good offer needs no tricks. | offer
+? A price that ends in 9 sells more because 9 is a magic number | myth | The 9 is not magic. The first digit is. $49 against $50 changes the first digit. $47 against $46 does not.
+## The first digit does the work | proven | digit
+People read a price from left to right. So $4.99 to $5.00 feels like much more than one cent.
+In checkout data from 25 US store chains, shoppers reacted to that one cent as if it were more than 20 cents. In an experiment with 21 million Lyft riders, about half of the price effect happened right at the whole dollar.
+So the 9 is not magic. The first digit is. $49 against $50 matters. $47 against $46 matters much less.
+> List every price that sits just above a round number. Those are the ones to move.
+@ Strulov-Shlain, Review of Economic Studies, 2023 | https://www.restud.com/more-than-a-pennys-worth-left-digit-bias-and-firm-pricing/
+@ List and others, Review of Economic Studies, 2023 | https://restud.com/left-digit-bias-at-lyft
+## A "was" price must be a real price | good | wasprice
+The crossed out price works. In the outlet stores of one US clothing brand, every dollar added to the "original" price made shoppers pay about 77 cents more.
+It worked best on people who did not know the brand. That is why the law now looks at it. In the EU, the "was" price must be your lowest price of the last 30 days.
+And in a lab test, people who learned that the old price was never real rated the seller as more dishonest.
+> Check every crossed out price. If you never really sold at it, remove it.
+@ Ngwe, Harvard Business School | https://www.library.hbs.edu/working-knowledge/bargain-hunters-beware-a-store-s-original-price-might-not-be-after-all
+@ European Commission guidance | https://publications.europa.eu/resource/celex/52021XC1229(06)
+## Use real urgency only | proven | timer
+In the study of 6,700 experiments, messages about low stock gave about 2.9% more revenue per visitor on average. Countdowns gave about 1.5%.
+Real scarcity works because it is information. In experiments on Amazon deals, when 10% more of a deal was already claimed, about 2% more people added it to their cart in the next hour.
+Fake scarcity is a fine. In 2026, the UK fined three companies £6 million in total for misleading sales tactics. Two of them used countdowns that were not real.
+> If your timer starts again tomorrow, delete it today.
 @ Browne and Swarbrick Jones, 2017 | https://www.gwern.net/doc/economics/advertising/2017-browne.pdf
-## Match the ask to the moment | rule | date
-Somebody who met you ten seconds ago is not ready for "Buy now". Somebody who read everything does not want "Learn more".
-W: "Get started" to a stranger. Started with what?
-B: "See how it works" to a stranger
-B: "Add to cart, arrives Friday" to a ready buyer
-Say what happens after the press. The clearer the promise, the smaller the fear.
-> Read your button without the page around it. Is it still clear?
-## Judge a button by orders, not by clicks | weak | clicks
-In one phone test, the button "Choose size and color" got the most clicks. But a button that offered a risk free trial brought the most orders.
-A soft button can get more clicks, because it asks for less. That does not mean it earns more.
-It was one test, and the store really had a trial. Never promise something on a button that you do not offer.
-> When you compare two buttons, look only at finished orders.
-@ Conversion Rate Experts, sticky button case | https://conversion-rate-experts.com/sticky-cta-win-report/
-## Make it easy for a thumb | proven | thumb
-A finger is not a mouse. Make everything people tap about 48 pixels high, with around 8 pixels between two buttons.
-My own rule for long phone pages is to keep the buy button on the screen while people scroll. It is worth testing.
-> Open your store on a phone and try to buy with one thumb.
-@ web.dev, tap targets | https://web.dev/articles/accessible-tap-targets
-= Fix the offer before you fix the button.
-= Say what happens next.
-= Count orders, not clicks.
-+ Answer the last question next to your buy button
-+ Replace "Learn more" with a clear promise
-+ Make every button at least 48 pixels high
-# Stop losing people at the end | They picked the product. They want to pay. Now do not get in the way. | leak
-## Tell them when it arrives | good | calendar
-"Standard shipping, 3 to 5 days" makes people do math. Is that from today? Do weekends count?
-"Arrives Tuesday, June 9" makes them do nothing.
-In 2026, 48% of large stores still showed no arrival date in checkout.
-Be honest with it. In one store's experiment, promising faster delivery without delivering faster brought slightly more sales first, then more returns and fewer people coming back.
-> Show an arrival date on the product page, in the cart and in the checkout.
-@ Baymard Institute, 2026 | https://baymard.com/blog/current-state-of-checkout-ux
-@ Delivery promise experiment, 2024 | https://ideas.repec.org/a/inm/ormsom/v26y2024i1p233-251.html
-## Remove boxes, not steps | good | hurdles
-The number of boxes matters more than the number of steps.
-The average US checkout asks for almost 15 fields. Researchers at Baymard say 7 or 8 can be enough.
-Use one box for the full name. Hide the second address line behind a small link. Keep billing the same as shipping unless people change it. If you ask for a phone number, say why.
-> Count the boxes in your checkout. Remove three.
-@ Baymard Institute | https://baymard.com/lists/cart-abandonment-rate
-## Let guests in | good | guest
-In a US survey, 18% of people who left a checkout said the reason was that the store wanted them to make an account.
-Many stores do offer guest checkout, but as a small link that people miss.
-Make "Continue as guest" a real button at the top. Offer the account after they pay. At that point it is one password, and they have a reason to say yes.
-> Buy from your own store as a guest. Was it easy to see how?
-@ Baymard Institute | https://baymard.com/blog/make-guest-checkout-prominent
-@ Baymard Institute, reasons for leaving | https://baymard.com/lists/cart-abandonment-rate
+@ Cui, Zhang and Bassamboo, Management Science, 2019 | https://ideas.repec.org/a/inm/ormnsc/v65y2019i3p1216-1235.html
+@ UK government, 2026 | https://www.gov.uk/government/news/cma-fines-firms-6-million-for-misleading-sales-tactics
 ## Set the free shipping line with math | good | truck
 A large European store changed from a shipping fee to free shipping above a minimum. Where the fee went down, sales went up about 45%. Where the fee went up, there was no clear change.
-But free shipping for **everyone** is different. In another study it brought 11% more orders. The researchers calculated slightly less profit, because people returned more.
+But free shipping for **everyone** is different. In another study, the researchers calculated that a free shipping promotion brought 11% more orders and slightly less profit. People returned more, and the store gave up the shipping fee.
 So set a line a little above your normal order, and show how much is left to reach it.
 > Shipping cost / margin on extra items = how much the order must grow.
 @ University of Groningen, 2021 | https://www.rug.nl/feb/research/som-research-reports/som-research-reports-2021/2021012-mark-def.pdf
-@ Copenhagen Business School | https://research-api.cbs.dk/ws/portalfiles/portal/67886147/edlira_shehu_et_al_free_shipping_promotions_and_product_returns_acceptedversion.pdf
+@ Shehu, Papies and Neslin, Journal of Marketing Research, 2020 | https://research-api.cbs.dk/ws/portalfiles/portal/67886147/edlira_shehu_et_al_free_shipping_promotions_and_product_returns_acceptedversion.pdf
+## Give more time to return, not less | good | returns
+Many owners shorten the return window to get fewer returns. The research points the other way.
+A review of 21 studies found that easy returns raise purchases more than they raise returns. A full refund and an easy process brought more orders. And a **longer** window went together with fewer returns.
+Maybe people feel no rush to decide. Many of those studies were lab studies, so watch your own return rate.
+> Say it in one line. How long, who pays, and how the money comes back.
+@ Janakiraman, Syrdal and Freling, Journal of Retailing, 2016 | https://econpapers.repec.org/RePEc:eee:jouret:v:92:y:2016:i:2:p:226-235
+= The first digit of a price matters more than the last.
+= Old prices, timers and stock counts must be true.
+= Easy returns bring more orders than returns.
++ None of my prices sit just above a round number
++ Every crossed out price is one I really charged
++ My store has no timer that restarts and no fake stock count
++ My free shipping line is a little above my usual order
++ My return rule fits in one clear line
+# Buttons, cart and checkout | They picked the product. They want to pay. Now do not get in the way. | leak
+? More trust badges near the pay button mean more orders | myth | In experiments across 493 online stores, one or two seals helped. More than two could lower completed orders.
+## The button is not the problem | proven | paintbtn
+The study of 6,700 experiments also looked at buttons. On average, button changes lowered revenue by 0.2%. More pushy wording lowered it by 0.3%. Both are close to zero.
+So when a page does not sell, the button is rarely the reason. The reason is above the button. The offer is weak, the price is a surprise, or a question has no answer.
+What does help is saying what happens next.
+W: "Get started" to a stranger. Started with what?
+B: "Add to cart, arrives Friday" to a ready buyer
+> Read your button without the page around it. Is it still clear?
+@ Browne and Swarbrick Jones, 2017 | https://www.gwern.net/doc/economics/advertising/2017-browne.pdf
+## Answer three questions next to the button | good | three
+Before people press, they look for three facts. What does it cost in total? When does it arrive? Can I send it back?
+In 2026, 67% of the product pages checked gave no estimate of the total cost near the buy button. 44% did not show or link the return policy in the main part of the page. And 48% of large stores showed no arrival date in checkout.
+A date is better than a speed. "Arrives Tuesday, June 9" makes nobody do math.
+> Under your buy button, add two short lines. The shipping cost and your return rule.
+@ Baymard Institute, product pages, 2026 | https://baymard.com/blog/current-state-ecommerce-product-page-ux
+@ Baymard Institute, checkout, 2026 | https://baymard.com/blog/current-state-of-checkout-ux
+## Remove boxes, not steps | good | hurdles
+The number of boxes matters more than the number of steps. The average US checkout asks for almost 15 fields. Researchers at Baymard say 7 or 8 can be enough.
+Use one box for the full name. Hide the second address line behind a small link. Keep billing the same as shipping unless people change it.
+And let guests in. In a US survey, 18% of people who left a checkout said the store wanted them to make an account. Make "Continue as guest" a real button, and offer the account after they pay.
+> Count the boxes in your checkout. Remove three.
+@ Baymard Institute, 2026 | https://baymard.com/lists/cart-abandonment-rate
+@ Baymard Institute, guest checkout, 2023 | https://baymard.com/blog/make-guest-checkout-prominent
+## Two trust badges, not ten | good | seals
+Trust seals are one of the few trust ideas that were tested in real experiments. In one, across 493 online stores and more than 250,000 transactions, seals helped small stores and new shoppers the most. More than two seals could lower completed orders.
+The data came from a company that sells seals, and it is from around 2010. But the direction is clear. A little goes a long way.
+Worry starts when the card boxes appear. So that is where your one or two badges belong, not in the footer.
+> Count the badges in your checkout. Keep two that a stranger would recognize.
+@ Özpolat and Jank, 2015 | https://digitalcommons.uri.edu/cba_facpubs/44
+@ Baymard Institute, 2023 | https://baymard.com/blog/perceived-security-of-payment-form
+## Pay later sells more, and somebody pays for it | proven | paylater
+In a test at a German online store, offering pay later raised sales by 20%. At a large US retailer, shoppers who started paying in installments bought more often and spent about 10% more each time.
+So it works. But it is not free. The provider's fee comes out of your keep number. And in US bank records, new pay later users had 4% more overdraft charges than similar people who did not use it.
+Offer it. Do not push it. Show the full price first.
+> If your usual order is above about $50, try one pay later option. Judge it on what you keep after the fee.
+@ Berg and others, Journal of Financial Economics, 2025 | https://econpapers.repec.org/RePEc:nbr:nberwo:33152
+@ Maesen and Ang, Journal of Marketing, 2025 | https://eprints.whiterose.ac.uk/216782/13/maesen-ang-2024-express-buy-now-pay-later-impact-of-installment-payments-on-customer-purchases.pdf
+@ deHaan and others, 2024, reported by Stanford | https://www.gsb.stanford.edu/insights/hidden-costs-clicking-buy-now-pay-later-button
 ## Do not hide the fees, even if it works | proven | fees
 Here is something most guides will not tell you. In a huge ticket site experiment, people who saw the fees only at the end spent about 21% more.
 So hiding costs can make more money in the short run. I still say do not do it. People bought more expensive tickets than they would have picked with the full price in front of them. In some places it is now against the law. And a store lives from people who come back.
 > Show the full cost before checkout. Win the second order too.
 @ Marketing Science, 2021 | https://faculty.haas.berkeley.edu/stadelis/AIP.pdf
-= A date is better than a speed.
-= Boxes hurt more than steps.
-= Free shipping needs a line, and the line needs math.
-+ Show an arrival date
-+ Remove three fields from checkout
-+ Make guest checkout a real button
+= A button is a promise about what happens next.
+= Cost, date and returns belong next to the button.
+= Boxes hurt more than steps. Two badges are enough.
++ My buy button says what happens next
++ Shipping cost and my return rule are next to the buy button
++ I show an arrival date, not a number of days
++ Guest checkout is a real button
++ My checkout has two trust badges or fewer
 # Build the path, not only the page | An ad makes a promise. The page must keep it. The email must remember it. | path
+? A cart reminder works best when it goes out within one hour | myth | In an experiment with over 33,000 shoppers, a reminder after one hour sold less than no reminder at all. After a day it sold more.
 ## Finish the sentence the ad started | rule | bridge
-If the ad says "Coffee that is easy on your stomach", the page must say it too, in the first line.
-Every time the words change, the visitor has to ask if they are in the right place. Many will not ask. They will leave.
+If the ad says "Coffee that is easy on your stomach", the page must say it too, in the first line. Every time the words change, the visitor has to ask if they are in the right place. Many will not ask. They will leave.
 W: Ad about sensitive stomachs, link to the homepage
 B: Same words, same product, same picture, same offer
+Then choose the page. A **landing page** when the visitor is cold or the product needs explaining. The **product page** when they searched for that exact product or already know it.
 > Open your best ad and its page next to each other. Do the first lines match?
-## Landing page or product page? | rule | fork
-I could not find honest proof that one always wins. So choose by the visitor.
-Use a **landing page** when the visitor is cold, when the product needs explaining, or when the ad makes one special promise.
-Use the **product page** when people searched for that exact product, already know it, or need to choose a size and a color.
-> Send people who know you to the product. Send strangers to the story.
+## Buying is a loop, not a slide | good | loop
+The funnel picture says people slide from interest to purchase. Google studied 31,000 shoppers and found something else. People loop between looking and comparing, until something tips them.
+In that study, a brand that does not exist took about half of the choices away from people's favorite mobile network. All it had was six things. A clear spec, strong reviews, fast delivery, an expert badge, a free extra and limited stock.
+It was a simulation, and Google sells ads. But it is good news for a small brand. You can still win at the last moment.
+> Check your best product page for those six. Add what is missing, and only what is true.
+@ Google, "Decoding Decisions", 2020 | https://www.thinkwithgoogle.com/_qs/documents/9998/Decoding_Decisions_The_Messy_Middle_of_Purchase_Behavior.pdf
+## Your ad dashboard counts sales it did not cause | proven | dashboard
+Somebody sees your ad and buys a week later. Would they have bought anyway? The dashboard says the ad did it.
+Researchers compared the usual way of measuring, without an experiment, with true experiments on 15 big Facebook campaigns. In half of them the usual way was wrong by a factor of three, mostly too high. They tested the method, not your dashboard. But the weakness is the same.
+eBay once switched off the ads on its own name. 99.5% of that traffic still arrived through the free results.
+eBay is famous, and you may not be. So test it before you believe it.
+> Next to the platform's number, track one honest one. Total store sales divided by total ad spend.
+@ Gordon and others, Marketing Science, 2019 | https://www.kellogg.northwestern.edu/faculty/gordon_b/files/fb_comparison.pdf
+@ Blake, Nosko and Tadelis, Econometrica, 2015 | https://faculty.haas.berkeley.edu/stadelis/BNT_ECMA_rev.pdf
 ## Wait a day before the cart email | proven | clock
 Almost everybody tells you to send a cart reminder within one hour. A real email experiment with over 33,000 shoppers found the opposite.
 Sent after 1 hour, fewer people bought than with no reminder at all. 13.4% against 16.7%. Sent after 24 hours, more people bought. 8.3% against 6.0%.
 Maybe people were still deciding, and the email felt like pressure. It was one fashion store in Japan, so test it on yours.
 > Move your first cart email from one hour to one day. Compare a month.
 @ Journal of Marketing, 2021 | http://ximarketing.ai/class/papers/retargeting.pdf
-## Sell the bundle and the pieces | good | bundle
-Bundles can lift the order value. But do not make the bundle the only choice.
-A Harvard study of game consoles estimated that selling only the bundle would bring over 20% less revenue than selling both.
-Some people want everything. Some want one thing. Let both of them pay you.
-> Build one bundle from products people already buy together.
-@ Harvard Business School | https://www.library.hbs.edu/working-knowledge/better-by-the-bundle
-## Use real urgency only | proven | timer
-In the study of 6,700 experiments, messages about low stock gave about 2.9% more revenue per visitor on average. Countdowns gave about 1.5%. The study did not check which ones were honest.
-So it helps a little. Use it only when it is true. In 2026, the UK fined three companies £6 million in total for misleading sales tactics. Two of them used countdowns that were not real.
-> If your timer starts again tomorrow, delete it today.
-@ UK government, 2026 | https://www.gov.uk/government/news/cma-fines-firms-6-million-for-misleading-sales-tactics
-@ Browne and Swarbrick Jones, 2017 | https://www.gwern.net/doc/economics/advertising/2017-browne.pdf
+## Win the second order early | good | second
+Only about one first time buyer in five orders again within a year. That is from Shopify stores that use one referral app.
+When the second order comes, it comes early. The usual gap was 57 days. Someone who had not come back by day 90 had only an 8.4% chance of buying within the year.
+So a "we miss you" email after four months is mostly too late.
+!value
+@ ReferralCandy, first orders from 2025 | https://www.referralcandy.com/blog/repeat-purchase-rate-by-industry/
 = The ad and the page must say the same thing.
-= Choose the page by how well the visitor knows you.
-= Give people a day before you remind them.
-+ Match the headline of your best ad and its page
-+ Change the timing of your cart email
-+ Remove every fake timer
+= Judge ads on total sales, not on the dashboard.
+= The second order is won in the first weeks.
++ My best ad and its page open with the same words
++ I track total sales divided by total ad spend
++ My first cart email goes out after a day, not after an hour
++ I know how many first time buyers order again within a year
+# See what your visitors see | You do not need a big budget to see where people get stuck. You need to know where to look. | watch
+? A heatmap shows you what people look at | myth | It shows where they clicked, or how far they scrolled. In a lab study the mouse stood still more than half the time, about 233 pixels away from where the eye was.
+## Find your biggest leak first | good | leakfind
+Every store has the same three steps. People add to cart. Carts reach the checkout. Checkouts get paid.
+In a 2026 benchmark of 530 Shopify stores, the middle store saw 7 of 100 visits add to cart, and 46 of 100 checkouts paid. Fix from the bottom up. People in your checkout already want to buy.
+!leak
+@ Littledata, December 2026 | https://www.littledata.io/average
+## Trust the click, not the hover | good | hover
+Some tools sell maps of mouse movement as cheap eye tracking. They are not.
+In a lab study with 36 people using search pages on a computer, the mouse stood still 58.8% of the time, about 233 pixels from where the eye was. Only at the moment of a click was it close, about 74 pixels.
+So a click map tells you what people chose. A scroll map tells you what reached the screen, not what was read. And always look at phones and desktops separately.
+> Open the phone click map of your best seller. Which three things get tapped that are not the buy button?
+@ Huang, White and Buscher, 2012 | https://www.microsoft.com/en-us/research/wp-content/uploads/2012/01/Final_GazeCursor_CHI12.pdf
+## Look for cliffs, not slopes | good | cliff
+In a benchmark of 99 billion visits, the average visit saw about half of the page. On phones it was 45%. So a slow fade down the page is normal.
+A cliff is not. A cliff is a place where many people stop at once, because the page looks finished. A full screen hero can do this. In one test, 6 of 8 people did not notice that such a page could be scrolled.
+> Find the cliff on your phone scroll map. Let the next section peek into the screen above it.
+@ Contentsquare, 2026 | https://contentsquare.com/guides/digital-experience-benchmark/engagement/
+@ Nielsen Norman Group, 2016 | https://www.nngroup.com/articles/illusion-of-completeness/
+## Watch twenty recordings, then stop | rule | recordings
+A recording is a replay of one visit. Microsoft Clarity gives you them for free. Without a plan you will watch for a weekend and learn nothing.
+1. Start with one question. Why do phone visitors with a full cart not check out?
+2. Filter. Phone only, visited the cart, did not buy
+3. Watch 20. A problem that hits one visit in ten has an 88% chance to show up
+4. Write down what you saw three times or more
+Ignore the "rage click" count. Every tool counts it differently. Look at **which** button people hammer.
+In Europe, ask for consent before you record.
+@ Microsoft Clarity | https://learn.microsoft.com/en-us/clarity/filters/clarity-filters
+@ CNIL, France, 2026 | https://www.cnil.fr/fr/rejeu-de-session-recommandation
+## Do the math before you test | rule | crowd
+Say 2 of 100 visitors buy, and you hope for 10% more. To prove it you need about 78,400 visitors for **each** version. And 90% of those 6,700 experiments moved revenue by less than 1.2%.
+If you do test, choose the end date before you start. Stopping at the first good moment can make you wrong up to 26% of the time, not 5%.
+!test
+@ Evan Miller | https://www.evanmiller.org/how-not-to-run-an-ab-test.html
+@ Browne and Swarbrick Jones, 2017 | https://www.gwern.net/doc/economics/advertising/2017-browne.pdf
+## Fix, watch, ask | rule | fwa
+**Fix.** Broken things are not ideas to test. Repair them today.
+**Watch.** Ask five people like your customers to buy something while you stay quiet. If a problem hits one in three people, five people will show you most of those problems.
+**Ask.** After the payment, ask one question. "What almost stopped you?" In one survey tool's data, questions on the thank you page were answered by 27% of buyers. Popups on the site got under 3%.
+> Do all three this month. It costs almost nothing.
+@ Nielsen Norman Group on five users | https://www.nngroup.com/articles/5-test-users-qual-quant/
+@ Zigpoll, 2026 | https://www.zigpoll.com/survey-response-rate-benchmarks
+= Find the leak before you fix the page.
+= Clicks and cliffs tell the truth. Hovers do not.
+= Most stores cannot prove small changes. So fix, watch and ask.
++ I know my three step rates: cart, checkout and paid
++ I looked at my phone click map and scroll map this month
++ I watched 20 recordings with one question in mind
++ I ask buyers one question after checkout
 # Be fast where it counts | Speed is not a score. It is how long a person waits before they can shop. | runner
+? A Lighthouse score of 100 means your store is fast for customers | myth | Lighthouse is a lab test on one machine. Google judges you on real visits, and three out of four of them must be good.
 ## Learn the only three numbers | proven | shop3
 Google measures three things from real visits, and three out of four visits should be good.
 **The door opens.** The main thing shows within 2.5 seconds.
 **The assistant answers.** The page reacts to a tap within 0.2 seconds.
 **The shelves stay still.** Nothing jumps while you read. The score is 0.1 or less.
-A Lighthouse score of 100 is a lab test. Real visitors are the real test.
 > Search "PageSpeed Insights" and check your best seller, not your homepage.
 @ web.dev, Core Web Vitals | https://web.dev/articles/defining-core-web-vitals-thresholds
 ## Never make the star wait outside | proven | star
 Lazy loading means a picture loads only when it is needed. It is great for pictures lower down.
-But many themes also use it for the first picture on the page. In 2023, 82% of the Shopify pages with a main image loaded it this way. The star of the show was waiting outside while the extras were on stage.
+But many themes also use it for the first picture on the page. In 2023, 82% of the Shopify pages with a main image loaded it this way. The star of the show was waiting outside.
+Size matters too. A picture shown 400 pixels wide needs a file of about 800 pixels on most phones. It does not need 4,000.
 > Ask your developer: is our hero image lazy loaded? The answer must be no.
 @ Shopify performance blog, 2023 | https://performance.shopify.com/blogs/blog/how-layout-position-impacts-three-big-web-performance-levers
-## Do not send a piano to a shoebox | proven | piano
-A picture that is 400 pixels wide on the screen needs a file of about 800 pixels, because phone screens are very sharp. It does not need 4,000.
-My targets to start with are under 200 KB for the hero on a phone, under 60 KB for a product card.
-Too small is also a mistake. A blurry picture makes a good product look cheap.
-> Find your heaviest image and make it half the size.
 @ web.dev, image sizes | https://web.dev/learn/images/descriptive
 ## Your apps are in the backpack | proven | backpack
 Shopify itself is usually fast. In 2025, 76% of Shopify sites passed on phones, more than any other big platform in the report.
@@ -330,113 +400,59 @@ Copy your theme. Turn the apps off in the copy. Test the same page on both, five
 @ Web Almanac, 2025 | https://almanac.httparchive.org/en/2025/ecommerce
 @ Shopify Help | https://help.shopify.com/en/manual/online-store/web-performance/improving-web-performance
 = Three numbers, measured on real visits.
-= Load the first picture first.
+= Load the first picture first, at the right size.
 = Every app must earn its place.
-+ Check your best product page in PageSpeed Insights
-+ Turn off lazy loading for the hero image
-+ Delete one app you do not need
-# Get into Google first | A page that is not indexed does not exist for Google. No design can fix that. | gate
++ My best product page passes all three numbers on phones
++ My hero image is not lazy loaded
++ Every app in my store earns more than it slows down
+# Get found by Google and AI | A page that is not indexed does not exist for Google. No design can fix that. | gate
+? Pressing "Request indexing" again makes Google come faster | myth | Google says asking again does not get the page crawled any faster. Ask once. Then link to it from a page Google already visits.
 ## Three gates stand between you and a visitor | proven | gates
 **Gate one. Crawled.** Google visits the page.
 **Gate two. Indexed.** Google decides to keep it.
 **Gate three. Shown.** Google picks it for a search.
-Passing one gate does not open the next. And nobody can pay Google to open them faster.
+Passing one gate does not open the next. Nobody can pay Google to open them faster, and pressing "Request indexing" again does not help.
 If a page is stuck at gate two, it gets zero visits from Google search. Not a few. Zero.
-> Check your most important pages in Search Console with the URL Inspection tool.
+> Check your 20 most important pages in Search Console with URL Inspection.
 @ Google Search Central | https://developers.google.com/search/docs/fundamentals/how-search-works
-## "Discovered" and "Crawled" are different problems | proven | twodoors
-In Search Console you will see two messages that sound the same.
-**Discovered, currently not indexed.** Google knows the page but has not visited yet. It often waits so it does not overload your site. My advice is to link to it from your strong pages and remove junk pages.
-**Crawled, currently not indexed.** Google visited and chose not to keep it. That is common, and Google does not say why. Ask if the page adds something new. If not, make it better or join it with another page.
-> Open the Pages report in Search Console and count both.
-@ Google Search Console Help | https://support.google.com/webmasters/answer/7440203
-## Asking again does not help | proven | bell
-The "Request indexing" button puts your page in a line. Pressing it again does not move you forward. It can take from a few days to a few weeks.
-In my view, a real link from a page Google already visits helps more. Your homepage. Your best collection. A popular article.
-And 100% indexed is not the goal. Filters and copies should stay out. Your important pages should be in.
-> Make a list of your 20 most important pages. Check each one.
-@ Google Search Central | https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl
+@ Google on asking for a recrawl | https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl
 ## Google does not use your search box | proven | searchbox
 If a product can only be found by typing in your search box, Google will probably not find it. Google also does not press "Load more".
 Every product needs a normal link from a collection. Long collections need page 2, page 3 and page 4 with their own addresses.
 > Can you reach your oldest product by clicking only links? Try it.
 @ Google Search Central, ecommerce | https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure
 @ Google on Load more | https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading
-= Crawled, indexed, shown. Three separate gates.
-= Links open gates. Pressing the button again does not.
-= Every product needs a normal link.
-+ Check your 20 most important pages in Search Console
-+ Link to new pages from your homepage
-+ Test if every product can be reached by links
-# Earn the click | On your page you make it clear. Off your page you make it trusted. | onoff
-## Let collections catch the big searches | weak | net
-Somebody who types "linen dresses" wants to see many dresses. Send your collection page to that search. Somebody who types the exact product name wants that product.
-Do this test. Search the words in Google. If the results are lists of products, you need a collection. If they are single products, work on the product page.
-> Find one thing people search for that you sell but have no collection for.
-@ Practical Ecommerce, 2020 | https://www.practicalecommerce.com/scalable-seo-strategies-to-boost-category-pages
-## Write a title Google wants to keep | good | title
-Google often changes the title you write. In a 2022 study of 80,959 titles, 61.6% were changed at least a little.
-Titles of about 51 to 60 characters were changed the least. Titles over 70 were almost always changed.
-Write one clear title, and make the big heading on the page agree with it. If the two say different things, Google is more likely to choose for you.
-> Check the titles of your ten best pages. Do they match the headings?
-@ Zyppy, title study | https://zyppy.com/seo/google-title-rewrites/
 ## Rewrite twenty, not two thousand | rule | twenty
-Copying the supplier's description will not get you punished. But if 50 stores have the same text, Google has no reason to pick you.
+Using the supplier's description in a real store will not get you punished. But if 50 stores have the same text, Google has no reason to pick you.
 Do not rewrite everything. Take your 20 best products. Add what only you know. Who is it for? Who should **not** buy it? What did you measure? What do customers ask?
 > Write the "not for you if" line for your best seller today.
 @ Search Engine Journal, 2021 | https://www.searchenginejournal.com/google-duplicate-product-descriptions/420899/
-## Know which links can hurt you | proven | gift
-A link from another site is like a recommendation. But if you gave money, or a **free product**, in exchange for the link, Google's rules say it must be marked as sponsored or nofollow. Without one of those marks, Google can treat it as link spam.
-The safest links are the ones you already earned. Ask your suppliers to add you to their "where to buy" page. Give a journalist a small, true fact from your store.
-> Write down five companies you really work with. Ask each for a link.
-@ Google spam policies | https://developers.google.com/search/docs/essentials/spam-policies
-## Sold out is not dead | proven | soldout
-**Coming back?** My advice is to keep the page. Say it is sold out and show something similar.
-**Gone, but there is a new version?** Send people to the new one with a permanent redirect.
-**Gone forever?** Let the page end with a proper "not found".
-What you should not do is send every old page to your homepage. Google treats that like a missing page, and people get lost.
-> Find your sold out products and give each one of these three answers.
-@ Google Search Central | https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors
-= Collections for big searches, products for exact ones.
-= Twenty great pages beat two thousand copied ones.
-= Earn links from people you really work with.
-+ Create one collection people already search for
-+ Rewrite your five best product descriptions
-+ Ask one supplier for a link
-# Be the answer AI gives | People now ask a machine what to buy. Give the machine something clear to say. | robot
-## Good SEO is your ticket in | proven | ticket
-Google says its AI answers use the same index and the same ranking systems as normal search. If your page is not indexed, it cannot be linked there.
-So there is no secret AI trick that skips the basics. Chapter 11 is still where you begin.
-> No provider can promise you a place in an AI answer. Walk away from anyone who does.
-@ Google Search Central, checked December 2026 | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
-## Answer first, explain later | rule | answer
-Use the question as the heading. Give the answer in one or two sentences. Then the proof. Then who it is not for. Then the details.
+## For AI, answer first | rule | answer
+Google says its AI answers use the same index and the same ranking systems as normal search. So there is no AI trick that skips the basics.
+What you can do is make your page easy to quote. Use the question as the heading. Give the answer in one or two sentences. Then the proof. Then who it is not for.
+Nobody has proven that this gets you quoted more. But a clear answer helps the reader, and that is reason enough.
 W: "At our company, quality has always been a passion"
 B: "This jacket is for walking in light rain. It is not for heavy snow."
-It may help machines quote you. It will surely help people, and that is reason enough.
 > Take your most asked question. Answer it in two sentences on the page.
-## Check the door before you blame the robot | proven | doorman
-ChatGPT search uses a robot called OAI-SearchBot. Block it, and you leave its answers. At most, a plain link to your site may still appear. The robot that collects training data is a different one, called GPTBot.
-The trap is your security app. Your settings may say welcome while Cloudflare closes the door. Blocking "training" robots there can also block Google and Bing.
-> Ask your developer: which robots do we block, and where?
-@ OpenAI, list of bots, checked December 2026 | https://developers.openai.com/api/docs/bots
-@ Cloudflare | https://blog.cloudflare.com/content-independence-day-ai-options/
-## Skip the things that do not work | good | bin
+@ Google Search Central, checked December 2026 | https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+## Skip the AI tricks that do not work | good | bin
 **llms.txt.** Google ignores it. In one study, 97% of these files were not opened once in a month.
 **More schema for AI.** 1,885 pages that added it got no clear gain in AI answers. Keep it for prices and stock in Google.
-**FAQ schema for more space.** Google stopped showing it in May 2026.
-Save that time. Write one page that answers a real question better than anybody else.
-> Ask your SEO person which of these three they are charging you for.
+**Check the door instead.** ChatGPT search uses a robot called OAI-SearchBot. A security app can block it, and also Google and Bing, while your own settings say welcome.
+> Ask your developer: which robots do we block, and where?
 @ Ahrefs, 2026 | https://ahrefs.com/blog/llmstxt-study/
 @ Ahrefs on schema | https://ahrefs.com/blog/schema-ai-citations/
-@ Google Search updates | https://developers.google.com/search/updates
-= Indexed first. Then AI.
-= Answer in the first two sentences.
-= Ignore tricks that nobody can prove.
-+ Answer your most asked question at the top of a page
-+ Check that your firewall lets search robots in
-+ Stop paying for llms.txt
+@ OpenAI, list of bots, checked December 2026 | https://developers.openai.com/api/docs/bots
+@ Cloudflare | https://blog.cloudflare.com/content-independence-day-ai-options/
+= Crawled, indexed, shown. Three separate gates.
+= Every product needs a normal link.
+= For AI, the same basics and a clear answer.
++ My 20 most important pages are indexed
++ Every product can be reached by clicking normal links
++ My best products have text that no other store has
++ My firewall lets search robots in
 # Redesign without losing sales | A new design can bring more sales. A careless launch can take away the ones you have. | bridge2
+? A redirect on Shopify works as soon as you create it | myth | It only works when the old page is gone. If the old page still opens, the redirect does nothing.
 ## Know what already works | rule | treasure
 Before you change anything, save what you have. Your 50 pages that bring the most sales. Their titles, headings and text. The words people use to find you. Your conversion rate on phone and on desktop.
 Some ugly pages make good money. Find out why before you make them pretty.
@@ -450,7 +466,7 @@ On Shopify there is a trap. A redirect only works when the old page is gone. If 
 @ Shopify Help | https://help.shopify.com/en/manual/online-store/menus-and-links/url-redirect
 ## Do not cut the words on mobile | proven | scissors
 Google reads the mobile version of your page. If a designer removes text on phones to make it look clean, Google loses that text too.
-You can put it in tabs or in a list that opens. That is fine, as long as the text is already in the page.
+For Google, text in tabs or in a list that opens still counts, as long as it is already in the page. For shoppers, use the list, not the tabs.
 > Compare the words on your phone page and your desktop page. Same words?
 @ Google Search Central, mobile | https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing
 ## What five redesigns did for my clients | mine | results
@@ -464,32 +480,6 @@ These are before and after numbers, not split tests. Season, ads and prices also
 = Save what works before you change it.
 = Same addresses, same words, better design.
 = Test the old addresses on launch day.
-+ List your 50 best pages
-+ Map every old address to a new one
-+ Place a real test order after launch
-# Improve without big traffic | Most stores are too small for A/B tests. That is fine. There are better tools for you. | small
-## Do the math before you test | rule | crowd
-Say 2 out of 100 visitors buy, and you hope for 10% more. To have a good chance of proving it, you need about 78,400 visitors for **each** version.
-With 20,000 visitors a month, that is almost 8 months. For one test.
-And most tests change very little. 90% of those 6,700 experiments moved revenue by less than 1.2%.
-> My rule: under 50,000 visitors a month, skip small tests. Make big, clear improvements.
-@ Evan Miller, sample size | https://www.evanmiller.org/how-not-to-run-an-ab-test.html
-@ Browne and Swarbrick Jones, 2017 | https://www.gwern.net/doc/economics/advertising/2017-browne.pdf
-## Do not stop when it looks good | rule | coin
-Throw a coin ten times and you may see seven heads. It is still a normal coin.
-Tests do the same. If you check after every visitor and stop at the first good moment, you can be wrong about 26% of the time, not 5%. Checking every day has the same problem.
-This is why so many case studies show huge wins from a few orders. Early numbers are loud, and then they get quiet.
-> Choose the end date before you start. Do not touch it.
-@ Evan Miller | https://www.evanmiller.org/how-not-to-run-an-ab-test.html
-## Fix, watch, ask | rule | fwa
-**Fix.** Broken things are not ideas to test. Repair them today.
-**Watch.** Ask five people like your customers to buy something while you stay quiet. If a problem hits one in three people, five people will show you most of those problems.
-**Ask.** After the payment, ask one question. "What almost stopped you?" The answers are the best list of ideas you will ever get.
-> Do all three this month. It costs almost nothing.
-@ Nielsen Norman Group on five users | https://www.nngroup.com/articles/5-test-users-qual-quant/
-= Most stores cannot prove small changes.
-= Early wins often shrink.
-= Fix, watch, ask. Every month.
-+ Place an order on your own store with a real phone
-+ Watch one person try to buy
-+ Add one question after checkout
++ I have a list of my 50 best pages
++ Every old address points to its closest new one
++ My phone page has the same words as my desktop page

@@ -223,7 +223,7 @@ def result_box(slug):
     return ""
 
 BOOKS = {"Websites that sell": "websites-that-sell", "Redesign checklist": "redesign-checklist", "Speed checklist": "speed-checklist", "UX audit": "ux-audit"}
-BOOKJS = '<script src="/assets/book.js?v=1" defer></script>'  # opens /book/ as a book over the page
+BOOKJS = '<script src="/assets/book.js?v=2" defer></script>'  # opens /book/ as a book over the page
 def book(title, cls=""):
     """The 3D booklet with Fazal on the cover, rendered in Blender."""
     b = f"/assets/booklet-{BOOKS[title]}"

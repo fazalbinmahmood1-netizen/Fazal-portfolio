@@ -1,6 +1,9 @@
 """Hand drawn sketches for the book, made in code. The lettering is our own single stroke hand, so there is no font licence to worry about."""
 import math, random
 INK, HONEY, SOFT, PAPER = "#1c1917", "#ecc885", "#b9aa93", "#fffdf8"
+# marker colors for the drawings: soft ones to fill, strong ones for lines. No orange.
+RED, GREEN, BLUE, LILAC, PINK = "#f29a94", "#9ad6a6", "#9cc6f2", "#cdb9f0", "#f6b3d0"
+RED2, GREEN2, BLUE2, LILAC2 = "#d6453d", "#2e9a57", "#2f72cf", "#7d5bd0"
 # each glyph: width, then strokes of x,y points. y 0 is the cap line, 10 the base line. "~" in front means smooth curve
 G = {
 "A": (7, "0,10 3.4,0 7,10|1.5,6.6 5.6,6.3"), "B": (6, "0.4,0 0.3,10|~0.4,0 4.4,0.2 5.2,2.4 3.6,4.6 0.5,4.8|~0.5,4.8 4.9,5 5.9,7.4 4.2,9.8 0.3,10"),
@@ -97,8 +100,8 @@ class Sketch:
         for i in range(k): s.line((x, y+i*g), (x+w*(1 if i < k-1 else .62)-s.r.uniform(0, w*.1), y+i*g), w=t, c=c)
         return s
     def btn(s, x, y, w=54, h=18, t="BUY", f=HONEY, z=9): s.rect(x, y, w, h, f, 2); return s.text(x+w/2, y+h/2+z/2, t, z) if t else s
-    def tick(s, x, y, z=1, c=INK): return s.line((x, y), (x+5*z, y+6*z), (x+15*z, y-9*z), w=3, c=c)
-    def cross(s, x, y, z=1, c=INK): return s.line((x, y), (x+11*z, y+11*z), w=3, c=c).line((x+11*z, y), (x, y+11*z), w=3, c=c)
+    def tick(s, x, y, z=1, c=GREEN2): return s.line((x, y), (x+5*z, y+6*z), (x+15*z, y-9*z), w=3, c=c)
+    def cross(s, x, y, z=1, c=RED2): return s.line((x, y), (x+11*z, y+11*z), w=3, c=c).line((x+11*z, y), (x, y+11*z), w=3, c=c)
     def bottle(s, x, y, z=1, f=HONEY): s.rect(x-10*z, y-30*z, 20*z, 30*z, f, 2.2); s.rect(x-5*z, y-39*z, 10*z, 9*z, None, 2.2); return s.line((x-6*z, y-17*z), (x+6*z, y-17*z), w=2)
     def star(s, x, y, r=8, f=HONEY):
         p = [(x+(r if i % 2 == 0 else r*.45)*math.sin(i*math.pi/5), y-(r if i % 2 == 0 else r*.45)*math.cos(i*math.pi/5)) for i in range(10)]
