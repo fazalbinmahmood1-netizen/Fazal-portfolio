@@ -10,8 +10,8 @@ ROOT = "public"
 SITE = "https://fazalbinmahmood.com"
 V = "20261229-v26a"
 LV = "3"  # lead.js and lead.css: bump here and in lead.js when either changes after publishing
-AV = "1"  # audit.js and audit.css
-CAL = ""  # Fazal's Cal.com link, like "fazalbinmahmood/free-audit". Empty: the form says he will email to agree a time
+AV = "2"  # audit.js and audit.css
+CAL = "fazalbinmahmood/free-audit"  # Fazal's Cal.com link, like "fazalbinmahmood/free-audit". Empty: the form says he will email to agree a time
 DATA = json.load(open("tools/data.json", encoding="utf-8"))
 e = lambda s: html.escape(str(s), quote=True)
 
