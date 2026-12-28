@@ -24,9 +24,14 @@ def parse():
         elif ln.startswith("@ "): idea["src"].append(ln[2:].split(" | "))
         else: idea["body"].append(ln)
     return ch
-def fld(k, label, v, unit="", step="any"): return f'<label><span>{label}</span><input type="number" inputmode="decimal" min="0" step="{step}" data-i="{k}" value="{v}" aria-label="{label}">{f"<i>{unit}</i>" if unit else ""}</label>'
-def outp(k, label, v, big=""): return f'<p class="bk-co{" big" if big else ""}"><span>{label}</span><output data-o="{k}">{v}</output></p>'
-CALC = {
+PDF = False  # tools/book_pdf.py sets this: the same pages, made to work on paper
+def fld(k, label, v, unit="", step="any"):
+    if PDF: return f'<label><span>{label}</span><b class="bk-box"></b>{f"<i>{unit}</i>" if unit else ""}</label>'
+    return f'<label><span>{label}</span><input type="number" inputmode="decimal" min="0" step="{step}" data-i="{k}" value="{v}" aria-label="{label}">{f"<i>{unit}</i>" if unit else ""}</label>'
+def outp(k, label, v, big=""):
+    if PDF: return f'<p class="bk-co{" big" if big else ""}"><span>{label}</span><b class="bk-box"></b></p>'
+    return f'<p class="bk-co{" big" if big else ""}"><span>{label}</span><output data-o="{k}">{v}</output></p>'
+def calcs(): return {
 "keep": ("Try it with your numbers", fld("p", "One order is worth", 80) + fld("c", "The product costs you", 24) + fld("s", "Shipping and packing", 10) + fld("f", "Fees and returns", 6), outp("keep", "You keep per order", "40.00", 1) + '<p class="bk-cn">Any currency works. The book remembers your numbers on this device.</p>'),
 "click": ("Try it with your numbers", fld("cr", "Visitors who buy", 2, "%") + fld("keep_", "You keep per order", 40), outp("cpc", "The most you can pay for one click", "0.80", 1) + outp("cpc2", "If one more in 100 would buy", "1.20")),
 "discount": ("Try your next discount", fld("p", "One order is worth", 80) + fld("keep_", "You keep per order", 40) + fld("d", "Your discount", 20, "%"), outp("dkeep", "You keep after the discount", "24.00") + outp("dmore", "More orders needed to earn the same", "67%", 1)),
@@ -34,7 +39,24 @@ CALC = {
 "test": ("Can your store prove it?", fld("fv", "Visitors a month", 10000, step=1) + fld("cr", "Who buy", 2, "%") + fld("lift", "Hoped lift", 10, "%"), outp("tn", "Visitors needed for each version", "78,400") + outp("tm", "How long one test would take", "15.7 months", 1)),
 "value": ("What is a new customer worth?", fld("keep_", "You keep per order", 40) + fld("rr", "Of 100 new customers, how many reorder in a year", 20, step=1), outp("lv", "One new customer is worth, in the first year", "48.00", 1) + '<p class="bk-cn">Pay more than this to win a customer and you lose money.</p>'),
 }
-def calc(k): t, a, b = CALC[k]; return f'<div class="bk-calc" data-calc="{k}"><p class="bk-ck">{t}</p><div class="bk-ci">{a}</div><div class="bk-cr" aria-live="polite">{b}</div></div>'
+HOW = {
+"keep": "Order value, minus the product cost, minus shipping and packing, minus fees and returns.",
+"click": "Your keep number x the share of visitors who buy. With 2 in 100 and 40 kept, that is 0.02 x 40.",
+"discount": "Keep number after the discount = keep number minus the discount in money. Orders needed = old keep number / new keep number. 40 / 24 = 1.67, so 67% more.",
+"leak": "Carts / visitors. Checkouts / carts. Orders / checkouts. The middle store in the benchmark gets about 7%, 46% and 46%. Start with the step where you are furthest below.",
+"value": "Keep number x (1 + the share who order again). With 20 in 100 and 40 kept, that is 40 x 1.2.",
+}
+def sheet(k):
+    """A calculator as a paper worksheet: the same boxes, empty, with the way to work it out."""
+    t, a, b = calcs()[k]
+    if k == "test":
+        rows = "".join(f"<tr><td>{x} in 100</td><td><b>{y}</b></td></tr>" for x, y in ((1, "158,400"), (2, "78,400"), (3, "51,700"), (5, "30,400")))
+        return f'<div class="bk-calc bk-ws"><p class="bk-ck">Can your store prove a 10% lift?</p><table class="bk-wt"><thead><tr><th>Visitors who buy</th><th>Visitors needed for each version</th></tr></thead><tbody>{rows}</tbody></table><div class="bk-cr"><p class="bk-co"><span>My visitors in a month</span><b class="bk-box"></b></p><p class="bk-co big"><span>Months one test would take</span><b class="bk-box"></b></p></div><p class="bk-cf">Months = visitors needed x 2 / your visitors in a month.</p></div>'
+    b = re.sub(r'<p class="bk-c[nv]".*?</p>', "", b)
+    return f'<div class="bk-calc bk-ws" data-calc="{k}"><p class="bk-ck">{t.replace("Try it with your numbers", "Write in your own numbers").replace("Try your next discount", "Work out your next discount")}</p><div class="bk-ci">{a}</div><div class="bk-cr">{b}</div><p class="bk-cf">{HOW[k]}</p></div>'
+def calc(k):
+    if PDF: return sheet(k)
+    t, a, b = calcs()[k]; return f'<div class="bk-calc" data-calc="{k}"><p class="bk-ck">{t}</p><div class="bk-ci">{a}</div><div class="bk-cr" aria-live="polite">{b}</div></div>'
 def body_html(lines):
     out = []; kind = None; buf = []
     def flush():
@@ -51,7 +73,8 @@ def body_html(lines):
         elif k == "c": out.append(calc(v))
         else: kind = k; buf.append(v)
     flush(); return "".join(out)
-def build():
+BOX = '<i class="bk-cb"></i>'
+def pages():
     ch = parse(); ideas = sum(len(c["ideas"]) for c in ch); pg = []; no = lambda: len(pg) + 1
     def add(cls, inner, id_="", chap=""): pg.append(f'<article class="pg {cls}"{f" id={chr(34)}{id_}{chr(34)}" if id_ else ""} data-c="{e(chap)}"><div class="pgi">{inner}</div><footer class="pgf"><span>{e(chap or TITLE)}</span><span>{no()}</span></footer></article>')
     add("pg-title", f'<p class="bk-k">A free book by</p><p class="bk-by">Fazal bin Mahmood</p><h2>Websites<br>that sell</h2><p>Design, conversion, funnels and SEO for online stores. Small drawings, simple words, and your own numbers.</p>{art("path", "The ad, the page and the email keep the same promise")}', "start")
@@ -61,24 +84,33 @@ def build():
 <h3>How sure can you be?</h3><p>Every idea has a small label.</p><dl class="bk-key"><dt>Strong proof</dt><dd>A large test, or an official document</dd><dt>Good sign</dt><dd>One good study, or research from one market</dd><dt>One test only</dt><dd>Interesting. Try it yourself first</dd><dt>Working rule</dt><dd>Simple math or craft. No study needed</dd><dt>My clients</dt><dd>Numbers from stores I worked on</dd></dl>''')
     toc = "".join(f'<li><a href="#ch-{i+1}"><span>{e(c["t"])}</span></a></li>' for i, c in enumerate(ch))
     add("pg-toc", f'<h2>Contents</h2><ol class="bk-toc">{toc}</ol>', "contents")
-    add("", '''<h2>How to use it</h2><p>One page, one idea. One drawing to remember it by. One thing to try.</p><p>This book also asks you to do things.</p>
-<dl class="bk-key bk-how"><dt>True or myth?</dt><dd>Each chapter opens with a question. Guess before you read. You remember more that way.</dd><dt>Your numbers</dt><dd>Some pages have a small calculator. Type your own numbers into it.</dd><dt>Your score</dt><dd>Each chapter ends with a few boxes. Tick what your store already does. The last pages add it up and tell you where to start.</dd></dl>
-<p>You do not have to read it in order. Go to the chapter that hurts the most.</p>''')
+    add("", f'''<h2>How to use it</h2><p>One page, one idea. One drawing to remember it by. One thing to try.</p><p>This book also asks you to do things.</p>
+<dl class="bk-key bk-how"><dt>True or myth?</dt><dd>Each chapter opens with a question. Guess before you read. You remember more that way.</dd><dt>Your numbers</dt><dd>{"Some pages have a small worksheet. Write your own numbers into it." if PDF else "Some pages have a small calculator. Type your own numbers into it."}</dd><dt>Your score</dt><dd>Each chapter ends with a few boxes. Tick what your store already does. {"The last pages help you add it up and see where to start." if PDF else "The last pages add it up and tell you where to start."}</dd></dl>
+<p>You do not have to read it in order. Go to the chapter that hurts the most.</p>{'<p class="bk-note">There is an online edition too. Its pages do the math for you: <a href="/book/">fazalbinmahmood.com/book</a></p>' if PDF else ""}''')
     parts = [""]
     for i, c in enumerate(ch, 1):
         name = f'{i}. {c["t"]}'
-        qz = ""
+        qz = ans = ""
         if c["quiz"]:
-            qs, qa, qx = c["quiz"]; qz = f'<div class="bk-q" data-q="{i}" data-a="{qa}"><p class="bk-qk">Before you read: true or myth?</p><p class="bk-qs">{e(qs)}</p><div class="bk-qb"><button type="button" data-v="true">True</button><button type="button" data-v="myth">Myth</button></div><p class="bk-qa"><b>{"Myth." if qa == "myth" else "True."}</b>{rich(qx)}</p></div>'
+            qs, qa, qx = c["quiz"]; ans = f'<div class="bk-ans"><p class="bk-qk">True or myth? The answer</p><p><b>{"Myth." if qa == "myth" else "True."}</b> {rich(qx)}</p></div>' if PDF else ""
+            qz = f'<div class="bk-q"><p class="bk-qk">Before you read: true or myth?</p><p class="bk-qs">{e(qs)}</p><p class="bk-qp"><span><i class="bk-cb"></i>True</span><span><i class="bk-cb"></i>Myth</span></p><p class="bk-qn">The answer is on the last page of this chapter.</p></div>' if PDF else f'<div class="bk-q" data-q="{i}" data-a="{qa}"><p class="bk-qk">Before you read: true or myth?</p><p class="bk-qs">{e(qs)}</p><div class="bk-qb"><button type="button" data-v="true">True</button><button type="button" data-v="myth">Myth</button></div><p class="bk-qa"><b>{"Myth." if qa == "myth" else "True."}</b>{rich(qx)}</p></div>'
         add("pg-open", f'<p class="bk-n">Chapter {i}</p><h2>{e(c["t"])}</h2><p class="bk-line">{e(c["line"])}</p>{art(c["art"], c["t"])}{qz}', f"ch-{i}", name)
         for d in c["ideas"]:
             pic = "" if d["art"] == "results" else art(d["art"], d["t"])
             src = f'<p class="bk-src">{"Sources" if len(d["src"]) > 1 else "Source"}: ' + ". ".join(f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in d["src"]) + "</p>" if d["src"] else ""
             tip = f'<p class="bk-tip"><b>Try this</b>{rich(d["tip"])}</p>' if d["tip"] else ""
             add("", f'<p class="bk-proof p-{d["proof"]}">{PROOF[d["proof"]]}</p><h3 class="bk-h">{e(d["t"])}</h3>{pic}{body_html(d["body"])}{tip}{src}', "", name)
-        add("pg-recap", f'<h3 class="bk-h">Chapter {i} in short</h3><ul class="bk-short">{"".join(f"<li>{e(x)}</li>" for x in c["recap"])}</ul><h4>Score your store</h4><p class="bk-dn">Tick what is already true. What is left is your to do list.</p><ul class="bk-do">{"".join(f"<li><label><input type={chr(34)}checkbox{chr(34)} data-k={chr(34)}{i}-{j}{chr(34)}><span>{e(x)}</span></label></li>" for j, x in enumerate(c["todo"]))}</ul>', "", name)
-    add("pg-score", '<h2>Your store score</h2><div class="bk-score"><p class="bk-ss">Tick the boxes at the end of each chapter. This page adds them up and shows you which chapter to start with.</p></div>', "score")
-    add("pg-end", f'<h2>Now go and fix one thing</h2>{art("signature", "Now go build")}<p>Do not try to do all of it. Pick the chapter that hurts the most, do its short list, and look at your numbers again next month.</p><p>Want a second pair of eyes? Send me your website. I will show you what I would fix first. It is free.</p><p><a class="btn" href="/free-audit/">Get my free audit</a></p><p class="bk-note">Facts and links were checked in December 2026. Rules and tools change, so check the source before a big decision. Every store is different.</p>', "end")
+        todo = "".join("<li><label>" + (BOX if PDF else f'<input type="checkbox" data-k="{i}-{j}">') + f"<span>{e(x)}</span></label></li>" for j, x in enumerate(c["todo"]))
+        add("pg-recap", f'<h3 class="bk-h">Chapter {i} in short</h3><ul class="bk-short">{"".join(f"<li>{e(x)}</li>" for x in c["recap"])}</ul><h4>Score your store</h4><p class="bk-dn">Tick what is already true. What is left is your to do list.</p><ul class="bk-do">{todo}</ul>{ans}', "", name)
+    if PDF:
+        rows = "".join(f'<li><span>{i}. {e(c["t"])}</span><b class="bk-box"></b><em>of {len(c["todo"])}</em></li>' for i, c in enumerate(ch, 1))
+        add("pg-score", f'<h2>Your store score</h2><p class="bk-ss">Count your ticks for each chapter and write them here.</p><ul class="bk-sp">{rows}<li class="tot"><span>All together</span><b class="bk-box"></b><em>of {sum(len(c["todo"]) for c in ch)}</em></li></ul><p class="bk-sw"><b>Start with the chapter where you ticked the least.</b> Do its open boxes first. Then look at your numbers again next month.</p>', "score")
+    else: add("pg-score", '<h2>Your store score</h2><div class="bk-score"><p class="bk-ss">Tick the boxes at the end of each chapter. This page adds them up and shows you which chapter to start with.</p></div>', "score")
+    aud = '<p class="bk-note">fazalbinmahmood.com/free-audit</p>' if PDF else ""
+    add("pg-end", f'<h2>Now go and fix one thing</h2>{art("signature", "Now go build")}<p>Do not try to do all of it. Pick the chapter that hurts the most, do its short list, and look at your numbers again next month.</p><p>Want a second pair of eyes? Send me your website. I will show you what I would fix first. It is free.</p><p><a class="btn" href="/free-audit/">Get my free audit</a></p>{aud}<p class="bk-note">Facts and links were checked in December 2026. Rules and tools change, so check the source before a big decision. Every store is different.</p>', "end")
+    return ch, pg, ideas
+def build():
+    ch, pg, ideas = pages()
     desc = f"Free book by Fazal bin Mahmood on websites that sell: design, product pages, pricing, checkout, funnels, heatmaps and SEO. {ideas} ideas with sources, calculators and a store score."
     title = "Websites That Sell | Free Ecommerce Design, CRO & SEO Book"
     n = len(pg)

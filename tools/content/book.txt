@@ -1,5 +1,5 @@
 # Know your numbers | A pretty website that loses money is still losing money. Start with the math. | money
-? A 20% discount needs about 20% more orders to earn the same money | myth | With the numbers in this chapter it needs 67% more. A discount is paid from your profit, not from your price.
+? A 20% discount can need 67% more orders to earn the same money | true | With the numbers in this chapter it does. A discount is paid from your profit, not from your price.
 ## Three dials control every sale | rule | dials
 Every online store runs on three dials. How many people visit. How many of them buy. How much each one spends.
 Sales = visitors x conversion rate x order value.
@@ -99,7 +99,7 @@ B: One proof point next to the decision
 + My product or button is what you see first in a blurred screenshot
 + My form fields use text of 16 pixels or more
 # Make the product page do the selling | People cannot touch your product. The page must answer what their hands would ask. | camera
-? A perfect 5.0 star rating sells the most | myth | In one large study, buying peaked between 4.0 and 4.7 stars. People trust a product that looks real.
+? A product with 4.5 stars can sell better than one with a perfect 5.0 | true | In one large study, buying peaked between 4.0 and 4.7 stars. People trust a product that looks real.
 ## Every picture answers one question | rule | questions
 Do not ask how many photos you need. Ask what the buyer still does not know. I call this the **picture questions** list.
 1. What is it? The whole product, clean
@@ -235,7 +235,7 @@ Maybe people feel no rush to decide. Many of those studies were lab studies, so 
 + My free shipping line is a little above my usual order
 + My return rule fits in one clear line
 # Buttons, cart and checkout | They picked the product. They want to pay. Now do not get in the way. | leak
-? More trust badges near the pay button mean more orders | myth | In experiments across 493 online stores, one or two seals helped. More than two could lower completed orders.
+? Too many trust badges can lower your orders | true | In experiments across 493 online stores, one or two seals helped. More than two could lower completed orders.
 ## The button is not the problem | proven | paintbtn
 The study of 6,700 experiments also looked at buttons. On average, button changes lowered revenue by 0.2%. More pushy wording lowered it by 0.3%. Both are close to zero.
 So when a page does not sell, the button is rarely the reason. The reason is above the button. The offer is weak, the price is a surprise, or a question has no answer.
@@ -287,7 +287,7 @@ So hiding costs can make more money in the short run. I still say do not do it. 
 + Guest checkout is a real button
 + My checkout has two trust badges or fewer
 # Build the path, not only the page | An ad makes a promise. The page must keep it. The email must remember it. | path
-? A cart reminder works best when it goes out within one hour | myth | In an experiment with over 33,000 shoppers, a reminder after one hour sold less than no reminder at all. After a day it sold more.
+? A cart reminder after one day can sell more than one after one hour | true | In an experiment with over 33,000 shoppers, a reminder after one hour sold less than no reminder at all. After a day it sold more.
 ## Finish the sentence the ad started | rule | bridge
 If the ad says "Coffee that is easy on your stomach", the page must say it too, in the first line. Every time the words change, the visitor has to ask if they are in the right place. Many will not ask. They will leave.
 W: Ad about sensitive stomachs, link to the homepage
@@ -452,7 +452,7 @@ B: "This jacket is for walking in light rain. It is not for heavy snow."
 + My best products have text that no other store has
 + My firewall lets search robots in
 # Redesign without losing sales | A new design can bring more sales. A careless launch can take away the ones you have. | bridge2
-? A redirect on Shopify works as soon as you create it | myth | It only works when the old page is gone. If the old page still opens, the redirect does nothing.
+? On Shopify, a redirect does nothing while the old page still opens | true | It only works when the old page is gone. So check every old address after launch.
 ## Know what already works | rule | treasure
 Before you change anything, save what you have. Your 50 pages that bring the most sales. Their titles, headings and text. The words people use to find you. Your conversion rate on phone and on desktop.
 Some ugly pages make good money. Find out why before you make them pretty.
