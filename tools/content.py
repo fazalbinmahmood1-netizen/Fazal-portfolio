@@ -24,7 +24,8 @@ def load(name):
     return out
 PROJECTS = load("projects.md"); SERVICES = load("services.md"); GUIDES = load("guides.md")
 STORIES = {**load("stories1.md"), **load("stories2.md")}
-PRICES = {  # visible on the same page, source: xylosolutions.com/audit and /white-label (Dec 2026)
+PRICES = {  # visible on the same page, source: xylosolutions.com/audit and /white-label (Dec 2026), starting prices confirmed by Fazal 2026-12-29
+ "web-development": [("Website", 500, 1)], "web-design": [("Website", 500, 1)], "shopify-development": [("Shopify store", 700, 1)],
  "shopify-redesign": [("Store Fix", 450, 0), ("Conversion Rebuild", 650, 0), ("Growth Funnel", 1200, 1)],
  "agency-partnerships": [("Trial task", 99, 0), ("Hours bank, 50 hours a month", 1000, 0), ("Dedicated developer, 160 hours a month", 1500, 0)]}
 def offers(slug):

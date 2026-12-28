@@ -197,6 +197,18 @@ def extras():
     if "The free book as a PDF" not in s:
         assert "<h2>How your request is used</h2>" in s
         open(p, "w", encoding="utf-8").write(s.replace("<h2>How your request is used</h2>", PRIV + "<h2>How your request is used</h2>", 1))
+    p = os.path.join(B.ROOT, "privacy", "index.html"); s = open(p, encoding="utf-8").read()
+    def sw(a, b):
+        nonlocal s
+        if b not in s: assert s.count(a) == 1, a[:60]; s = s.replace(a, b)
+    sw("I collect your name, email address, chosen service and budget range, plus your website and phone number if you provide them.", "I collect your name, email address, website and budget range.")
+    sw("This site does not use marketing tracking or advertising cookies.", "This site does not use marketing tracking or advertising cookies. I count visits, button clicks and form requests as daily totals, with the website that sent the visitor and the country. This uses no cookies, and I do not store your IP address or anything that identifies you with these totals. If your browser sends a Do Not Track or Global Privacy Control signal, your visit is not counted.")
+    if B.CAL: sw("<h2>Cookies and hosting</h2>", '<h2>Booking a call</h2><p>After you send the audit form, you can pick a time in a calendar by Cal.com. Your name and email are passed to Cal.com to make the booking, and Cal.com may use its own cookies. See the <a href="https://cal.com/privacy" rel="noopener">Cal.com privacy policy</a>.</p><h2>Cookies and hosting</h2>')
+    open(p, "w", encoding="utf-8").write(s)
+    p = os.path.join(B.ROOT, "terms", "index.html"); s = open(p, encoding="utf-8").read()
+    sw("The audit is a free 15-minute conversation about your website and goals.", "The audit is a free 15 minute conversation about your website and goals, followed by an email with the 3 fixes I think matter most.")
+    if B.CAL: sw("Sending a request does not create a confirmed appointment or require you to buy services. We will agree a suitable time directly.", "Sending a request does not require you to buy services. Your appointment is confirmed when you pick a time in the calendar.")
+    open(p, "w", encoding="utf-8").write(s)
     p = os.path.join(B.ROOT, "_headers"); s = open(p, encoding="utf-8").read()
     if "/downloads/*" not in s: open(p, "a", encoding="utf-8").write("\n# The PDF of the book is given for an email address. Keep the file out of search results.\n/downloads/*\n  X-Robots-Tag: noindex\n")
     p = os.path.join(B.ROOT, "llms.txt"); s = open(p, encoding="utf-8").read()

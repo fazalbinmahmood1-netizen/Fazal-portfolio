@@ -1,6 +1,6 @@
 /* The book as a PDF for an email address. Opens a small dialog from any link with data-pdf, and runs the forms on the page.
    Without JavaScript the same form posts to /api/book and lands on /book/pdf/. */
-(()=>{const d=document,V='2',KEY='bk-pdf',PDF='/downloads/websites-that-sell.pdf',NAME='Websites That Sell by Fazal bin Mahmood.pdf',t0=Date.now();let dlg=null,opener=null,n=0;
+(()=>{const d=document,V='3',KEY='bk-pdf',PDF='/downloads/websites-that-sell.pdf',NAME='Websites That Sell by Fazal bin Mahmood.pdf',t0=Date.now();let dlg=null,opener=null,n=0;
 const got=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}},keep=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}};
 const css=()=>{if(!d.querySelector('link[href*="/assets/lead.css"]')){const l=d.createElement('link');l.rel='stylesheet';l.href='/assets/lead.css?v='+V;d.head.append(l)}};
 const form=()=>{const id='ld-e'+(++n);return `<form class="ld-form" action="/api/book" method="post" novalidate><label class="sr" for="${id}">Your email address</label>
@@ -10,7 +10,7 @@ const form=()=>{const id='ld-e'+(++n);return `<form class="ld-form" action="/api
 const done=(url,fresh)=>`<div class="ld-done" tabindex="-1"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M14 24.5l7 7 13-14"/></svg><h3>Your PDF is ready</h3>
 <p>${fresh?'The download has started. If it did not, use the button.':'Use the button to download it again.'}</p><a class="ld-dl" href="${url}" download="${NAME}">Download the PDF</a>
 <p class="ld-next">Want me to look at your store? <a href="/free-audit/">Get a free 15 minute audit</a></p></div>`;
-function finish(f,url,fresh){keep();d.querySelectorAll('.ld-form').forEach(x=>{const me=x===f;x.outerHTML=done(url,fresh&&me)});
+function finish(f,url,fresh){keep();if(fresh&&window.fzCount)fzCount('book_sent');d.querySelectorAll('.ld-form').forEach(x=>{const me=x===f;x.outerHTML=done(url,fresh&&me)});
 if(fresh){const a=d.createElement('a');a.href=url;a.download=NAME;a.hidden=true;d.body.append(a);a.click();a.remove()}
 const k=(dlg&&dlg.open?dlg:d).querySelector('.ld-done');if(k)k.focus({preventScroll:true})}
 const fail=(f,t)=>{const e=f.querySelector('.ld-err'),i=f.email,b=f.querySelector('button');e.textContent=t;e.hidden=false;i.setAttribute('aria-invalid','true');b.disabled=false;b.textContent='Get the PDF';f.classList.remove('busy');i.focus()};
@@ -31,6 +31,6 @@ d.body.append(dlg);dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.
 dlg.addEventListener('keydown',e=>e.stopPropagation());
 dlg.addEventListener('close',()=>{d.documentElement.classList.remove('ld-open');if(opener&&opener.focus)opener.focus({preventScroll:true})})}
 d.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-pdf]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;if(!window.HTMLDialogElement)return;
-e.preventDefault();opener=a;if(!dlg)build();if(dlg.open)return;dlg.showModal();d.documentElement.classList.add('ld-open');const i=dlg.querySelector('input[type=email]');if(i&&matchMedia('(hover:hover)').matches)i.focus()});
+e.preventDefault();opener=a;if(!dlg)build();if(dlg.open)return;if(window.fzCount)fzCount('book_open');dlg.showModal();d.documentElement.classList.add('ld-open');const i=dlg.querySelector('input[type=email]');if(i&&matchMedia('(hover:hover)').matches)i.focus()});
 if(got())d.querySelectorAll('.ld-form').forEach(f=>f.outerHTML=done(PDF,false));
 })();

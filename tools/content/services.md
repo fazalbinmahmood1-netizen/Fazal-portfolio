@@ -277,7 +277,7 @@ After a redesign built on this approach, [SparkX eBikes](/projects/sparkx-ebikes
 ## A common first fix
 The answer to a buyer’s main question is often on the page already, just in the wrong place. For [EchoCalm](/projects/echocalm/) that meant explaining the product before asking for the sale.
 ? Do I need a large amount of traffic? | Not for a useful review. Reliable split tests do need enough data, so I choose the method around your traffic.
-? Is a free audit the same as a full CRO project? | No. The free 15 minute call finds one useful next step. A deeper review, changes or testing need an agreed scope and access to your data.
+? Is a free audit the same as a full CRO project? | No. The free audit is a 15 minute call and the 3 most important fixes in writing. A deeper review, changes or testing need an agreed scope and access to your data.
 ? What is a good conversion rate? | It depends on your product, price and traffic. Comparing yourself with your own last quarter is more useful than an average from another industry.
 ? Do you only give advice, or do you make the changes too? | Both are possible. You can take the list to your own developer, or my team can build it.
 

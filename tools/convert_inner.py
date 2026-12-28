@@ -135,8 +135,7 @@ def rewrite(section, slug):
     if section == "services" and slug in C.SERVICES:
         (pj, ln), body = C.SERVICES[slug]
         lead, main, faq = C.render(body); name = C.SVC_NAME[slug]
-        inner = (main + '<p><a class="btn" href="/contact/#audit">Get my free audit</a></p>' + C.faq_html(faq, f"{name} questions")
-                 + links([f"/projects/{x}/" for x in pj.split(",")], "See related work") + links(ln.split(","), "Helpful reading"))
+        inner = (main, pj.split(","), [f'<a href="{u}">{e(label(u))}</a>' for u in ln.split(",")])
         return None, None, None, lead, inner, faq, None
     return None
 
@@ -252,14 +251,19 @@ def convert(path, source=None):
                        f'<p>{card_text(p.group(1)) if p else ""}</p><a class="rm" href="{href}">View project »</a></div></article>')
         body_main = f'<section class="art-band">{trail}{h1}{lead_html}</section><section class="blog-sec"><div class="wrap"><div class="bgrid">{"".join(out)}</div></div></section>'
     else:
-        body_main = f'<section class="art-band">{trail}{h1}{lead_html}</section><div class="prose">{inner}</div>'
+        body_main = "" if section == "services" and slug in C.SERVICES else f'<section class="art-band">{trail}{h1}{lead_html}</section><div class="prose">{inner}</div>'
         if section in ("guides", "blog"):
             body_main += ('<section class="author-box"><div class="in"><img src="/assets/fazal-bin-mahmood-480.jpg" width="84" height="84" alt="Fazal bin Mahmood" loading="lazy">'
                           '<div><b>Written by Fazal bin Mahmood</b><p>Web developer and marketer since 2019 and founder of Xylo Solutions. <a href="/about/" style="color:inherit">Read my story</a>.</p></div></div></section>')
-    if path != "public/404.html":
+    is_service = section == "services" and slug in C.SERVICES
+    if is_service:
+        h1 = re.sub(r"<h1[^>]*>", '<h1 id="h1">', h1, count=1)
+        body_main = B.service_page(slug, h1, trail, lead2, inner[0], ld, inner[1], inner[2])
+        head += B.AUDIT_CSS
+    elif path != "public/404.html":
         body_main += ('<section class="end-cta on-dark"><div class="wrap"><h2 class="display"><span>Want a second opinion?</span><span class="a">Get a free website audit.</span></h2>'
                       '<div class="actions"><a class="btn" href="/free-audit/">Get my free audit</a></div></div></section>')
-    out = head + "</head>\n<body>\n" + B.header(cur) + f'\n<main id="main">\n{body_main}\n</main>\n' + B.footer() + "\n</body></html>\n"
+    out = head + "</head>\n<body>\n" + B.header(cur) + f'\n<main id="main">\n{body_main}\n</main>\n' + B.footer() + (B.AUDIT_JS if is_service else "") + "\n</body></html>\n"
     for a, b in RX_FIXES: out = re.sub(a, b, out)  # again, now that the old data-cms attributes are gone
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="utf-8").write(B.polish(out))

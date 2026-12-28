@@ -1,10 +1,18 @@
 // Audit form endpoint: POST /api/leads
 // Saves each request in the D1 database "fazal-leads" (binding: DB).
-// Contract with public/assets/audit-form.min.js: success returns { ok: true, requestId }.
+// Contract with public/assets/audit.js: success returns { ok: true, requestId }.
 // After saving, it asks the Worker "fazal-lead-mailer" (binding: MAILER) to email an alert.
 // A failed alert never fails the request: the lead is already saved.
 
-const SERVICES = new Set(['website', 'uiux', 'meta', 'combined']);
+// The page the form was sent from. Shown to the owner as "Help with".
+const SERVICES = {
+  'free-audit': 'Free audit page', contact: 'Contact page', 'web-development': 'Web development', 'web-design': 'Website design',
+  'shopify-development': 'Shopify development', 'shopify-redesign': 'Shopify redesign', 'ui-ux-design': 'UI/UX design',
+  'custom-development': 'Custom website development', 'custom-functionality': 'Custom Shopify features', 'shopify-migration': 'Shopify migration',
+  'conversion-rate-optimisation': 'Conversion rate optimization', 'meta-ads': 'Meta ads', 'ecommerce-marketing': 'Ecommerce marketing',
+  seo: 'SEO', 'shopify-seo': 'Shopify SEO', 'agency-partnerships': 'Agency partnerships',
+  website: 'Website design', uiux: 'UI/UX design', meta: 'Meta ads', combined: 'Website + Meta ads',
+};
 const BUDGETS = new Set(['under500', '500-1500', '1500-3000', '3000plus', 'unsure']);
 const MAX_BODY = 10_000;
 const MAX_PER_HOUR = 5;
@@ -54,7 +62,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const email = s(body.email, 254).toLowerCase();
   const phone = s(body.phone, 40);
   let website = s(body.website, 2048);
-  const service = s(body.service, 20);
+  const service = s(body.service, 40);
   const budget = s(body.budget, 20);
   const submissionId = s(body.submissionId, 64);
 
@@ -65,7 +73,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (name.length < 2 || /[\x00-\x1f]/.test(name)) return fail('Please enter at least two characters for your name.');
   if (!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(email)) return fail('Enter an email like name@example.com.');
   if (phone && !/^[+\d\s().-]{6,40}$/.test(phone)) return fail('Enter a phone number with country code, or leave it blank.');
-  if (!SERVICES.has(service)) return fail('Choose the help you need.');
+  if (!Object.hasOwn(SERVICES, service)) return fail('Please reload the page and try again.');
   if (!BUDGETS.has(budget)) return fail('Choose a budget range, or select “Not sure yet”.');
   if (body.consent !== true) return fail('Please allow me to contact you about this audit.');
   if (website) {
@@ -105,7 +113,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     .run();
 
   if (env.MAILER) {
-    const lead = { id, createdAt, name, email, phone, website, service, budget, country };
+    const lead = { id, createdAt, name, email, phone, website, service: SERVICES[service], budget, country };
     waitUntil(
       env.MAILER.fetch('https://mailer/notify', {
         method: 'POST',
