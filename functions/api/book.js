@@ -40,7 +40,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   const type = request.headers.get('content-type') || '';
   const isForm = type.includes('application/x-www-form-urlencoded') || type.includes('multipart/form-data');
-  const done = () => (isForm ? Response.redirect(new URL('/book/pdf/', here).href, 303) : json({ ok: true, url: PDF }));
+  // saved tells a test whether the address reached the database. The reader gets the book either way.
+  let saved = false;
+  const done = () => (isForm ? Response.redirect(new URL('/book/pdf/', here).href, 303) : json({ ok: true, url: PDF, saved }));
   const fail = (message, status = 400) =>
     isForm ? Response.redirect(new URL('/book/?pdf=retry#pdf', here).href, 303) : json({ ok: false, error: message }, status);
 
@@ -89,6 +91,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
         .run();
       fresh = true;
     }
+    saved = true;
   } catch (e) { console.error('book: save failed', e && e.message); return done(); }
 
   // Addresses at example.com are test addresses: saved, but no alert.
