@@ -81,3 +81,6 @@
 .tl-hint a{color:var(--ink);font-weight:600;text-underline-offset:3px}
 .tl-hero .crumbs{justify-content:center}
 .tl-two{margin-inline:auto}
+/* v27: tighter spacing */
+.tl-main{padding-bottom:22px}.tl-main.hub{padding-bottom:46px}
+@media(max-width:767px){.tl-hero,.tl-hero.hub{padding:20px 0 92px}.tl-main{padding-bottom:14px}.tl-main.hub{padding-bottom:28px}.tl-two{gap:20px}.tl-do li{padding:16px 18px}}

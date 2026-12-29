@@ -1530,3 +1530,90 @@ section[aria-labelledby="learn"] .cta-card{margin-top:20px}
 .pillars .pillar p{display:none}
 }
 @media (max-width:767px){.feature .related{display:none}.feature .stage{zoom:.7}}
+
+/* ===== v27: tighter spacing on every page (keep this block last) ===== */
+.sec{padding:64px 0}
+.band{padding:64px 0 58px}
+.sec-head,.sec-mint .sec-head{margin-bottom:34px}
+.eyebrow,.sec-head .eyebrow{margin-bottom:14px}
+.band-body{margin-top:32px}
+.end-cta{padding:66px 0 62px}
+.end-cta .actions{margin-top:26px}
+.about-sec{padding:62px 0}
+.listing{padding:64px 7%}
+.sec.faq-sec{padding-bottom:46px}.faq{margin-top:44px}.faq summary{padding-block:17px}
+.stage{min-height:420px}
+.rv-list{padding:56px 0 64px}.spot{margin-bottom:52px}.more{margin-top:32px}
+.prose{padding-bottom:50px}
+.author-box .in{padding-block:32px}
+.jhead{padding-top:40px;padding-bottom:30px}.jlist{padding-bottom:58px}.jpager{margin-top:38px}
+.ct-hero{padding:26px 0 54px}
+.ct-proof,.ct-steps,.ct-close{padding:60px 0}
+.ct-head,.ct-steps .ct-head,.ct-proof .ct-head{margin-bottom:28px}.ct-head h2{margin-top:10px}
+.ct-foot{padding:32px 0 34px}
+@media (max-width:1023px){
+.sec{padding:52px 0}
+.band{padding:52px 0 48px}
+.sec-head,.sec-mint .sec-head{margin-bottom:28px}
+.band-body{margin-top:26px;gap:26px}
+.end-cta{padding:54px 0 50px}
+.sec.faq-sec{padding-bottom:36px}.about-sec{padding:50px 0}
+.listing{padding:52px 6%}
+.stage{min-height:340px}.art{min-height:310px}
+.hero-split{padding-bottom:48px}
+.chap.light{padding-block:38px}.chap.dark.first{padding-top:44px}.promo{padding-block:46px}
+.rv-list{padding:46px 0 54px}.spot{margin-bottom:42px}
+.jhead{padding-top:34px;padding-bottom:26px}.jlist{padding-bottom:48px}
+.ct-proof,.ct-steps,.ct-close{padding:50px 0}
+.f-dir a{min-height:38px}
+}
+@media (max-width:767px){
+.sec{padding:34px 0}
+.band{padding:36px 0 34px}
+.eyebrow,.sec-head .eyebrow{margin-bottom:9px}
+.sec-head,.sec-mint .sec-head{gap:10px;margin-bottom:18px}
+.actions{margin-top:20px}
+.bcard .actions{margin-top:16px}
+.stats{gap:14px 16px;padding:18px 0}
+.story{gap:18px}.story .copy{gap:12px}.story .actions{margin-top:10px}.story .copy h2.display{margin-bottom:0}
+.mq-foot{gap:10px;margin-top:16px}
+.feature{gap:14px}.feature .copy>p{margin-top:12px}.feature .copy>p.eyebrow{margin-top:0}
+.feature .stage{padding:0}.art{padding:4px 0}
+.band-body{margin-top:18px;gap:18px}.band-body .intro{margin-bottom:14px}
+.ctog{margin-top:8px}
+.pillars{margin-top:12px}.pillar{padding:12px 0}
+.cta-card{gap:14px;padding:24px 20px}.cta-card .micro{margin-top:18px}.cta-card p{margin-bottom:16px}
+.end-cta{padding:40px 0 38px}.end-cta .actions{margin-top:20px}
+.about-sec{padding:34px 0}.lead{margin-bottom:18px}
+.listing{padding:34px 5%}
+.faq{margin-top:30px}.faq summary{padding-block:14px}.faq details p{padding-bottom:15px}
+.hero-split{padding-bottom:34px}
+.op .op-words{margin-bottom:32px}.op.proof{padding-top:28px}.op-voices,.op-quotes{margin-bottom:30px}
+.chap,.chap.light,.chap.dark.first{padding-block:22px}.promo{padding-block:32px}
+.chap.dark .cin,.chap.light .cin,.promo .cin{gap:16px}
+.rv-band{padding-top:10px}.rv-band .spot{padding-top:24px}.spot{margin-bottom:34px}
+.rv-list{padding:36px 0 40px}
+.blog-sec{padding:32px 0}.bgrid{gap:20px}.bcard2 .tx{padding:18px 20px 14px}
+.art-band{padding-top:22px}.art-band p{margin-top:14px}
+.prose{padding:20px 0 38px}
+.prose h2{margin:22px 0 12px}
+.prose>h2:not(:first-child),.prose section+section,.prose details+section,.prose details+h2,.prose .editorial-addition>details+h2,.prose section>details+h2,.prose .qa{margin-top:32px}
+.prose .more-links{margin-top:28px}.prose .more-links+.more-links{margin-top:18px}.prose .more-links h2{margin-top:18px}
+.prose .author-note,.prose .editorial-addition{margin-top:28px}
+.prose figure,.prose .cq,.prose .box,.prose aside{margin-block:22px}.prose .box,.prose aside{padding:22px 20px}
+.author-box .in{gap:16px;padding-block:24px}
+.jhead{gap:18px;padding-top:26px;padding-bottom:22px}.jlist{padding-bottom:36px}.jgrid{gap:26px}.jpager{margin-top:26px}.jmore{margin-top:6px}
+.ct-hero{padding:18px 0 36px}.ct-logo img{margin-bottom:14px}
+.ct-proof,.ct-steps,.ct-close{padding:36px 0}
+.ct-head,.ct-steps .ct-head,.ct-proof .ct-head{margin-bottom:20px}.ct-head h2{margin-top:6px}
+.steps{gap:12px}.steps li{padding:18px 20px 20px}.steps li::before{font-size:30px;margin-bottom:4px}.steps h3{margin-bottom:6px}
+.ct-close p{margin:12px auto 20px}.ct-foot{padding:26px 0 28px}
+.footer{padding-top:22px}
+.f-book{margin:0 0 18px}.f-brand{padding-bottom:14px}.f-form{padding-bottom:18px}
+.f-dir{gap:16px 24px;padding:18px 0 14px}.f-dir h2{margin-bottom:5px}.f-dir a{min-height:36px}
+.f-legal{padding-top:10px;gap:4px}
+.footer .social{margin-inline:-9px -14px}.footer .social a{flex:0 0 20%;max-width:38px;height:40px}
+.prose details summary{padding:12px 0}
+.sec.faq-sec{padding-bottom:22px}.more{margin-top:26px}
+.prose section>details+.btn,.prose .qa+.btn,.prose .qa+p>.btn{margin-top:12px}
+}

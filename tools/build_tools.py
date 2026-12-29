@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_v2 as B, build_book as K
 from html import escape as e
 PDF_URL = "/downloads/websites-that-sell.pdf"
-TV = "1"  # bump when tools.js, tools.css change after publishing
+TV = "2"  # bump when tools.js, tools.css change after publishing
 IDEAS = len(re.findall(r"(?m)^## ", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "book.txt"), encoding="utf-8").read()))
 
 def fld(k, label, v, unit=""):

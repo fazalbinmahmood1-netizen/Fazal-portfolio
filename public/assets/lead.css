@@ -81,3 +81,7 @@ dialog.ld[open]{grid-template-columns:1fr;animation-name:ld-up}
 .ld-light .ld-fine{color:#625c55}
 .ld-light .ld-err{color:#8a3a12}
 .feature .ld-or{margin-top:14px;font-size:15.5px}
+/* v27: tighter spacing */
+.ld-band{padding:52px 0}
+@media(max-width:900px){.ld-band{padding:40px 0}.ld-band.slim{padding:26px 0}.ld-grid,.ld-band.slim .ld-grid{gap:20px}}
+@media(max-width:767px){.ld-band{padding:32px 0}.ld-cover{max-width:200px}.ld-light .ld-form,.ld-light .ld-done,.ld-copy .ld-form,.ld-copy .ld-done{margin-top:16px}}
